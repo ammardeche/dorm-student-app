@@ -1,0 +1,7 @@
+{
+  "name": "dorm-student-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
