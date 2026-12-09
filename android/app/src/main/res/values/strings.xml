@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">dorm-student-mobile</string>
-    <string name="title_activity_main">dorm-student-mobile</string>
-    <string name="package_name">io.ionic.starter</string>
-    <string name="custom_url_scheme">io.ionic.starter</string>
+    <string name="app_name">Dorm Student</string>
+    <string name="title_activity_main">Dorm Student</string>
+    <string name="package_name">com.ammar.dormstudent</string>
+    <string name="custom_url_scheme">com.ammar.dormstudent</string>
 </resources>

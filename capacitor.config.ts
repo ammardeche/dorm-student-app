@@ -1,9 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'dorm-student-mobile',
-  webDir: 'www'
+  appId: 'com.ammar.dormstudent',
+  appName: 'Dorm Student',
+  webDir: 'www',
 };
-
 export default config;
