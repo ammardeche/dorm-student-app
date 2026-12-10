@@ -35,3 +35,24 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+
+
+ion-button {
+  --border-radius: var(--btn-radius);
+  --box-shadow: none;
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  text-transform: none;
+  letter-spacing: 0;
+}
+ion-button[size='large'] {
+  height: var(--btn-height);
+}

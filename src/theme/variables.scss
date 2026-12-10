@@ -1,2 +1,81 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+:root {
+  /* ── LAYER 1: Brand + Ionic page defaults (Ionic reads these names) ── */
+  --ion-color-primary: #4a4bd6;
+  --ion-color-primary-rgb: 74, 75, 214;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #4142bc;
+  --ion-color-primary-tint: #5c5dda;
+
+  --ion-background-color: #f5f1ea;
+  --ion-background-color-rgb: 245, 241, 234;
+  --ion-text-color: #0f1630;
+  --ion-text-color-rgb: 15, 22, 48;
+  --ion-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* ── Colors (names say the job, not the look) ── */
+  --color-ink: #0f1630;
+  --color-ink-soft: #2a3352;
+  --color-muted: #5a6180;
+  --color-surface: #ffffff;
+  --color-surface-dark: #0f1630;
+  --color-border: #e4ded3;
+  --color-divider: #efeae1;
+  --color-input-border: #cfc8bb;
+  --color-segment-bg: #eae4d9;
+  --color-focus-ring: #e9e9fb;
+  --color-accent-gold: #e0a84a;
+  --color-on-dark-muted: #a9aec8;
+  --color-on-dark-divider: #2a3352;
+
+  /* ── LAYER 2: Meaning (payments: Paid/Pending/Overdue) ── */
+  --status-paid-text: #1e7a4e;
+  --status-paid-bg: #e2f2e8;
+  --status-paid-on-dark: #7fd1a4;
+  --status-pending-text: #8a5a0b;
+  --status-pending-bg: #fbefd7;
+  --status-pending-on-dark: #e0a84a;
+  --status-overdue-text: #b3261e;
+  --status-overdue-bg: #fbe3e1;
+  --status-overdue-on-dark: #ff9c94;
+
+  /* ── Buttons ── */
+  --btn-height: 56px;
+  --btn-radius: 16px;
+  --btn-font-size: 16px;
+  --btn-font-weight: 700;
+
+  --btn-primary-bg: var(--ion-color-primary);
+  --btn-primary-bg-pressed: var(--ion-color-primary-shade);
+  --btn-primary-text: #ffffff;
+
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-border: var(--color-input-border);
+  --btn-secondary-text: var(--color-ink);
+
+  --btn-link-text: var(--ion-color-primary);
+
+  /* ── LAYER 3: Space, shape, text (taken from your design) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 10px;   /* tabs */
+  --radius-md: 14px;   /* inputs */
+  --radius-lg: 16px;   /* buttons */
+  --radius-xl: 22px;   /* big cards */
+  --radius-pill: 999px;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 16px;
+  --font-size-title: 28px;
+  --font-size-display: 32px;
+}
