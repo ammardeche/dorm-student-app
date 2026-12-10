@@ -1,1 +1,64 @@
 /* TODO: styles for splash screen. Use the tokens from variables.scss, never raw colors. */
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.splash-logo {
+  animation: splash-pop 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.splash-rise {
+  animation: splash-rise 500ms ease-out 250ms both;
+}
+
+/* People who turned animations off in their phone settings */
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo,
+  .splash-rise {
+    animation: none;
+  }
+}
+
+/* One cycle per line: fade in, hold, fade out */
+@keyframes splash-line {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  15%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.splash-line {
+  animation: splash-line 1500ms ease-in-out both;
+}
+
+/* The last line stays, because the app opens right after it */
+.splash-line.is-last {
+  animation: splash-rise 500ms ease-out both;
+}

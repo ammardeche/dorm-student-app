@@ -1,0 +1,5 @@
+ <div class="flex gap-1.5" role="img" [attr.aria-label]="'Step ' + (current() + 1) + ' of ' + total()">
+      @for (dot of dots(); track dot) {
+        <span class="h-2 rounded-full transition-all duration-300" [class]="dot === current() ? 'w-6 bg-app-ink' : 'w-2 bg-slate-300'"></span>
+      }
+</div>

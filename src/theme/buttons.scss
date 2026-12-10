@@ -1,0 +1,37 @@
+/* Base: every ion-button */
+ion-button {
+  --border-radius: var(--btn-radius);
+  --box-shadow: none;
+  margin: 0;
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Primary, full size. Use: <ion-button size="large"> */
+ion-button[size='large'] {
+  --padding-start: 28px;
+  --padding-end: 28px;
+  height: var(--btn-height);
+}
+
+/* Text button (Skip). Use: <ion-button fill="clear"> */
+ion-button[fill='clear'] {
+  --padding-start: 4px;
+  --padding-end: 4px;
+  --background-hover: transparent;
+  --background-focused: transparent;
+  --background-activated: transparent;
+  --ripple-color: transparent;
+  min-height: 44px;
+}
+
+/* Icon button (Back). Use: <ion-button fill="clear" class="icon-btn"> */
+ion-button.icon-btn {
+  --color: var(--ion-text-color);
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 44px;
+  height: 44px;
+}
