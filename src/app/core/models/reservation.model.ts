@@ -1,11 +1,5 @@
 import type { IsoDateString } from './common.model';
-import type {
-  DocumentType,
-  InvitationStatus,
-  PaymentStatus,
-  ReservationStatus,
-  ReservationType,
-} from './enums.model';
+import type { DocumentType, InvitationStatus, PaymentStatus, ReservationStatus, ReservationType } from './enums.model';
 
 export interface Reservation {
   id: number;

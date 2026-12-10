@@ -11,12 +11,7 @@ export type ReservationStatus = 'Active' | 'CheckedOut' | 'Cancelled';
 
 export type InvitationStatus = 'Pending' | 'Used' | 'Expired';
 export type DocumentType =
-  | 'Passport'
-  | 'DriverLicense'
-  | 'NationalIdCard'
-  | 'ResidencePermit'
-  | 'StudentIdCard'
-  | 'Other';
+  'Passport' | 'DriverLicense' | 'NationalIdCard' | 'ResidencePermit' | 'StudentIdCard' | 'Other';
 
 export type NotificationType =
   | 'GeneralAnnouncement'

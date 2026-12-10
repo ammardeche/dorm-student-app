@@ -19,6 +19,12 @@ export interface Pagination {
   totalCount: number;
 }
 
+/** A page of items with its paging info. Our services return this for every paged list. */
+export interface Page<T> {
+  items: T[];
+  pagination: Pagination;
+}
+
 /** What the backend ExceptionHandlerMiddleware sends for a failed call (401, 404, 409, 422, 500 ...). */
 export interface ApiErrorBody {
   success: false;
