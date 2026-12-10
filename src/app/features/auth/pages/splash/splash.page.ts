@@ -7,4 +7,7 @@ import { IonContent } from '@ionic/angular';
   styleUrl: './splash.page.scss',
   imports: [IonContent],
 })
-export class SplashPage {}
+export class SplashPage {
+  // TODO (you, RxJS): wait for BOTH the minimum time (animation) and the session check,
+  // then navigate with replaceUrl: true. Hint: timer() + forkJoin() + takeUntilDestroyed().
+}

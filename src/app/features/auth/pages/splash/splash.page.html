@@ -1,3 +1,37 @@
-<ion-content>
-  <!-- TODO: splash screen -->
+<ion-content class="[--background:var(--ion-color-primary)]">
+  <main
+    class="relative flex h-full flex-col items-center justify-between overflow-hidden px-8 pt-[120px] pb-14 text-white"
+  >
+    <!-- Decorative rings, centered on the screen -->
+    <svg
+      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+      width="520"
+      height="520"
+      viewBox="0 0 520 520"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="260" cy="260" r="120" stroke="#fff" stroke-opacity=".10" stroke-width="1.5" />
+      <circle cx="260" cy="260" r="185" stroke="#fff" stroke-opacity=".07" stroke-width="1.5" />
+      <circle cx="260" cy="260" r="255" stroke="#fff" stroke-opacity=".05" stroke-width="1.5" />
+    </svg>
+
+    <div></div>
+
+    <div class="relative flex flex-col items-center gap-[26px]">
+      <img class="splash-logo size-28" src="assets/brand/logo-mark.svg" alt="" />
+      <h1 class="splash-rise m-0 text-[40px] font-extrabold tracking-[-0.02em]">Akademik</h1>
+      <p class="splash-rise my-0 -mt-2.5 text-center text-base leading-normal text-indigo-100">
+        Your room, rent and dorm life<br />in one place
+      </p>
+    </div>
+
+    <div class="relative flex flex-col items-center gap-[18px]">
+      <span
+        class="size-7 animate-spin rounded-full border-[3px] border-white/25 border-t-white motion-reduce:animate-none"
+        aria-hidden="true"
+      ></span>
+      <p class="m-0 text-xs font-semibold tracking-[.14em] text-indigo-200 uppercase">Student dormitories · Kielce</p>
+    </div>
+  </main>
 </ion-content>
