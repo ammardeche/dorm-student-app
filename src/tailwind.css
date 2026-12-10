@@ -1,0 +1,13 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Our design tokens as Tailwind class names: bg-app-surface, text-app-muted ... */
+@theme inline {
+  --color-app-surface: var(--color-surface);
+  --color-app-border: var(--color-border);
+  --color-app-muted: var(--color-muted);
+  --color-app-ink: var(--color-ink);
+  --color-app-primary: var(--ion-color-primary);
+  --shadow-app-nav: var(--shadow-nav);
+}
