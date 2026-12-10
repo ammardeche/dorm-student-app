@@ -56,3 +56,18 @@ ion-button {
 ion-button[size='large'] {
   height: var(--btn-height);
 }
+
+ion-tab-bar {
+  --background: var(--color-surface);
+  --border: 1px solid var(--color-border);
+  --color: var(--color-muted);
+  --color-selected: var(--ion-color-primary);
+}
+
+ion-tab-button {
+  font-size: 11px;
+  font-weight: 600;
+  &.tab-selected {
+    font-weight: 700;
+  }
+}

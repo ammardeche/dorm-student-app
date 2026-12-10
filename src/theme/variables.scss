@@ -1,45 +1,54 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+
 :root {
   /* ── LAYER 1: Brand + Ionic page defaults (Ionic reads these names) ── */
-  --ion-color-primary: #4a4bd6;
-  --ion-color-primary-rgb: 74, 75, 214;
+  --ion-color-primary: #4f46e5;
+  --ion-color-primary-rgb: 79, 70, 229;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #4142bc;
-  --ion-color-primary-tint: #5c5dda;
+  --ion-color-primary-shade: #463eca;
+  --ion-color-primary-tint: #6158e8;
 
-  --ion-background-color: #f5f1ea;
-  --ion-background-color-rgb: 245, 241, 234;
-  --ion-text-color: #0f1630;
-  --ion-text-color-rgb: 15, 22, 48;
+  --ion-background-color: #f5f7fb;
+  --ion-background-color-rgb: 245, 247, 251;
+  --ion-text-color: #0f172a;
+  --ion-text-color-rgb: 15, 23, 42;
   --ion-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   /* ── Colors (names say the job, not the look) ── */
-  --color-ink: #0f1630;
-  --color-ink-soft: #2a3352;
-  --color-muted: #5a6180;
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-muted: #5b6476;
   --color-surface: #ffffff;
-  --color-surface-dark: #0f1630;
-  --color-border: #e4ded3;
-  --color-divider: #efeae1;
-  --color-input-border: #cfc8bb;
-  --color-segment-bg: #eae4d9;
-  --color-focus-ring: #e9e9fb;
-  --color-accent-gold: #e0a84a;
-  --color-on-dark-muted: #a9aec8;
-  --color-on-dark-divider: #2a3352;
+  --color-surface-dark: #0f172a;
+  --color-border: #e4e8ef;
+  --color-divider: #eef1f5;
+  --color-input-border: #d0d7e2;
+  --color-segment-bg: #eef1f6;
+  --color-skeleton: #e6eaf1;
+  --color-focus-ring: #eef2ff;
+  --color-accent-gold: #f59e0b;
+  --color-on-dark-soft: #cbd5e1;
+  --color-on-dark-muted: #98a2b3;
+  --color-on-dark-divider: #334155;
 
-  /* ── LAYER 2: Meaning (payments: Paid/Pending/Overdue) ── */
-  --status-paid-text: #1e7a4e;
-  --status-paid-bg: #e2f2e8;
-  --status-paid-on-dark: #7fd1a4;
-  --status-pending-text: #8a5a0b;
-  --status-pending-bg: #fbefd7;
-  --status-pending-on-dark: #e0a84a;
-  --status-overdue-text: #b3261e;
-  --status-overdue-bg: #fbe3e1;
-  --status-overdue-on-dark: #ff9c94;
+  /* ── LAYER 2: Meaning (payments: Paid / Pending / Overdue, reports: InProgress) ── */
+  --status-paid-text: #047857;
+  --status-paid-strong: #065f46;
+  --status-paid-bg: #ecfdf5;
+  --status-paid-on-dark: #6ee7b7;
+
+  --status-pending-text: #b45309;
+  --status-pending-strong: #92400e;
+  --status-pending-bg: #fff7e6;
+  --status-pending-on-dark: #f59e0b;
+
+  --status-overdue-text: #d92d20;
+  --status-overdue-strong: #912018;
+  --status-overdue-bg: #fef3f2;
+  --status-overdue-on-dark: #fda29b;
+
+  --status-info-text: #4f46e5;
+  --status-info-bg: #eef2ff;
 
   /* ── Buttons ── */
   --btn-height: 56px;
@@ -48,7 +57,7 @@
   --btn-font-weight: 700;
 
   --btn-primary-bg: var(--ion-color-primary);
-  --btn-primary-bg-pressed: var(--ion-color-primary-shade);
+  --btn-primary-bg-pressed: #4338ca;
   --btn-primary-text: #ffffff;
 
   --btn-secondary-bg: #ffffff;
@@ -57,7 +66,12 @@
 
   --btn-link-text: var(--ion-color-primary);
 
-  /* ── LAYER 3: Space, shape, text (taken from your design) ── */
+  /* ── Shadows ── */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(16, 24, 40, 0.05);
+  --shadow-nav: 0 -6px 20px rgba(16, 24, 40, 0.05);
+  --shadow-primary: 0 1px 2px rgba(79, 70, 229, 0.24), 0 6px 16px rgba(79, 70, 229, 0.2);
+
+  /* ── LAYER 3: Space, shape, text ── */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -66,10 +80,12 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  --radius-sm: 10px;   /* tabs */
-  --radius-md: 14px;   /* inputs */
-  --radius-lg: 16px;   /* buttons */
-  --radius-xl: 22px;   /* big cards */
+  --radius-sm: 10px; /* tabs */
+  --radius-tile: 12px; /* icon tiles */
+  --radius-md: 14px; /* inputs */
+  --radius-lg: 16px; /* buttons */
+  --radius-card: 18px; /* info cards */
+  --radius-xl: 22px; /* big cards */
   --radius-pill: 999px;
 
   --font-size-xs: 12px;

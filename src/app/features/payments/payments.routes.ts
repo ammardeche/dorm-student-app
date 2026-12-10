@@ -1,1 +1,12 @@
-// TODO: the routes of the payments feature (lazy loaded from app.routes.ts).
+import type { Routes } from '@angular/router';
+
+export const PAYMENTS_ROUTES: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./pages/payments/payments.page').then((m) => m.PaymentsPage),
+  },
+  {
+    path: ':id',
+    loadComponent: () => import('./pages/payment-detail/payment-detail.page').then((m) => m.PaymentDetailPage),
+  },
+];

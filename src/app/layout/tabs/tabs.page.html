@@ -6,7 +6,7 @@
     @for (item of tabs; track item.tab) {
       <ion-tab-button
         [tab]="item.tab"
-        class="nav-tab gap-1 text-[11px] font-semibold [--color-selected:var(--ion-color-primary)] [--color:var(--color-muted)] [--padding-bottom:0] [--padding-top:0]"
+  class="nav-tab gap-1 text-[11px] font-semibold [--background-focused:transparent] [--color-selected:var(--ion-color-primary)] [--color:var(--color-muted)] [--padding-bottom:0] [--padding-top:0] [--ripple-color:transparent]"
       >
         <ion-icon [src]="item.icon" aria-hidden="true" class="size-6"></ion-icon>
         <ion-label>{{ item.label }}</ion-label>

@@ -17,9 +17,9 @@ export class TabsPage {
   }
 
   protected readonly tabs = [
-    { tab: 'home', label: 'Home', icon: 'assets/icons/nav/home.svg' },
-    { tab: 'payments', label: 'Payments', icon: 'assets/icons/nav/payments.svg' },
-    { tab: 'stay', label: 'My Stay', icon: 'assets/icons/nav/stay.svg' },
-    { tab: 'more', label: 'More', icon: 'assets/icons/nav/more.svg' },
+    { tab: 'home', label: 'Home', icon: 'assets/icon/nav/home.svg' },
+    { tab: 'payments', label: 'Payments', icon: 'assets/icon/nav/payments.svg' },
+    { tab: 'stay', label: 'My Stay', icon: 'assets/icon/nav/stay.svg' },
+    { tab: 'more', label: 'More', icon: 'assets/icon/nav/more.svg' },
   ] as const;
 }

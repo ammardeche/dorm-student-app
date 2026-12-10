@@ -1,0 +1,27 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar
+    class="[--background:transparent] [--border-width:0] [--min-height:44px] [--padding-bottom:0] [--padding-end:var(--space-5)] [--padding-start:var(--space-5)] [--padding-top:var(--space-2)]"
+  >
+    @if (backHref(); as href) {
+      <ion-buttons slot="start" class="-ms-2.5">
+        <ion-back-button
+          [defaultHref]="href"
+          text=""
+          icon="assets/icon/arrow-left.svg"
+          aria-label="Back"
+          class="[--color:var(--color-ink)] [--icon-font-size:24px] [--min-height:44px] [--min-width:44px] [--padding-end:0] [--padding-start:0]"
+        ></ion-back-button>
+      </ion-buttons>
+      <h1 class="m-0 text-[17px] font-bold text-app-ink">{{ title() }}</h1>
+    } @else {
+      <div class="flex w-full items-center justify-between">
+        <h1 class="m-0 text-[28px] font-extrabold tracking-[-0.02em] text-app-ink">
+          {{ title() }}
+        </h1>
+        @if (subtitle(); as sub) {
+          <span class="text-[13px] font-semibold text-app-muted">{{ sub }}</span>
+        }
+      </div>
+    }
+  </ion-toolbar>
+</ion-header>
