@@ -15,4 +15,11 @@ export class TabsPage {
   constructor() {
     addIcons({ triangle, ellipse, square });
   }
+
+  protected readonly tabs = [
+    { tab: 'home', label: 'Home', icon: 'assets/icons/nav/home.svg' },
+    { tab: 'payments', label: 'Payments', icon: 'assets/icons/nav/payments.svg' },
+    { tab: 'stay', label: 'My Stay', icon: 'assets/icons/nav/stay.svg' },
+    { tab: 'more', label: 'More', icon: 'assets/icons/nav/more.svg' },
+  ] as const;
 }

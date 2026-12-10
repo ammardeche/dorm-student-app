@@ -8,27 +8,23 @@ export const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () => import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'home',
+        loadComponent: () => import('../../features/home/pages/home/home.page').then((m) => m.HomePage),
       },
       {
-        path: 'tab2',
-        loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'payments',
+        loadChildren: () => import('../../features/payments/payments.routes').then((m) => m.PAYMENTS_ROUTES),
       },
       {
-        path: 'tab3',
-        loadComponent: () => import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'stay',
+        loadChildren: () => import('../../features/stay/stay.routes').then((m) => m.STAY_ROUTES),
       },
       {
-        path: '',
-        redirectTo: '/tabs/tab1',
-        pathMatch: 'full',
+        path: 'more',
+        loadChildren: () => import('../../features/profile/profile.routes').then((m) => m.PROFILE_ROUTES),
       },
+      { path: '', redirectTo: '/tabs/home', pathMatch: 'full' },
     ],
   },
-  {
-    path: '',
-    redirectTo: '/tabs/tab1',
-    pathMatch: 'full',
-  },
+  { path: '', redirectTo: '/tabs/home', pathMatch: 'full' },
 ];
