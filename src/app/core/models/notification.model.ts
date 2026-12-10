@@ -1,5 +1,5 @@
-import { IsoDateString, PageQuery } from './common.model';
-import { NotificationType } from './enums.model';
+import type { IsoDateString, PageQuery } from './common.model';
+import type { NotificationType } from './enums.model';
 
 /**
  * Named AppNotification because `Notification` is already a built-in browser type.

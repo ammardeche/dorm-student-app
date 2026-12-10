@@ -1,5 +1,5 @@
-import { IsoDateString } from './common.model';
-import { ReportStatus } from './enums.model';
+import type { IsoDateString } from './common.model';
+import type { ReportStatus } from './enums.model';
 
 /** The same limits as the backend (DTO, service and database). One decision, one place. */
 export const PROBLEM_REPORT_LIMITS = {

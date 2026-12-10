@@ -1,5 +1,5 @@
-import { IsoDateString } from "./common.model";
-import { InvitationStatus } from "./enums.model";
+import type { IsoDateString } from "./common.model";
+import type { InvitationStatus } from "./enums.model";
 
 /** GET /api/app/MyInvitation */
 export interface MyInvitation {

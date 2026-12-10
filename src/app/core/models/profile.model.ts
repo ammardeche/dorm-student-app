@@ -1,5 +1,5 @@
-import { IsoDateString } from './common.model';
-import { PaymentStatus } from './enums.model';
+import type { IsoDateString } from './common.model';
+import type { PaymentStatus } from './enums.model';
 
 /** GET /api/app/MyProfile/my-profile */
 export interface StudentProfile {

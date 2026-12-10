@@ -1,5 +1,5 @@
-import { IsoDateString, PageQuery } from './common.model';
-import { PaymentMethod, PaymentStatus, ReservationType } from './enums.model';
+import type { IsoDateString, PageQuery } from './common.model';
+import type { PaymentMethod, PaymentStatus, ReservationType } from './enums.model';
 
 export interface Payment {
   id: number;

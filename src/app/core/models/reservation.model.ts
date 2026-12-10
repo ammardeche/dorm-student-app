@@ -1,5 +1,5 @@
-import { IsoDateString } from './common.model';
-import {
+import type { IsoDateString } from './common.model';
+import type {
   DocumentType,
   InvitationStatus,
   PaymentStatus,
