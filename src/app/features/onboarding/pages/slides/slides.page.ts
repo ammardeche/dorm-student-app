@@ -1,7 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonContent, IonButton } from '@ionic/angular';
+
 import { StepDotsComponentComponent } from '../../../../shared/ui/step-dots/step-dots-component/step-dots-component.component';
 
 @Component({

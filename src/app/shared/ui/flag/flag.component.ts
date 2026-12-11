@@ -1,4 +1,4 @@
-import { Component, input, OnInit } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-flag',
@@ -6,8 +6,6 @@ import { Component, input, OnInit } from '@angular/core';
   styleUrls: ['./flag.component.scss'],
   imports: [],
 })
-export class FlagComponent implements OnInit {
+export class FlagComponent {
   readonly code = input.required<'pl' | 'en'>();
-
-  ngOnInit() {}
 }

@@ -24,11 +24,11 @@
             <circle cx="300" cy="40" r="120" stroke="#334155" stroke-width="1.5" />
             <circle cx="300" cy="40" r="180" stroke="#1E293B" stroke-width="1.5" />
           </svg>
-          <div class="absolute inset-x-7 top-11 -rotate-3 rounded-[20px] bg-slate-700 px-[18px] py-4 text-[13px] text-slate-300">
+          <div class="slide-card absolute inset-x-7 top-11 -rotate-3 rounded-[20px] bg-slate-700 px-[18px] py-4 text-[13px] text-slate-300" style="--delay: 0ms">
             <div class="flex justify-between"><span>October 2026</span><b class="text-emerald-300">Paid</b></div>
             <div class="mt-1.5 text-xl font-extrabold text-white">590,00 zł</div>
           </div>
-          <div class="absolute inset-x-5 top-[132px] rounded-[22px] bg-white p-5 shadow-2xl">
+          <div class="slide-card slide-float absolute inset-x-5 top-[132px] rounded-[22px] bg-white p-5 shadow-2xl" style="--delay: 150ms">
             <div class="flex items-center justify-between">
               <span class="text-[13px] font-semibold text-app-muted">November 2026 rent</span>
               <span class="rounded-full bg-amber-50 px-[9px] py-1 text-xs font-bold text-amber-700">Pending</span>
@@ -62,7 +62,7 @@
             <circle cx="40" cy="340" r="130" stroke="#C7D2FE" stroke-width="1.5" />
             <circle cx="40" cy="340" r="190" stroke="#E0E7FF" stroke-width="1.5" />
           </svg>
-          <div class="absolute inset-x-6 top-7 rounded-[22px] bg-white px-5 py-[18px] shadow-xl">
+          <div class="slide-card slide-float absolute inset-x-6 top-7 rounded-[22px] bg-white px-5 py-[18px] shadow-xl" style="--delay: 0ms">
             <div class="mb-3.5 flex items-center justify-between">
               <span class="text-xs font-bold tracking-widest text-app-muted uppercase">Guest invitation</span>
               <span class="rounded-full bg-amber-50 px-[9px] py-1 text-xs font-bold text-amber-700">Pending</span>
@@ -85,7 +85,7 @@
               </div>
             </div>
           </div>
-          <div class="absolute inset-x-10 bottom-6 flex items-center gap-3.5 rounded-[18px] bg-slate-900 px-[18px] py-4 text-white">
+          <div class="slide-card absolute inset-x-10 bottom-6 flex items-center gap-3.5 rounded-[18px] bg-slate-900 px-[18px] py-4 text-white" style="--delay: 250ms">
             <svg width="44" height="44" viewBox="0 0 44 44">
               <circle cx="22" cy="22" r="18" fill="none" stroke="#334155" stroke-width="5" />
               <circle cx="22" cy="22" r="18" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="113 113" stroke-linecap="round" transform="rotate(-90 22 22)" />
@@ -103,7 +103,7 @@
             <circle cx="320" cy="330" r="120" stroke="#FBDDA6" stroke-width="1.5" />
             <circle cx="320" cy="330" r="180" stroke="#FDE7C2" stroke-width="1.5" />
           </svg>
-          <div class="absolute inset-x-6 top-9 rounded-[22px] bg-white px-5 py-[18px] shadow-xl">
+          <div class="slide-card slide-float absolute inset-x-6 top-9 rounded-[22px] bg-white px-5 py-[18px] shadow-xl" style="--delay: 0ms">
             <div class="flex items-center gap-3.5">
               <div class="flex size-16 items-center justify-center rounded-[14px] bg-slate-700">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8">
@@ -123,7 +123,7 @@
               <div class="flex items-center gap-3 text-app-muted"><span class="size-3.5 rounded-full border-2 border-slate-300"></span>Resolved</div>
             </div>
           </div>
-          <div class="absolute right-6 bottom-[34px] left-11 flex items-start gap-3 rounded-[18px] bg-slate-900 px-4 py-3.5 text-white">
+          <div class="slide-card absolute right-6 bottom-[34px] left-11 flex items-start gap-3 rounded-[18px] bg-slate-900 px-4 py-3.5 text-white" style="--delay: 250ms">
             <div class="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-slate-700">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8">
                 <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
@@ -140,9 +140,13 @@
     }
 
     <!-- Title + text -->
-    <div class="flex flex-1 flex-col justify-end gap-3.5">
-      <h1 class="m-0 text-[30px] leading-[1.15] font-extrabold tracking-[-0.02em] text-app-ink">{{ slide().title }}</h1>
-      <p class="m-0 text-base leading-[1.55] text-slate-700">{{ slide().text }}</p>
+    <div class="flex flex-1 flex-col justify-end">
+      @for (s of [slide()]; track s) {
+        <div class="slide-text flex flex-col gap-3.5">
+          <h1 class="m-0 text-[30px] leading-[1.15] font-extrabold tracking-[-0.02em] text-app-ink">{{ s.title }}</h1>
+          <p class="m-0 text-base leading-[1.55] text-slate-700">{{ s.text }}</p>
+        </div>
+      }
     </div>
 
     <!-- Bottom bar -->

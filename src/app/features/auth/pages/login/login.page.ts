@@ -1,15 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
-import {
-  FormGroup,
-  FormGroupName,
-  FormsModule,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { IonContent, IonButton } from '@ionic/angular';
-import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/text-field.component';
+
 import { AlertComponent } from '../../../../shared/ui/alert/alert/alert.component';
+import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/text-field.component';
 
 @Component({
   selector: 'app-login',

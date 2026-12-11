@@ -1,4 +1,4 @@
-import { Component, computed, input, OnInit } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 const VARIANTS = {
   error: { box: 'bg-[#FEF3F2]', text: 'text-[#912018]', icon: '#D92D20' },
@@ -11,9 +11,7 @@ const VARIANTS = {
   styleUrls: ['./alert.component.scss'],
   imports: [],
 })
-export class AlertComponent implements OnInit {
+export class AlertComponent {
   readonly variant = input<keyof typeof VARIANTS>('error');
   protected readonly style = computed(() => VARIANTS[this.variant()]);
-
-  ngOnInit(): void {}
 }

@@ -1,7 +1,8 @@
-import { Component, computed, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton } from '@ionic/angular';
+import { IonContent, IonButton } from '@ionic/angular';
+
 import { FlagComponent } from '../../../../shared/ui/flag/flag.component';
 
 type Lang = 'pl' | 'en';
@@ -29,10 +30,8 @@ const TEXTS = {
   styleUrls: ['./language.page.scss'],
   imports: [IonButton, IonContent, FlagComponent, CommonModule, FormsModule],
 })
-export class LanguagePage implements OnInit {
+export class LanguagePage {
   constructor() {}
-
-  ngOnInit() {}
 
   // TODO (you): read the real phone language, not a fixed value.
   protected readonly deviceLang: Lang = 'pl';

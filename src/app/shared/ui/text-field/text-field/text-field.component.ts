@@ -1,5 +1,6 @@
-import { Component, computed, forwardRef, input, OnInit, signal } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Component, computed, forwardRef, input, signal } from '@angular/core';
+import type { ControlValueAccessor } from '@angular/forms';
+import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { IonButton } from '@ionic/angular';
 
 @Component({

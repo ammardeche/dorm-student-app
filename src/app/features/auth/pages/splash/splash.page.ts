@@ -1,8 +1,10 @@
-import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import type { OnInit} from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { forkJoin, interval, map, of, take, timer } from 'rxjs';
+
 @Component({
   selector: 'app-splash',
   templateUrl: './splash.page.html',
