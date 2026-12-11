@@ -1,12 +1,1 @@
-<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="112" height="112" viewBox="138.984375 297 112 112"><defs/><g/><g/><g/><g/><g/><g/><g/><g id="svg1" mask="url(#mask-for-svg11)"><g/><g/><g/><g/><g/><g/><g/><mask id="mask-for-svg11"><rect width="112" height="112" x="138.984375" y="297" fill="#ffffff"/></mask><g transform="matrix(2.33333 0 0 2.33333 138.984 297)"><circle cx="24" cy="9" r="6" fill="rgb(255, 255, 255)" color="rgb(255, 255, 255)" stroke="none"/><rect x="10.5" y="18" width="12" height="12" rx="3.6" fill="rgb(255, 255, 255)" color="rgb(255, 255, 255)" stroke="none"/><rect x="25.5" y="18" width="12" height="12" rx="3.6" fill="rgb(245, 158, 11)" color="rgb(255, 255, 255)" stroke="none"/><rect x="3" y="33" width="12" height="12" rx="3.6" fill="rgb(255, 255, 255)" color="rgb(255, 255, 255)" stroke="none"/><rect x="18" y="33" width="12" height="12" rx="3.6" fill="rgb(255, 255, 255)" color="rgb(255, 255, 255)" stroke="none"/><rect x="33" y="33" width="12" height="12" rx="3.6" fill="rgb(255, 255, 255)" color="rgb(255, 255, 255)" stroke="none"/></g></g></svg>
-=======
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <circle cx="24" cy="9" r="6" fill="#FFFFFF"/>
-  <rect x="10.5" y="18" width="12" height="12" rx="3.6" fill="#FFFFFF"/>
-  <rect x="25.5" y="18" width="12" height="12" rx="3.6" fill="#F59E0B"/>
-  <rect x="3" y="33" width="12" height="12" rx="3.6" fill="#FFFFFF"/>
-  <rect x="18" y="33" width="12" height="12" rx="3.6" fill="#FFFFFF"/>
-  <rect x="33" y="33" width="12" height="12" rx="3.6" fill="#FFFFFF"/>
-</svg>
->>>>>>> 3d0b6680a6055ef7d80a4b34466d53e9632de99d
