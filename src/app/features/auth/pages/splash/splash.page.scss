@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 /* TODO: styles for splash screen. Use the tokens from variables.scss, never raw colors. */
-=======
->>>>>>> 3d0b6680a6055ef7d80a4b34466d53e9632de99d
 @keyframes splash-pop {
   from {
     opacity: 0;
@@ -39,7 +36,6 @@
     animation: none;
   }
 }
-<<<<<<< HEAD
 
 /* One cycle per line: fade in, hold, fade out */
 @keyframes splash-line {
@@ -66,5 +62,3 @@
 .splash-line.is-last {
   animation: splash-rise 500ms ease-out both;
 }
-=======
->>>>>>> 3d0b6680a6055ef7d80a4b34466d53e9632de99d

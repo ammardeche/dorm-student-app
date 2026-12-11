@@ -9,7 +9,6 @@ import { forkJoin, interval, map, of, take, timer } from 'rxjs';
   styleUrl: './splash.page.scss',
   imports: [IonContent],
 })
-<<<<<<< HEAD
 export class SplashPage implements OnInit {
   private readonly lineMs = 1700;
   protected readonly taglines = [
@@ -41,9 +40,4 @@ export class SplashPage implements OnInit {
       )
       .subscribe((url) => this.router.navigateByUrl(url, { replaceUrl: true }));
   }
-=======
-export class SplashPage {
-  // TODO (you, RxJS): wait for BOTH the minimum time (animation) and the session check,
-  // then navigate with replaceUrl: true. Hint: timer() + forkJoin() + takeUntilDestroyed().
->>>>>>> 3d0b6680a6055ef7d80a4b34466d53e9632de99d
 }
