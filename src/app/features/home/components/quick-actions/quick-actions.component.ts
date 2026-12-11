@@ -6,7 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./quick-actions.component.scss'],
   imports: [],
 })
-export class QuickActionsComponent   {
+export class QuickActionsComponent {
   constructor() {}
-
 }

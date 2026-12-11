@@ -49,7 +49,7 @@ export class SlidesPage {
 
   private finish(): void {
     // later: save the flag onboardingDone = true
-  // }.router.navigateByUrl('/login', { replaceUrl: true });
+    // }.router.navigateByUrl('/login', { replaceUrl: true });
     // this.router.navigateByUrl('/login', { replaceUrl: true });
   }
   constructor() {}

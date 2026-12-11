@@ -6,7 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./recent-notifications.component.scss'],
   imports: [],
 })
-export class RecentNotificationsComponent   {
+export class RecentNotificationsComponent {
   constructor() {}
-
 }

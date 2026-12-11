@@ -21,16 +21,16 @@
     <div class="relative flex flex-col items-center !gap-[26px]">
       <img class="splash-logo size-28" src="assets/brand/logo-mark.svg" alt="" />
       <h1 class="splash-rise m-0 text-[40px] font-extrabold tracking-[-0.02em]">Akademik</h1>
-     <div class="-mt-2.5 flex min-h-12 max-w-[280px] justify-center">
-  @for (line of [tagline()]; track line) {
-    <p
-      class="splash-line my-0 text-center text-base leading-normal text-balance text-indigo-100"
-      [class.is-last]="isLastLine()"
-    >
-      {{ line }}
-    </p>
-  }
-</div>
+      <div class="-mt-2.5 flex min-h-12 max-w-[280px] justify-center">
+        @for (line of [tagline()]; track line) {
+        <p
+          class="splash-line my-0 text-center text-base leading-normal text-balance text-indigo-100"
+          [class.is-last]="isLastLine()"
+        >
+          {{ line }}
+        </p>
+        }
+      </div>
     </div>
 
     <div class="relative flex flex-col items-center !gap-[18px]">

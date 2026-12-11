@@ -1,15 +1,24 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonContent } from '@ionic/angular';
+
+import { BalanceCardComponent } from '../../components/balance-card/balance-card.component';
+import { HomeHeaderComponent } from '../../components/home-header/home-header.component';
+import { OverdueBannerComponent } from '../../components/overdue-banner/overdue-banner.component';
+import { QuickActionsComponent } from '../../components/quick-actions/quick-actions.component';
+import { RecentNotificationsComponent } from '../../components/recent-notifications/recent-notifications.component';
+import { StayCardComponent } from '../../components/stay-card/stay-card.component';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
-  styleUrls: ['./home.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule],
+  imports: [
+    IonContent,
+    HomeHeaderComponent,
+    OverdueBannerComponent,
+    BalanceCardComponent,
+    StayCardComponent,
+    QuickActionsComponent,
+    RecentNotificationsComponent,
+  ],
 })
-export class HomePage   {
-  constructor() {}
-
-}
+export class HomePage {}

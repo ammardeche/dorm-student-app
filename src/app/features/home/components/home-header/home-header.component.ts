@@ -6,7 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./home-header.component.scss'],
   imports: [],
 })
-export class HomeHeaderComponent   {
+export class HomeHeaderComponent {
   constructor() {}
-
 }

@@ -1,13 +1,10 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>home</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">home</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <main class="flex min-h-full flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+16px)] pb-28">
+    <app-home-header />
+    <app-overdue-banner />
+    <app-balance-card />
+    <app-stay-card />
+    <app-quick-actions />
+    <app-recent-notifications />
+  </main>
 </ion-content>
