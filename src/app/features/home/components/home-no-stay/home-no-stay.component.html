@@ -1,0 +1,39 @@
+<section
+  class="rounded-[26px] border border-app-border bg-app-surface px-6 py-7 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+>
+  <app-empty-state
+    title="No room assigned yet"
+    message="When the dormitory office checks you in, your room, stay dates and monthly payments will appear here."
+  >
+    <svg illustration width="168" height="128" viewBox="0 0 168 128" fill="none" aria-hidden="true">
+      <rect x="20" y="20" width="128" height="96" rx="14" fill="#EEF2FF" />
+      <path d="M48 116V56h72v60" stroke="#0F172A" stroke-width="3" stroke-linejoin="round" />
+      <path d="M64 116V76h40v40" stroke="#4F46E5" stroke-width="3" stroke-dasharray="6 6" />
+      <circle cx="96" cy="98" r="3" fill="#0F172A" />
+      <circle cx="132" cy="28" r="16" fill="#F59E0B" />
+      <path d="M126 28h12M132 22v12" stroke="#0F172A" stroke-width="3" stroke-linecap="round" />
+    </svg>
+
+    <div class="mt-5 flex w-full gap-3 rounded-2xl bg-[#F5F7FB] px-4 py-3.5 text-left text-app-primary">
+      <app-icon name="info" [size]="20" class="mt-px" />
+      <span class="text-[13px] leading-normal text-app-ink-soft">
+        Guest invitations and room reports open after check-in. Already living here? Ask your building reception.
+      </span>
+    </div>
+  </app-empty-state>
+</section>
+
+<div>
+  <div class="mb-2.5 text-xs font-bold tracking-widest text-app-muted uppercase">Payment history</div>
+  <div
+    class="flex items-center gap-3.5 rounded-[20px] border border-app-border bg-app-surface px-[18px] py-4 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+  >
+    <span class="flex size-10 items-center justify-center rounded-xl bg-[#F1F4F8] text-[#475467]">
+      <app-icon name="receipt" [size]="20" />
+    </span>
+    <div class="flex-1">
+      <div class="text-[15px] font-bold text-app-ink">No payments yet</div>
+      <div class="text-[13px] text-app-muted">Past receipts stay available here</div>
+    </div>
+  </div>
+</div>

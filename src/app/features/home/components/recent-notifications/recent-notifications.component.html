@@ -1,1 +1,44 @@
-<p>recent-notifications works!</p>
+<section>
+  <div class="mb-2.5 flex items-center justify-between">
+    <span class="text-xs font-bold tracking-widest text-app-muted uppercase">Recent notifications</span>
+    <a routerLink="/notifications" class="text-sm font-bold text-app-primary! no-underline">See all</a>
+  </div>
+
+  <div
+    class="rounded-[22px] border border-app-border bg-app-surface px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+  >
+    @for (item of notifications(); track item.id) {
+      @let look = looks[item.type];
+      <div class="flex gap-3 border-[#EEF1F5] py-3.5 not-last:border-b">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl" [class]="look.tone">
+          <app-icon [name]="look.icon" [size]="20" />
+        </span>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex justify-between gap-2">
+            <span
+              class="text-sm text-app-ink"
+              [class.font-bold]="!item.isRead"
+              [class.font-semibold]="item.isRead"
+            >
+              {{ item.title }}
+            </span>
+            <span class="shrink-0 text-xs text-app-muted">{{ item.createdAt | timeAgo }}</span>
+          </div>
+          <div
+            class="mt-0.5 text-[13px] leading-snug"
+            [class]="item.isRead ? 'text-app-muted' : 'text-[#334155]'"
+          >
+            {{ item.message }}
+          </div>
+        </div>
+
+        @if (!item.isRead) {
+          <span class="mt-1.5 size-2 shrink-0 rounded-full bg-app-primary" aria-label="Unread"></span>
+        }
+      </div>
+    } @empty {
+      <div class="py-6 text-center text-sm text-app-muted">No notifications yet</div>
+    }
+  </div>
+</section>

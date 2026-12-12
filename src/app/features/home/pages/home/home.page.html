@@ -1,10 +1,14 @@
 <ion-content>
   <main class="flex min-h-full flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+16px)] pb-28">
-    <app-home-header />
-    <app-overdue-banner />
-    <app-balance-card />
-    <app-stay-card />
+     <app-home-header name="Ahmed Benali" [unreadCount]="2" />
+    <app-overdue-banner [payment]="overduePayment" />
+    <app-balance-card [summary]="summary" />
+    <app-stay-card [reservation]="reservation" />
     <app-quick-actions />
-    <app-recent-notifications />
+    <app-recent-notifications [notifications]="notifications" />
+    
+    <!-- <app-home-no-stay></app-home-no-stay> 
+    <app-home-error></app-home-error> -->
+ 
   </main>
 </ion-content>

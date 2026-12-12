@@ -1,1 +1,23 @@
-<p>home-header works!</p>
+<header class="flex items-center gap-3">
+  <app-avatar [name]="name()" />
+
+<div class="min-w-0 flex-1">
+  <div class="text-sm text-app-muted">{{ greeting() }}</div>
+  <div class="truncate text-xl font-extrabold tracking-tight text-app-ink">{{ name() }}</div>
+</div>
+
+  <a
+    routerLink="/notifications"
+    [attr.aria-label]="'Notifications, ' + unreadCount() + ' unread'"
+   class="relative flex size-12 items-center justify-center rounded-[14px] border border-app-border bg-app-surface! text-app-ink!"
+  >
+    <app-icon name="bell" [size]="22" />
+    @if (unreadCount() > 0) {
+      <span
+        class="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-[#F5F7FB] bg-[#D92D20] px-1 text-[11px] font-extrabold text-white"
+      >
+        {{ badge() }}
+      </span>
+    }
+  </a>
+</header>

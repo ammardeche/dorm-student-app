@@ -1,1 +1,16 @@
-<p>overdue-banner works!</p>
+<a
+  [routerLink]="['/tabs/payments', payment().id]"
+  role="alert"
+  class="flex items-center gap-3 rounded-[18px] bg-[#FEF3F2]! px-4 py-3.5 text-[#912018]! no-underline"
+>
+  <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#D92D20]! text-white">
+    <app-icon name="alert" [size]="20" />
+  </span>
+
+  <div class="min-w-0 flex-1 text-sm leading-snug">
+    <div class="font-bold">{{ title() }}</div>
+    <div>{{ details() }}</div>
+  </div>
+
+  <app-icon name="chevron-right" [size]="20" />
+</a>

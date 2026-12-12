@@ -1,1 +1,46 @@
-<p>home-skeleton works!</p>
+<!-- header -->
+<div class="flex items-center gap-3">
+  <div class="skeleton size-12 rounded-full"></div>
+  <div class="flex flex-1 flex-col gap-2">
+    <div class="skeleton h-3 w-[90px] rounded-[10px]"></div>
+    <div class="skeleton h-[18px] w-[150px] rounded-[10px]"></div>
+  </div>
+  <div class="skeleton size-12 rounded-[14px]"></div>
+</div>
+
+<!-- balance card (dark) -->
+<div class="flex flex-col gap-3.5 rounded-3xl bg-[#1E293B] p-[22px] [--skeleton-bg:#334155]">
+  <div class="skeleton h-3 w-[130px] rounded-[10px]"></div>
+  <div class="skeleton h-[34px] w-[200px] rounded-[10px]"></div>
+  <div class="skeleton h-2 w-full rounded-[10px]"></div>
+  <div class="grid grid-cols-3 gap-3">
+    <div class="skeleton h-8 rounded-[10px]"></div>
+    <div class="skeleton h-8 rounded-[10px]"></div>
+    <div class="skeleton h-8 rounded-[10px]"></div>
+  </div>
+</div>
+
+<!-- stay card -->
+<div
+  class="flex flex-col gap-3.5 rounded-3xl bg-[#1E293B] p-[22px] [--skeleton-bg:#334155] [--skeleton-shine:rgba(255,255,255,0.08)]!">"
+>
+  <div class="skeleton h-3 w-20 rounded-[10px]"></div>
+  <div class="flex items-center gap-3.5">
+    <div class="skeleton size-14 rounded-2xl"></div>
+    <div class="flex flex-1 flex-col gap-2">
+      <div class="skeleton h-4 w-[70%] rounded-[10px]"></div>
+      <div class="skeleton h-3 w-1/2 rounded-[10px]"></div>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 gap-2.5">
+    <div class="skeleton h-[58px] rounded-[14px]"></div>
+    <div class="skeleton h-[58px] rounded-[14px]"></div>
+  </div>
+</div>
+
+<!-- quick actions -->
+<div class="grid grid-cols-4 justify-items-center gap-2.5">
+  @for (item of quickActions; track item) {
+    <div class="skeleton size-[60px] rounded-[18px]"></div>
+  }
+</div>

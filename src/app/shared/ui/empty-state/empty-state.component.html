@@ -1,0 +1,10 @@
+<div class="flex flex-col items-center text-center">
+  <ng-content select="[illustration]" />
+
+  <div class="mt-5 text-[22px] font-extrabold tracking-tight text-app-ink" role="heading" aria-level="2">
+    {{ title() }}
+  </div>
+  <div class="mt-2.5 text-[15px] leading-relaxed text-app-ink-soft">{{ message() }}</div>
+
+  <ng-content />
+</div>

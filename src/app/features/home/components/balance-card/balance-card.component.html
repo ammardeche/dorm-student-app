@@ -1,1 +1,50 @@
-<p>balance-card works!</p>
+<section class="relative overflow-hidden rounded-3xl bg-[#0F172A] p-[22px] text-white">
+  <svg
+    class="pointer-events-none absolute -top-[120px] -right-[120px] opacity-60"
+    width="220"
+    height="220"
+    viewBox="0 0 220 220"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="110" cy="110" r="70" stroke="#334155" stroke-width="1.5" />
+    <circle cx="110" cy="110" r="105" stroke="#1E293B" stroke-width="1.5" />
+  </svg>
+
+  <div class="relative text-xs font-bold tracking-widest text-[#98A2B3] uppercase">Remaining balance</div>
+  <div class="relative mt-1.5 text-4xl font-extrabold tracking-tight">
+    {{ summary().remainingBalance | money }}
+  </div>
+
+  <div class="relative mt-4 flex h-2 overflow-hidden rounded bg-[#334155]" role="img" aria-label="Payment progress">
+    <span class="bg-[#6EE7B7]" [style.width.%]="paidPercent()"></span>
+    <span class="bg-[#F59E0B]" [style.width.%]="pendingPercent()"></span>
+    <span class="bg-[#FDA29B]" [style.width.%]="overduePercent()"></span>
+  </div>
+
+  <div class="relative mt-4 grid grid-cols-3 gap-2">
+    <div>
+      <div class="text-xs text-[#98A2B3]">Paid</div>
+      <div class="text-[15px] font-bold text-[#6EE7B7]">{{ summary().totalPaid | money: 0 }}</div>
+    </div>
+    <div>
+      <div class="text-xs text-[#98A2B3]">Pending · {{ summary().pendingCount }}</div>
+      <div class="text-[15px] font-bold text-[#F59E0B]">{{ summary().totalPending | money: 0 }}</div>
+    </div>
+    <div>
+      <div class="text-xs text-[#98A2B3]">Overdue · {{ summary().overdueCount }}</div>
+      <div class="text-[15px] font-bold text-[#FDA29B]">{{ summary().totalOverdue | money: 0 }}</div>
+    </div>
+  </div>
+
+  <div class="relative mt-4 mb-3 h-px bg-[#334155]"></div>
+
+  <div class="relative flex items-center justify-between text-[13px] text-[#CBD5E1]">
+    @if (nextPayment()) {
+      <span>{{ nextLabel() }}</span>
+    } @else {
+      <span>No upcoming payment</span>
+    }
+    <a routerLink="/tabs/payments" class="font-bold text-white! no-underline">View all</a>
+  </div>
+</section>

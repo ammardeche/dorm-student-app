@@ -1,11 +1,27 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
+import { IconComponent, type IconName } from '../../../../shared/ui/icon/icon.component';
+
+interface QuickAction {
+  label: string;
+  icon: IconName;
+  route: string;
+}
+
+const QUICK_ACTIONS: readonly QuickAction[] = [
+  { label: 'Invite guest', icon: 'user-plus', route: '/tabs/stay/invite' },
+  { label: 'Report issue', icon: 'wrench', route: '/tabs/reports/new' },
+  { label: 'Receipts', icon: 'receipt', route: '/tabs/payments' },
+  { label: 'Profile', icon: 'user', route: '/tabs/more' },
+];
 @Component({
   selector: 'app-quick-actions',
   templateUrl: './quick-actions.component.html',
   styleUrls: ['./quick-actions.component.scss'],
-  imports: [],
+  imports: [RouterLink, IconComponent],
 })
 export class QuickActionsComponent {
+  protected readonly actions = QUICK_ACTIONS;
   constructor() {}
 }

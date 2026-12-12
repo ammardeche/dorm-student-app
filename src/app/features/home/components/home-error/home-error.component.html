@@ -1,0 +1,23 @@
+<app-empty-state
+  title="Couldn’t load your dashboard"
+  message="Check your internet connection and try again. Your payments and room details are safe."
+>
+  <svg illustration width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <circle cx="60" cy="60" r="56" fill="#FEF3F2" />
+    <path
+      d="M30 52a44 44 0 0 1 60 0M40 63a30 30 0 0 1 40 0M50 74a15 15 0 0 1 20 0"
+      stroke="#D92D20"
+      stroke-width="5"
+      stroke-linecap="round"
+    />
+    <circle cx="60" cy="86" r="5" fill="#D92D20" />
+    <path d="M32 32l56 56" stroke="#0F172A" stroke-width="5" stroke-linecap="round" />
+  </svg>
+
+  <ion-button class="mt-7!" size="large" expand="block" (click)="retry.emit()" style="width: 100%">
+    <app-icon slot="start" name="refresh" [size]="20" />
+    Try again
+  </ion-button>
+
+  <div class="mt-4 text-[13px] text-app-muted">Session expired? You will be asked to sign in again.</div>
+</app-empty-state>
