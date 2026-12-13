@@ -9,6 +9,7 @@ import {
   type SegmentOption,
 } from '../../../../shared/ui/segmented-control/segmented-control.component';
 import { PaymentRowComponent } from '../../components/payment-row/payment-row.component';
+import { PaymentsEmptyComponent } from '../../components/payments-empty/payments-empty.component';
 import { PaymentsSummaryComponent } from '../../components/payments-summary/payments-summary.component';
 
 const PAYMENTS: Payment[] = [
@@ -86,6 +87,7 @@ const SUMMARY: PaymentSummary = {
     SegmentedControlComponent,
     PaymentRowComponent,
     InfoNoteComponent,
+    PaymentsEmptyComponent,
   ],
 })
 export class PaymentsPage {
@@ -103,9 +105,8 @@ export class PaymentsPage {
     return [
       { value: 'All', label: 'All', count: list.length },
       { value: 'Pending', label: 'Pending', count: count('Pending') },
-      { value: 'Overdue', label: 'Overdue', count: count('Pending') },
-      { value: 'Paid', label: 'Paid', count: count('Pending') },
-      // TODO (you): Overdue and Paid
+      { value: 'Overdue', label: 'Overdue', count: count('Overdue') },
+      { value: 'Paid', label: 'Paid', count: count('Paid') },
     ];
   });
 }

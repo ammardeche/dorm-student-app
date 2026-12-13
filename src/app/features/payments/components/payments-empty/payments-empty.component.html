@@ -1,0 +1,35 @@
+<app-empty-state
+  title="No payments yet"
+  message="Your monthly rent appears here on the 1st of each month once you have an active room. It is due on the 15th."
+>
+  <svg illustration width="180" height="140" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+    <rect x="30" y="18" width="120" height="104" rx="18" fill="#EEF2FF" />
+    <path
+      d="M58 34h64v84l-10-7-11 7-11-7-11 7-11-7-10 7z"
+      fill="#fff"
+      stroke="#0F172A"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <path d="M72 56h36M72 72h36M72 88h20" stroke="#D0D7E2" stroke-width="3" stroke-linecap="round" />
+    <circle cx="140" cy="28" r="16" fill="#F59E0B" />
+    <path d="M134 28h12" stroke="#0F172A" stroke-width="3" stroke-linecap="round" />
+  </svg>
+
+  <div
+    class="mt-6 grid w-full grid-cols-3 gap-2 rounded-[18px] border border-app-border bg-app-surface px-[18px] py-4 text-left shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+  >
+    <div>
+      <div class="text-xs text-app-muted">Paid</div>
+      <div class="text-[15px] font-bold">{{ 0 | money: 0 }}</div>
+    </div>
+    <div>
+      <div class="text-xs text-app-muted">Pending</div>
+      <div class="text-[15px] font-bold">{{ 0 | money: 0 }}</div>
+    </div>
+    <div>
+      <div class="text-xs text-app-muted">Overdue</div>
+      <div class="text-[15px] font-bold">{{ 0 | money: 0 }}</div>
+    </div>
+  </div>
+</app-empty-state>

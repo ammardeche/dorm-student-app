@@ -2,10 +2,12 @@ import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
-import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
-import {  IconComponent } from '../../../../shared/ui/icon/icon.component';
-import type { PAYMENTS } from './payments.mock';
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
+import { IconComponent } from '../../../../shared/ui/icon/icon.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+import { PAYMENT_LOOKS } from '../payments/payment-look';
+
+import { PAYMENTS } from './payments.mock';
 
 interface Fact {
   label: string;
