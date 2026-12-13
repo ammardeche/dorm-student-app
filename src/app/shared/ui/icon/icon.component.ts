@@ -13,6 +13,10 @@ export type IconName =
   | 'megaphone'
   | 'calendar'
   | 'refresh'
+  | 'clock'
+  | 'exit'
+  | 'check'
+  | 'refresh'
   | 'info';
 
 @Component({

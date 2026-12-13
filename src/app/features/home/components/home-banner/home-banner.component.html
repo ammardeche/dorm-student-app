@@ -1,15 +1,16 @@
 <a
-  [routerLink]="['/tabs/payments', payment().id]"
-  role="alert"
-  class="flex items-center gap-3 rounded-[18px] bg-[#FEF3F2]! px-4 py-3.5 text-[#912018]! no-underline"
+  [routerLink]="route()"
+  [attr.role]="look().role"
+  class="flex items-center gap-3 rounded-[18px] px-4 py-3.5 no-underline"
+  [class]="look().box"
 >
-  <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#D92D20]! text-white">
-    <app-icon name="alert" [size]="20" />
+  <span class="flex size-10 shrink-0 items-center justify-center rounded-xl text-white" [class]="look().iconBox">
+    <app-icon [name]="look().icon" [size]="20" />
   </span>
 
   <div class="min-w-0 flex-1 text-sm leading-snug">
-    <div class="font-bold">{{ title() }}</div>
-    <div>{{ details() }}</div>
+    <div class="font-bold">{{ heading() }}</div>
+    <div>{{ subtitle() }}</div>
   </div>
 
   <app-icon name="chevron-right" [size]="20" />

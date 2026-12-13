@@ -1,0 +1,22 @@
+<a [routerLink]="route()" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
+  <span
+    class="flex size-11 shrink-0 items-center justify-center rounded-xl"
+    [class]="look().tile"
+  >
+    <app-icon [name]="look().icon" [size]="20" />
+  </span>
+
+  <span class="min-w-0 flex-1">
+    <span class="block text-[15px] font-bold">{{ month() }}</span>
+    <span class="mt-0.5 block text-[13px] text-app-muted">{{ sub() }}</span>
+  </span>
+
+  <span class="text-right">
+    <span class="block text-[15px] font-bold">{{ payment().amount | money }}</span>
+    <span class="mt-0.5 block text-xs font-bold" [class]="look().text">
+      {{ payment().status }}
+    </span>
+  </span>
+
+  <app-icon name="chevron-right" [size]="18" class="text-app-muted" />
+</a>

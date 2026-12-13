@@ -3,14 +3,12 @@ import { IonContent } from '@ionic/angular';
 
 import type { AppNotification, Payment, PaymentSummary, Reservation } from '../../../../core/models';
 import { BalanceCardComponent } from '../../components/balance-card/balance-card.component';
+import { HomeBannerComponent } from '../../components/home-banner/home-banner.component';
 import { HomeHeaderComponent } from '../../components/home-header/home-header.component';
-import { HomeNoStayComponent } from '../../components/home-no-stay/home-no-stay.component';
 import type { HomeState } from '../../components/home-skeleton/HomeState';
-import { OverdueBannerComponent } from '../../components/overdue-banner/overdue-banner.component';
 import { QuickActionsComponent } from '../../components/quick-actions/quick-actions.component';
 import { RecentNotificationsComponent } from '../../components/recent-notifications/recent-notifications.component';
 import { StayCardComponent } from '../../components/stay-card/stay-card.component';
-import { HomeErrorComponent } from '../../components/home-error/home-error.component';
 
 @Component({
   selector: 'app-home',
@@ -18,14 +16,12 @@ import { HomeErrorComponent } from '../../components/home-error/home-error.compo
   imports: [
     IonContent,
     HomeHeaderComponent,
-    OverdueBannerComponent,
     BalanceCardComponent,
     StayCardComponent,
     QuickActionsComponent,
     RecentNotificationsComponent,
-    HomeNoStayComponent,
-    HomeErrorComponent
-],
+    HomeBannerComponent,
+  ],
 })
 export class HomePage {
   private readonly destroyRef = inject(DestroyRef);

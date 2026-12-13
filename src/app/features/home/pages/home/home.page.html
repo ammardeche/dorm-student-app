@@ -1,14 +1,19 @@
-<ion-content>
+<ion-content >
   <main class="flex min-h-full flex-col gap-5 px-5 pt-[calc(env(safe-area-inset-top)+16px)] pb-28">
      <app-home-header name="Ahmed Benali" [unreadCount]="2" />
-    <app-overdue-banner [payment]="overduePayment" />
+   <app-home-banner
+  variant="all-paid"
+  heading="November rent is overdue"
+  subtitle="590,00 zł · 24 days late"
+  route="/tabs/payments/1"
+/>
     <app-balance-card [summary]="summary" />
     <app-stay-card [reservation]="reservation" />
     <app-quick-actions />
     <app-recent-notifications [notifications]="notifications" />
-    
-    <!-- <app-home-no-stay></app-home-no-stay> 
-    <app-home-error></app-home-error> -->
+<!--     
+     <app-home-no-stay></app-home-no-stay> 
+    <app-home-error></app-home-error>  -->
  
   </main>
 </ion-content>

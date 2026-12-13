@@ -1,0 +1,12 @@
+<div>
+  <div class="text-xs text-[#98A2B3]">Paid</div>
+  <div class="text-[15px] font-bold text-[#6EE7B7]">{{ paid() | money: 0 }}</div>
+</div>
+<div>
+  <div class="text-xs text-[#98A2B3]">Pending · {{ pendingCount() }}</div>
+  <div class="text-[15px] font-bold text-[#F59E0B]">{{ pending() | money: 0 }}</div>
+</div>
+<div>
+  <div class="text-xs text-[#98A2B3]">Overdue · {{ overdueCount() }}</div>
+  <div class="text-[15px] font-bold text-[#FDA29B]">{{ overdue() | money: 0 }}</div>
+</div>
