@@ -1,1 +1,3 @@
-// TODO: the API base URL (browser vs Android emulator). Needs environment.ts.
+import { environment } from '../../../environments/environment.prod';
+
+export const baseUrl = environment.apiUrl;
