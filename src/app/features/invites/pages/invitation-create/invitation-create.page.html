@@ -1,0 +1,84 @@
+<app-page-header title="New invitation" backHref="/tabs/more/invites" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-[18px] pb-24">
+    <!-- Month banner. TODO: the month comes from the current date -->
+    <div class="flex items-center gap-3 rounded-[18px] bg-[#EEF2FF] px-4 py-3.5">
+      <svg class="shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+      <div class="text-sm leading-snug text-[#3730A3]">
+        <b>December 2026</b> · one night · free<br />
+        <span class="text-[13px]">This uses your invitation for this month.</span>
+      </div>
+    </div>
+
+    <!-- TODO @if: error box when the form is sent empty -->
+    <!--
+    <app-alert><b>Invalid request.</b> Fill in all three fields.</app-alert>
+    -->
+
+    <!-- Guest full name. TODO: error "Guest full name is required." -->
+    <app-text-field inputId="guest-name" label="Guest full name" placeholder="First and last name" />
+
+    <!-- Document type: opens the bottom sheet. TODO: shows the chosen type. Red border + message when empty:
+         "Choose the document your guest will bring." -->
+    <div class="flex flex-col gap-2">
+      <span id="document-label" class="text-sm font-semibold text-app-ink">Document type</span>
+      <button
+        type="button"
+        aria-labelledby="document-label"
+        aria-haspopup="listbox"
+        class="flex h-14 w-full items-center justify-between rounded-[14px]! border-[1.5px]! border-solid! border-[#D0D7E2]! bg-white! px-4 text-base! font-medium text-app-ink"
+        (click)="openSheet()"
+      >
+        <span>National ID card</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6476" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+    </div>
+
+    <!-- Document number. TODO: error "Document number is required." -->
+    <div class="flex flex-col gap-2">
+      <app-text-field inputId="document-number" label="Document number" placeholder="As written on the document" />
+      <span class="text-[13px] text-app-muted">Only the last 2 characters are shown in the app afterwards.</span>
+    </div>
+
+    <!-- TODO: submit the form. For now it goes to the success page -->
+    <ion-button class="mt-1.5!" type="button" size="large" expand="block" routerLink="../created" [replaceUrl]="true">
+      Send invitation
+    </ion-button>
+  </div>
+</ion-content>
+
+<!-- Document type sheet -->
+<ion-modal
+  class="document-sheet"
+  mode="md"
+  [isOpen]="sheetOpen()"
+  [initialBreakpoint]="1"
+  [breakpoints]="[0, 1]"
+  [handle]="true"
+  (didDismiss)="closeSheet()"
+>
+  <ng-template>
+    <div class="px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+32px)]" role="dialog" aria-label="Document type">
+      <div class="mb-1.5 flex items-center justify-between">
+        <h2 class="m-0! text-lg! font-extrabold! text-app-ink">Document type</h2>
+        <button type="button" aria-label="Close" class="flex size-11 items-center justify-center bg-transparent! text-app-muted" (click)="closeSheet()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+
+      <!-- TODO @for: the 6 types. The chosen one is bold with a check; tapping one closes the sheet -->
+      <div role="listbox">
+        <button type="button" role="option" aria-selected="true" class="flex h-14 w-full items-center justify-between border-b border-[#EEF1F5] bg-transparent! px-1 text-left text-base! font-bold text-app-ink" (click)="closeSheet()">
+          <span>National ID card</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+        </button>
+        <button type="button" role="option" aria-selected="false" class="flex h-14 w-full items-center justify-between border-b border-[#EEF1F5] bg-transparent! px-1 text-left text-base! font-medium text-app-ink" (click)="closeSheet()">Passport</button>
+        <button type="button" role="option" aria-selected="false" class="flex h-14 w-full items-center justify-between border-b border-[#EEF1F5] bg-transparent! px-1 text-left text-base! font-medium text-app-ink" (click)="closeSheet()">Driver licence</button>
+        <button type="button" role="option" aria-selected="false" class="flex h-14 w-full items-center justify-between border-b border-[#EEF1F5] bg-transparent! px-1 text-left text-base! font-medium text-app-ink" (click)="closeSheet()">Residence permit</button>
+        <button type="button" role="option" aria-selected="false" class="flex h-14 w-full items-center justify-between border-b border-[#EEF1F5] bg-transparent! px-1 text-left text-base! font-medium text-app-ink" (click)="closeSheet()">Student ID card</button>
+        <button type="button" role="option" aria-selected="false" class="flex h-14 w-full items-center justify-between border-b border-[#EEF1F5] bg-transparent! px-1 text-left text-base! font-medium text-app-ink" (click)="closeSheet()">Other</button>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>

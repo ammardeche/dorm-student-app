@@ -1,0 +1,70 @@
+<app-page-header title="Guest invitations" backHref="/tabs/more" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-[18px] pb-24">
+    <!-- Monthly allowance card.
+         TODO @if: when the invitation is already used this month (design "limit" state):
+         title "You have already used your invitation this month.", subtitle "December 2026 · 1 of 1 used · next on 1 January",
+         the ring is full (stroke-dasharray 113 113) and the button is disabled (grey) -->
+    <div class="rounded-3xl bg-app-ink p-5 text-white">
+      <div class="flex items-center gap-3.5">
+        <svg width="56" height="56" viewBox="0 0 44 44" aria-hidden="true" class="shrink-0">
+          <circle cx="22" cy="22" r="18" fill="none" stroke="#334155" stroke-width="5" />
+          <circle cx="22" cy="22" r="18" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="0.01 113" stroke-linecap="butt" transform="rotate(-90 22 22)" />
+        </svg>
+        <div class="flex-1">
+          <div class="text-base leading-snug font-extrabold">You can invite a guest this month.</div>
+          <div class="mt-1 text-[13px] text-[#98A2B3]">December 2026 · 0 of 1 used</div>
+        </div>
+      </div>
+
+      <ion-button class="mt-4!" type="button" size="large" expand="block" routerLink="new">
+        <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        Create invitation
+      </ion-button>
+    </div>
+
+    <!-- House rules -->
+    <div
+      class="flex items-start gap-3 rounded-[18px] border border-[#E4E8EF] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <svg class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+      <span class="text-[13px] leading-normal text-[#334155]">
+        <b>House rules</b><br />
+        One guest, once a month, for one night. Your guest shows the same document at reception, and the stay is free.
+      </span>
+    </div>
+
+    <h2 class="m-0! text-xs! font-bold tracking-widest text-app-muted uppercase">History</h2>
+
+    <!-- TODO @for: list of invitations. Tile and chip color depend on the status (Pending / Used / Expired).
+         The month and the name come from the invitation. If the list is empty, hide this card -->
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <a routerLink="1" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#047857]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M3 20a6 6 0 0 1 12 0M18 8v6M15 11h6" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Marta Kowalska</span>
+          <span class="mt-0.5 block text-[13px] text-app-muted">November 2026</span>
+        </span>
+        <span class="whitespace-nowrap rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-bold text-[#047857]">Used</span>
+        <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6476" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </a>
+
+      <a routerLink="2" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F1F4F8] text-[#475467]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M3 20a6 6 0 0 1 12 0M18 8v6M15 11h6" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Jan Wiśniewski</span>
+          <span class="mt-0.5 block text-[13px] text-app-muted">October 2026</span>
+        </span>
+        <span class="whitespace-nowrap rounded-full bg-[#F1F4F8] px-2.5 py-1 text-xs font-bold text-[#475467]">Expired</span>
+        <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6476" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+      </a>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,72 @@
+<app-page-header title="Invitation" backHref="/tabs/more/invites" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-[18px] pb-24">
+    <!-- Hero. This is the "Pending" state.
+         TODO: colors, chip text and the line depend on the status:
+         Pending  bg #FFF7E6 · text #92400E · chip #B45309 · "Waiting for your guest to arrive this month."
+         Used     bg #ECFDF5 · text #065F46 · chip #047857 · "Your guest stayed one night. Reception recorded the stay."
+         Expired  bg #F1F4F8 · text #344054 · chip #475467 · "Your guest did not arrive before the month ended." -->
+    <div class="rounded-3xl bg-[#FFF7E6] p-5 text-[#92400E]">
+      <span class="inline-block rounded-full bg-[#B45309] px-[11px] py-[5px] text-xs font-extrabold text-white">Pending</span>
+      <div class="mt-3.5 flex items-center gap-3.5">
+        <div class="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-app-ink text-[#F5F7FB]">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+        </div>
+        <div>
+          <div class="text-xl font-extrabold">Marta Kowalska</div>
+          <div class="text-sm opacity-85">December 2026</div>
+        </div>
+      </div>
+      <p class="m-0 mt-3 text-sm leading-normal">Waiting for your guest to arrive this month.</p>
+    </div>
+
+    <!-- Details. TODO: the values come from the invitation. "Reservation" is "Guest stay #1043" when used, "None" when expired -->
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+        <span class="text-sm text-app-muted">Guest document</span>
+        <span class="text-right text-sm font-bold">••45</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+        <span class="text-sm text-app-muted">Created</span>
+        <span class="text-right text-sm font-bold">8 Dec 2026, 18:20</span>
+      </div>
+      <div class="flex justify-between gap-4 py-3">
+        <span class="text-sm text-app-muted">Reservation</span>
+        <span class="text-right text-sm font-bold">Not created yet</span>
+      </div>
+    </div>
+
+    <!-- Progress. TODO @for: the steps depend on the status (Pending 3 steps, Used 2 steps, Expired 3 steps).
+         Done step: filled dot with the status color + colored line. Next step: empty dot + grey line -->
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white p-[18px] shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <h2 class="m-0! text-xs! font-bold tracking-widest text-app-muted uppercase">Progress</h2>
+
+      <div class="mt-3.5">
+        <div class="flex items-center gap-3">
+          <span class="size-4 shrink-0 rounded-full bg-[#B45309]"></span>
+          <span class="flex-1 text-sm font-semibold">Created</span>
+          <span class="text-[13px] text-app-muted">8 Dec 2026</span>
+        </div>
+        <div class="ml-[7px] h-[26px] w-0.5 bg-[#B45309]"></div>
+
+        <div class="flex items-center gap-3">
+          <span class="box-border size-4 shrink-0 rounded-full border-2 border-[#D0D7E2] bg-white"></span>
+          <span class="flex-1 text-sm font-semibold">Guest checked in at reception</span>
+          <span class="text-[13px] text-app-muted">Waiting</span>
+        </div>
+        <div class="ml-[7px] h-[26px] w-0.5 bg-[#E4E8EF]"></div>
+
+        <div class="flex items-center gap-3">
+          <span class="box-border size-4 shrink-0 rounded-full border-2 border-[#D0D7E2] bg-white"></span>
+          <span class="flex-1 text-sm font-semibold">Valid until</span>
+          <span class="text-[13px] text-app-muted">End of December</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
