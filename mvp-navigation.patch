@@ -1,0 +1,963 @@
+From d76d551f495986446e8602498f85e56cc7c83a78 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 03:12:12 +0100
+Subject: [PATCH] feat(navigation): wire MVP flow splash > language > slides >
+ login > home and all page links
+
+---
+ src/app/app.routes.ts                         |  9 ++--
+ .../features/auth/pages/login/login.page.ts   |  5 ++
+ .../features/auth/pages/splash/splash.page.ts |  2 +-
+ .../balance-card/balance-card.component.ts    |  3 +-
+ .../home-header/home-header.component.html    |  2 +-
+ .../home-header/home-header.component.ts      |  3 +-
+ .../quick-actions/quick-actions.component.ts  |  6 +--
+ .../recent-notifications.component.html       |  2 +-
+ .../recent-notifications.component.ts         |  3 +-
+ .../stay-card/stay-card.component.ts          |  3 +-
+ .../features/more/pages/more/more.page.html   | 16 +++---
+ src/app/features/more/pages/more/more.page.ts |  3 +-
+ .../notification-detail.page.html             |  4 +-
+ .../notification-detail.page.ts               |  3 +-
+ .../notifications/notifications.page.html     | 10 ++--
+ .../pages/notifications/notifications.page.ts |  6 ++-
+ .../pages/language/language.page.ts           |  3 +-
+ .../onboarding/pages/slides/slides.page.ts    | 10 ++--
+ .../pages/payments/payments.page.html         | 49 ++++++++++---------
+ .../change-password/change-password.page.html |  9 +++-
+ .../change-password/change-password.page.ts   |  6 ++-
+ .../password-changed/password-changed.page.ts |  3 +-
+ .../profile/pages/profile/profile.page.html   |  2 +-
+ .../profile/pages/profile/profile.page.ts     |  3 +-
+ .../profile/pages/settings/settings.page.html |  2 +
+ .../profile/pages/settings/settings.page.ts   |  3 +-
+ src/app/features/profile/profile.routes.ts    |  2 +-
+ .../reports-empty/reports-empty.component.ts  |  3 +-
+ .../report-create/report-create.page.html     | 11 ++++-
+ .../pages/report-create/report-create.page.ts |  3 +-
+ .../pages/report-detail/report-detail.page.ts |  3 +-
+ .../report-submitted/report-submitted.page.ts | 11 ++---
+ .../reports/pages/reports/reports.page.ts     |  3 +-
+ src/app/features/reports/reports.routes.ts    | 12 ++---
+ .../reservation-history.page.html             |  2 +-
+ .../reservation-history.page.ts               |  3 +-
+ .../features/stay/pages/stay/stay.page.html   |  6 ++-
+ src/app/features/stay/pages/stay/stay.page.ts |  5 +-
+ .../ui/page-header/page-header.component.html |  8 ++-
+ .../ui/page-header/page-header.component.ts   |  3 +-
+ 40 files changed, 150 insertions(+), 95 deletions(-)
+
+diff --git a/src/app/app.routes.ts b/src/app/app.routes.ts
+index bdf4a5c..82e8774 100644
+--- a/src/app/app.routes.ts
++++ b/src/app/app.routes.ts
+@@ -1,7 +1,8 @@
+ import type { Routes } from '@angular/router';
+ 
+ export const routes: Routes = [
+-  { path: '', redirectTo: 'language', pathMatch: 'full' },
++  // MVP: the app always starts at the splash screen
++  { path: '', redirectTo: 'splash', pathMatch: 'full' },
+ 
+   {
+     path: 'login',
+@@ -27,8 +28,6 @@ export const routes: Routes = [
+     path: 'language',
+     loadComponent: () => import('./features/onboarding/pages/language/language.page').then((m) => m.LanguagePage),
+   },
+-  {
+-    path: 'more',
+-    loadComponent: () => import('./features/more/pages/more/more.page').then((m) => m.MorePage),
+-  },
++  // MVP safety net: an unknown URL goes to Home instead of a blank screen
++  { path: '**', redirectTo: 'tabs/home' },
+ ];
+diff --git a/src/app/features/auth/pages/login/login.page.ts b/src/app/features/auth/pages/login/login.page.ts
+index cf226b6..72072ac 100644
+--- a/src/app/features/auth/pages/login/login.page.ts
++++ b/src/app/features/auth/pages/login/login.page.ts
+@@ -1,5 +1,6 @@
+ import { Component, inject, signal } from '@angular/core';
+ import { FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
++import { Router } from '@angular/router';
+ import { IonContent, IonButton } from '@ionic/angular';
+ 
+ import { AlertComponent } from '../../../../shared/ui/alert/alert/alert.component';
+@@ -14,6 +15,7 @@ import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/
+ export class LoginPage {
+   // *
+   private readonly fb = inject(NonNullableFormBuilder);
++  private readonly router = inject(Router);
+ 
+   protected readonly form = this.fb.group({
+     studentNumber: ['', Validators.required],
+@@ -30,5 +32,8 @@ export class LoginPage {
+     // 3. Call AuthService.login(...) (your RxJS task). Use finalize() to stop loading.
+     // 4. Success: navigate to '/tabs/home' with replaceUrl.
+     //    Error: set errorMessage (for example 'Invalid student number or password.').
++
++    // MVP: there is no real login yet, so the button goes straight to Home
++    void this.router.navigateByUrl('/tabs/home', { replaceUrl: true });
+   }
+ }
+diff --git a/src/app/features/auth/pages/splash/splash.page.ts b/src/app/features/auth/pages/splash/splash.page.ts
+index 86e39ab..4094ca1 100644
+--- a/src/app/features/auth/pages/splash/splash.page.ts
++++ b/src/app/features/auth/pages/splash/splash.page.ts
+@@ -37,7 +37,7 @@ export class SplashPage implements OnInit {
+     // so minTime
+     forkJoin([minTime$, token$])
+       .pipe(
+-        map(([, token]) => (token ? '/tabs/home' : '/login')),
++        map(([, token]) => (token ? '/tabs/home' : '/language')),
+         takeUntilDestroyed(this.destroyRef),
+       )
+       .subscribe((url) => this.router.navigateByUrl(url, { replaceUrl: true }));
+diff --git a/src/app/features/home/components/balance-card/balance-card.component.ts b/src/app/features/home/components/balance-card/balance-card.component.ts
+index b5ab655..907ee93 100644
+--- a/src/app/features/home/components/balance-card/balance-card.component.ts
++++ b/src/app/features/home/components/balance-card/balance-card.component.ts
+@@ -1,4 +1,5 @@
+ import { Component, computed, input } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ 
+ import type { Payment, PaymentSummary } from '../../../../core/models';
+ import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
+@@ -7,7 +8,7 @@ import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
+   selector: 'app-balance-card',
+   templateUrl: './balance-card.component.html',
+   styleUrls: ['./balance-card.component.scss'],
+-  imports: [MoneyPipe],
++  imports: [RouterLink, MoneyPipe],
+ })
+ export class BalanceCardComponent {
+   readonly summary = input.required<PaymentSummary>();
+diff --git a/src/app/features/home/components/home-header/home-header.component.html b/src/app/features/home/components/home-header/home-header.component.html
+index cd1f704..08b67fe 100644
+--- a/src/app/features/home/components/home-header/home-header.component.html
++++ b/src/app/features/home/components/home-header/home-header.component.html
+@@ -7,7 +7,7 @@
+ </div>
+ 
+   <a
+-    routerLink="/notifications"
++    routerLink="/tabs/notification"
+     [attr.aria-label]="'Notifications, ' + unreadCount() + ' unread'"
+    class="relative flex size-12 items-center justify-center rounded-[14px] border border-app-border bg-app-surface! text-app-ink!"
+   >
+diff --git a/src/app/features/home/components/home-header/home-header.component.ts b/src/app/features/home/components/home-header/home-header.component.ts
+index 9a4bd5b..5696cf4 100644
+--- a/src/app/features/home/components/home-header/home-header.component.ts
++++ b/src/app/features/home/components/home-header/home-header.component.ts
+@@ -1,4 +1,5 @@
+ import { Component, computed, input } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ 
+ import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
+ import { IconComponent } from '../../../../shared/ui/icon/icon.component';
+@@ -7,7 +8,7 @@ import { IconComponent } from '../../../../shared/ui/icon/icon.component';
+   selector: 'app-home-header',
+   templateUrl: './home-header.component.html',
+   styleUrls: ['./home-header.component.scss'],
+-  imports: [AvatarComponent, IconComponent],
++  imports: [RouterLink, AvatarComponent, IconComponent],
+ })
+ export class HomeHeaderComponent {
+   readonly name = input.required<string>();
+diff --git a/src/app/features/home/components/quick-actions/quick-actions.component.ts b/src/app/features/home/components/quick-actions/quick-actions.component.ts
+index 52b27fe..098695c 100644
+--- a/src/app/features/home/components/quick-actions/quick-actions.component.ts
++++ b/src/app/features/home/components/quick-actions/quick-actions.component.ts
+@@ -10,10 +10,10 @@ interface QuickAction {
+ }
+ 
+ const QUICK_ACTIONS: readonly QuickAction[] = [
+-  { label: 'Invite guest', icon: 'user-plus', route: '/tabs/stay/invite' },
+-  { label: 'Report issue', icon: 'wrench', route: '/tabs/reports/new' },
++  { label: 'Invite guest', icon: 'user-plus', route: '/tabs/more/invites' },
++  { label: 'Report issue', icon: 'wrench', route: '/tabs/more/profile/reports/create-report' },
+   { label: 'Receipts', icon: 'receipt', route: '/tabs/payments' },
+-  { label: 'Profile', icon: 'user', route: '/tabs/more' },
++  { label: 'Profile', icon: 'user', route: '/tabs/more/profile' },
+ ];
+ @Component({
+   selector: 'app-quick-actions',
+diff --git a/src/app/features/home/components/recent-notifications/recent-notifications.component.html b/src/app/features/home/components/recent-notifications/recent-notifications.component.html
+index a90bd7f..3eba72b 100644
+--- a/src/app/features/home/components/recent-notifications/recent-notifications.component.html
++++ b/src/app/features/home/components/recent-notifications/recent-notifications.component.html
+@@ -1,7 +1,7 @@
+ <section>
+   <div class="mb-2.5 flex items-center justify-between">
+     <span class="text-xs font-bold tracking-widest text-app-muted uppercase">Recent notifications</span>
+-    <a routerLink="/notifications" class="text-sm font-bold text-app-primary! no-underline">See all</a>
++    <a routerLink="/tabs/notification" class="text-sm font-bold text-app-primary! no-underline">See all</a>
+   </div>
+ 
+   <div
+diff --git a/src/app/features/home/components/recent-notifications/recent-notifications.component.ts b/src/app/features/home/components/recent-notifications/recent-notifications.component.ts
+index 2a38e5e..045d86b 100644
+--- a/src/app/features/home/components/recent-notifications/recent-notifications.component.ts
++++ b/src/app/features/home/components/recent-notifications/recent-notifications.component.ts
+@@ -1,4 +1,5 @@
+ import { Component, input } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ 
+ import type { AppNotification, NotificationType } from '../../../../core/models';
+ import { TimeAgoPipe } from '../../../../shared/pipes/time-ago-pipe';
+@@ -27,7 +28,7 @@ const NOTIFICATION_LOOKS: Record<NotificationType, NotificationLook> = {
+   selector: 'app-recent-notifications',
+   templateUrl: './recent-notifications.component.html',
+   styleUrls: ['./recent-notifications.component.scss'],
+-  imports: [IconComponent, TimeAgoPipe],
++  imports: [RouterLink, IconComponent, TimeAgoPipe],
+ })
+ export class RecentNotificationsComponent {
+   readonly notifications = input.required<AppNotification[]>();
+diff --git a/src/app/features/home/components/stay-card/stay-card.component.ts b/src/app/features/home/components/stay-card/stay-card.component.ts
+index 9fe277d..994f4c2 100644
+--- a/src/app/features/home/components/stay-card/stay-card.component.ts
++++ b/src/app/features/home/components/stay-card/stay-card.component.ts
+@@ -1,4 +1,5 @@
+ import { Component, computed, input } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ 
+ import type { Reservation } from '../../../../core/models';
+ import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
+@@ -7,7 +8,7 @@ import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
+   selector: 'app-stay-card',
+   templateUrl: './stay-card.component.html',
+   styleUrls: ['./stay-card.component.scss'],
+-  imports: [MoneyPipe],
++  imports: [RouterLink, MoneyPipe],
+ })
+ export class StayCardComponent {
+   readonly reservation = input.required<Reservation>();
+diff --git a/src/app/features/more/pages/more/more.page.html b/src/app/features/more/pages/more/more.page.html
+index 913ef37..ffe5eb3 100644
+--- a/src/app/features/more/pages/more/more.page.html
++++ b/src/app/features/more/pages/more/more.page.html
+@@ -4,7 +4,7 @@
+   <div class="flex flex-col gap-3.5 pb-24">
+     <!-- Profile card -->
+     <a
+-      href="#"
++      routerLink="/tabs/more/profile"
+       class="flex items-center gap-3.5 rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-4 text-app-ink! no-underline shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+     >
+       <div
+@@ -26,7 +26,7 @@
+     <div
+       class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+     >
+-      <a href="#" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/more/invites" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M3 20a6 6 0 0 1 12 0M18 8v6M15 11h6" /></svg>
+         </span>
+@@ -37,7 +37,7 @@
+         <svg class="shrink-0 text-app-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+       </a>
+ 
+-      <a href="#" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/more/profile/reports" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+         </span>
+@@ -48,7 +48,7 @@
+         <svg class="shrink-0 text-app-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+       </a>
+ 
+-      <a href="#" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/notification" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
+         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>
+         </span>
+@@ -66,7 +66,7 @@
+     <div
+       class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+     >
+-      <a href="#" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/more/profile" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+         </span>
+@@ -77,7 +77,7 @@
+         <svg class="shrink-0 text-app-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+       </a>
+ 
+-      <a href="#" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/more/profile/change-password" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+         </span>
+@@ -85,7 +85,7 @@
+         <svg class="shrink-0 text-app-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+       </a>
+ 
+-      <a href="#" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/more/profile/settings" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
+         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
+         </span>
+@@ -100,6 +100,8 @@
+     <!-- Log out -->
+     <button
+       type="button"
++      routerLink="/login"
++      [replaceUrl]="true"
+       class="flex h-[52px] items-center justify-center gap-2.5 rounded-2xl text-[15px] font-bold text-[#D92D20]"
+     >
+       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3" /></svg>
+diff --git a/src/app/features/more/pages/more/more.page.ts b/src/app/features/more/pages/more/more.page.ts
+index 1fe9aaf..c5fa16d 100644
+--- a/src/app/features/more/pages/more/more.page.ts
++++ b/src/app/features/more/pages/more/more.page.ts
+@@ -1,6 +1,7 @@
+ import { CommonModule } from '@angular/common';
+ import { Component } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
++import { RouterLink } from '@angular/router';
+ import { IonContent } from '@ionic/angular';
+ 
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+@@ -9,7 +10,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-head
+   selector: 'app-more',
+   templateUrl: './more.page.html',
+   styleUrls: ['./more.page.scss'],
+-  imports: [IonContent, CommonModule, FormsModule, PageHeaderComponent],
++  imports: [RouterLink, IonContent, CommonModule, FormsModule, PageHeaderComponent],
+ })
+ export class MorePage {
+   constructor() {}
+diff --git a/src/app/features/notifications/pages/notification-detail/notification-detail.page.html b/src/app/features/notifications/pages/notification-detail/notification-detail.page.html
+index cfd8d3d..8ce5369 100644
+--- a/src/app/features/notifications/pages/notification-detail/notification-detail.page.html
++++ b/src/app/features/notifications/pages/notification-detail/notification-detail.page.html
+@@ -1,4 +1,4 @@
+-<app-page-header title="Notification" backHref="/notifications" />
++<app-page-header title="Notification" backHref="/tabs/notification" />
+ 
+ <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+   <div class="flex flex-col gap-4 pb-24">
+@@ -49,7 +49,7 @@
+ 
+     <!-- TODO @if: this link exists only for payment reminders (goes to the payment detail) -->
+     <a
+-      href="#"
++      routerLink="/tabs/payments/2"
+       class="flex h-14 items-center justify-between rounded-2xl border border-[#E4E8EF] bg-white px-[18px] text-[15px] font-bold text-[#4F46E5]! no-underline"
+     >
+       See November payment
+diff --git a/src/app/features/notifications/pages/notification-detail/notification-detail.page.ts b/src/app/features/notifications/pages/notification-detail/notification-detail.page.ts
+index 3d0feba..fd07d73 100644
+--- a/src/app/features/notifications/pages/notification-detail/notification-detail.page.ts
++++ b/src/app/features/notifications/pages/notification-detail/notification-detail.page.ts
+@@ -1,6 +1,7 @@
+ import { CommonModule } from '@angular/common';
+ import { Component } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
++import { RouterLink } from '@angular/router';
+ import { IonContent } from '@ionic/angular';
+ 
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+@@ -9,7 +10,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-head
+   selector: 'app-notification-detail',
+   templateUrl: './notification-detail.page.html',
+   styleUrls: ['./notification-detail.page.scss'],
+-  imports: [IonContent, CommonModule, FormsModule, PageHeaderComponent],
++  imports: [RouterLink, IonContent, CommonModule, FormsModule, PageHeaderComponent],
+ })
+ export class NotificationDetailPage {
+   constructor() {}
+diff --git a/src/app/features/notifications/pages/notifications/notifications.page.html b/src/app/features/notifications/pages/notifications/notifications.page.html
+index bfc2417..3afc7de 100644
+--- a/src/app/features/notifications/pages/notifications/notifications.page.html
++++ b/src/app/features/notifications/pages/notifications/notifications.page.html
+@@ -18,7 +18,7 @@
+       class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+     >
+       <!-- 1. Payment reminder (unread) -->
+-      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/notification/1" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF7E6] text-[#B45309]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18" /></svg>
+         </span>
+@@ -35,7 +35,7 @@
+       </a>
+ 
+       <!-- 2. Announcement (unread) -->
+-      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/notification/2" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z" /><path d="M17 9a4 4 0 0 1 0 6" /></svg>
+         </span>
+@@ -52,7 +52,7 @@
+       </a>
+ 
+       <!-- 3. Check-in reminder (read) -->
+-      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/notification/3" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#047857]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+         </span>
+@@ -68,7 +68,7 @@
+       </a>
+ 
+       <!-- 4. Leave confirmation (read) -->
+-      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/notification/4" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+         <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F1F4F8] text-[#475467]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3" /></svg>
+         </span>
+@@ -84,7 +84,7 @@
+       </a>
+ 
+       <!-- 5. Announcement (read) -->
+-      <a href="#" class="flex gap-3 py-3.5 text-app-ink! no-underline">
++      <a routerLink="/tabs/notification/5" class="flex gap-3 py-3.5 text-app-ink! no-underline">
+         <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
+           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z" /><path d="M17 9a4 4 0 0 1 0 6" /></svg>
+         </span>
+diff --git a/src/app/features/notifications/pages/notifications/notifications.page.ts b/src/app/features/notifications/pages/notifications/notifications.page.ts
+index bcc850a..93dc5cc 100644
+--- a/src/app/features/notifications/pages/notifications/notifications.page.ts
++++ b/src/app/features/notifications/pages/notifications/notifications.page.ts
+@@ -1,4 +1,5 @@
+ import { Component, signal } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ import { IonContent } from '@ionic/angular';
+ 
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+@@ -14,7 +15,7 @@ type Filter = 'all' | 'unread';
+   selector: 'app-notifications',
+   templateUrl: './notifications.page.html',
+   styleUrl: './notifications.page.scss',
+-  imports: [IonContent, SegmentedControlComponent, PageHeaderComponent, NotificationsEmptyComponent],
++  imports: [RouterLink, IonContent, SegmentedControlComponent, PageHeaderComponent, NotificationsEmptyComponent],
+ })
+ export class NotificationsPage {
+   // TODO (you): the counts and the filtered list come from the real data
+@@ -23,5 +24,6 @@ export class NotificationsPage {
+     { value: 'unread', label: 'Unread', count: 2 },
+   ];
+   protected readonly filter = signal<Filter>('all');
+-  protected readonly notification = signal<boolean>(false);
++  // MVP: true = show the dummy list (false shows the empty state)
++  protected readonly notification = signal<boolean>(true);
+ }
+diff --git a/src/app/features/onboarding/pages/language/language.page.ts b/src/app/features/onboarding/pages/language/language.page.ts
+index d94b295..eaa5a71 100644
+--- a/src/app/features/onboarding/pages/language/language.page.ts
++++ b/src/app/features/onboarding/pages/language/language.page.ts
+@@ -52,7 +52,8 @@ export class LanguagePage {
+ 
+   protected confirm(): void {
+     // ... your other work here (save language, etc.)
+-    void this.router.navigateByUrl('/language');
++    // MVP: next screen of the onboarding
++    void this.router.navigateByUrl('/slides');
+   }
+ }
+ 
+diff --git a/src/app/features/onboarding/pages/slides/slides.page.ts b/src/app/features/onboarding/pages/slides/slides.page.ts
+index 553d37b..678fd3f 100644
+--- a/src/app/features/onboarding/pages/slides/slides.page.ts
++++ b/src/app/features/onboarding/pages/slides/slides.page.ts
+@@ -1,6 +1,7 @@
+ import { CommonModule } from '@angular/common';
+-import { Component, computed, signal } from '@angular/core';
++import { Component, computed, inject, signal } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
++import { Router } from '@angular/router';
+ import { IonContent, IonButton } from '@ionic/angular';
+ 
+ import { StepDotsComponentComponent } from '../../../../shared/ui/step-dots/step-dots-component/step-dots-component.component';
+@@ -49,8 +50,11 @@ export class SlidesPage {
+ 
+   private finish(): void {
+     // later: save the flag onboardingDone = true
+-    // }.router.navigateByUrl('/login', { replaceUrl: true });
+-    // this.router.navigateByUrl('/login', { replaceUrl: true });
++    // MVP: after the slides (or Skip) the user goes to the login
++    void this.router.navigateByUrl('/login', { replaceUrl: true });
+   }
++
++  private readonly router = inject(Router);
++
+   constructor() {}
+ }
+diff --git a/src/app/features/payments/pages/payments/payments.page.html b/src/app/features/payments/pages/payments/payments.page.html
+index a1b2f84..ed48635 100644
+--- a/src/app/features/payments/pages/payments/payments.page.html
++++ b/src/app/features/payments/pages/payments/payments.page.html
+@@ -1,29 +1,32 @@
+ <app-page-header title="Payments" subtitle="Room 204 · DS 1" />
+ 
+ <ion-content class="ion-padding">
+-  <!-- <div class="flex flex-col gap-[18px] pb-24">
+-    <app-payments-summary [summary]="summary" />
+-    <app-segmented-control 
+-     label="Filter payments by status"
+-[options]="options()" 
+- [(value)]="filter"
+-    ></app-segmented-control>
++  <!-- MVP: the list is on again (it was commented out and only the empty state showed) -->
++  @if (payments().length > 0) {
++    <div class="flex flex-col gap-[18px] pb-24">
++      <app-payments-summary [summary]="summary" />
++      <app-segmented-control
++        label="Filter payments by status"
++        [options]="options()"
++        [(value)]="filter"
++      ></app-segmented-control>
+ 
+-   <div class="-mt-1 flex items-center justify-between text-xs text-app-muted">
+-      <span class="font-bold tracking-widest uppercase">{{ heading() }}</span>
+-      <span>{{ countText() }}</span>
++      <div class="-mt-1 flex items-center justify-between text-xs text-app-muted">
++        <span class="font-bold tracking-widest uppercase">{{ heading() }}</span>
++        <span>{{ countText() }}</span>
++      </div>
++      <div class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1">
++        @for (payment of filtered(); track payment.id) {
++          <app-payment-row [payment]="payment" />
++        }
++      </div>
++
++      <app-info-note>
++        Rent is paid at your building reception by cash, card or bank transfer. Each payment appears
++        here once reception records it.
++      </app-info-note>
+     </div>
+-    <div class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1">
+-  @for (payment of filtered(); track payment.id) {
+-    <app-payment-row [payment]="payment" />
++  } @else {
++    <app-payments-empty />
+   }
+-</div>
+-
+-  <app-info-note>
+-  Rent is paid at your building reception by cash, card or bank transfer. Each payment appears
+-  here once reception records it.
+-</app-info-note>
+-
+-</div> -->
+- <app-payments-empty />
+-</ion-content>
+\ No newline at end of file
++</ion-content>
+diff --git a/src/app/features/profile/pages/change-password/change-password.page.html b/src/app/features/profile/pages/change-password/change-password.page.html
+index 07b7098..2a23b8a 100644
+--- a/src/app/features/profile/pages/change-password/change-password.page.html
++++ b/src/app/features/profile/pages/change-password/change-password.page.html
+@@ -57,7 +57,14 @@
+     />
+ 
+     <!-- Later: [disabled] until all rules are ok and both passwords match -->
+-    <ion-button class="mt-2!" type="button" size="large" expand="block">
++    <ion-button
++      class="mt-2!"
++      type="button"
++      size="large"
++      expand="block"
++      routerLink="/tabs/more/profile/password-changed"
++      [replaceUrl]="true"
++    >
+       Update password
+     </ion-button>
+   </div>
+diff --git a/src/app/features/profile/pages/change-password/change-password.page.ts b/src/app/features/profile/pages/change-password/change-password.page.ts
+index d45bbd6..7682e34 100644
+--- a/src/app/features/profile/pages/change-password/change-password.page.ts
++++ b/src/app/features/profile/pages/change-password/change-password.page.ts
+@@ -1,12 +1,14 @@
+ import { Component } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ import { IonContent, IonButton } from '@ionic/angular';
+-import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/text-field.component';
++
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
++import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/text-field.component';
+ 
+ @Component({
+   selector: 'app-change-password',
+   templateUrl: './change-password.page.html',
+   styleUrl: './change-password.page.scss',
+-  imports: [IonButton, IonContent, TextFieldComponent, PageHeaderComponent],
++  imports: [RouterLink, IonButton, IonContent, TextFieldComponent, PageHeaderComponent],
+ })
+ export class ChangePasswordPage {}
+diff --git a/src/app/features/profile/pages/password-changed/password-changed.page.ts b/src/app/features/profile/pages/password-changed/password-changed.page.ts
+index 2cebc0b..ff55da0 100644
+--- a/src/app/features/profile/pages/password-changed/password-changed.page.ts
++++ b/src/app/features/profile/pages/password-changed/password-changed.page.ts
+@@ -1,13 +1,14 @@
+ import { CommonModule } from '@angular/common';
+ import { Component } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
++import { RouterLink } from '@angular/router';
+ import { IonContent, IonButton } from '@ionic/angular';
+ 
+ @Component({
+   selector: 'app-password-changed',
+   templateUrl: './password-changed.page.html',
+   styleUrls: ['./password-changed.page.scss'],
+-  imports: [IonButton, IonContent, CommonModule, FormsModule],
++  imports: [RouterLink, IonButton, IonContent, CommonModule, FormsModule],
+ })
+ export class PasswordChangedPage  {
+   constructor() {}
+diff --git a/src/app/features/profile/pages/profile/profile.page.html b/src/app/features/profile/pages/profile/profile.page.html
+index 053bf58..663d970 100644
+--- a/src/app/features/profile/pages/profile/profile.page.html
++++ b/src/app/features/profile/pages/profile/profile.page.html
+@@ -70,7 +70,7 @@
+ 
+     <!-- Link to full info -->
+     <a
+-      href="#"
++      routerLink="/tabs/more/profile/personal-info"
+       class="flex h-[52px] items-center justify-between rounded-2xl border border-[#E4E8EF] bg-white px-[18px] text-[15px] font-bold text-[#4F46E5]! no-underline"
+     >
+       All personal information
+diff --git a/src/app/features/profile/pages/profile/profile.page.ts b/src/app/features/profile/pages/profile/profile.page.ts
+index ebc4d2c..4cc0a85 100644
+--- a/src/app/features/profile/pages/profile/profile.page.ts
++++ b/src/app/features/profile/pages/profile/profile.page.ts
+@@ -1,4 +1,5 @@
+ import { Component } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ import { IonContent } from '@ionic/angular';
+ 
+ import { InfoNoteComponent } from '../../../../shared/ui/info-note/info-note.component';
+@@ -8,6 +9,6 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-head
+   selector: 'app-profile',
+   templateUrl: './profile.page.html',
+   styleUrl: './profile.page.scss',
+-  imports: [IonContent, InfoNoteComponent, PageHeaderComponent],
++  imports: [RouterLink, IonContent, InfoNoteComponent, PageHeaderComponent],
+ })
+ export class ProfilePage {}
+diff --git a/src/app/features/profile/pages/settings/settings.page.html b/src/app/features/profile/pages/settings/settings.page.html
+index 4e6fbee..2189d4b 100644
+--- a/src/app/features/profile/pages/settings/settings.page.html
++++ b/src/app/features/profile/pages/settings/settings.page.html
+@@ -79,6 +79,8 @@
+     <!-- Log out. TODO: the confirm dialog ("Log out of Akademik?" Cancel / Log out) opens from this button -->
+     <button
+       type="button"
++      routerLink="/login"
++      [replaceUrl]="true"
+       class="flex h-[52px] items-center justify-center gap-2.5 rounded-2xl text-[15px] font-bold text-[#D92D20]"
+     >
+       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3" /></svg>
+diff --git a/src/app/features/profile/pages/settings/settings.page.ts b/src/app/features/profile/pages/settings/settings.page.ts
+index ac0993d..37ee283 100644
+--- a/src/app/features/profile/pages/settings/settings.page.ts
++++ b/src/app/features/profile/pages/settings/settings.page.ts
+@@ -1,6 +1,7 @@
+ import { CommonModule } from '@angular/common';
+ import { Component, signal } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
++import { RouterLink } from '@angular/router';
+ import { IonContent } from '@ionic/angular';
+ 
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+@@ -16,7 +17,7 @@ type Theme = 'light' | 'dark' | 'system';
+   selector: 'app-settings',
+   templateUrl: './settings.page.html',
+   styleUrls: ['./settings.page.scss'],
+-  imports: [IonContent, CommonModule, FormsModule, PageHeaderComponent, SegmentedControlComponent],
++  imports: [RouterLink, IonContent, CommonModule, FormsModule, PageHeaderComponent, SegmentedControlComponent],
+ })
+ export class SettingsPage {
+   protected readonly languages: readonly SegmentOption<Language>[] = [
+diff --git a/src/app/features/profile/profile.routes.ts b/src/app/features/profile/profile.routes.ts
+index ebdf3f5..5445aab 100644
+--- a/src/app/features/profile/profile.routes.ts
++++ b/src/app/features/profile/profile.routes.ts
+@@ -24,6 +24,6 @@ export const PROFILE_ROUTES: Routes = [
+   },
+   {
+     path: 'reports',
+-    loadChildren: () => import('../reports/reports.routes').then((m) => m.PAYMENTS_ROUTES),
++    loadChildren: () => import('../reports/reports.routes').then((m) => m.REPORTS_ROUTES),
+   },
+ ];
+diff --git a/src/app/features/reports/components/reports-empty/reports-empty.component.ts b/src/app/features/reports/components/reports-empty/reports-empty.component.ts
+index c92b73a..6c19cd1 100644
+--- a/src/app/features/reports/components/reports-empty/reports-empty.component.ts
++++ b/src/app/features/reports/components/reports-empty/reports-empty.component.ts
+@@ -1,10 +1,11 @@
+ import { Component } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ import { IonButton } from '@ionic/angular';
+ 
+ import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
+ 
+ @Component({
+-  imports: [IonButton, EmptyStateComponent],
++  imports: [RouterLink, IonButton, EmptyStateComponent],
+   selector: 'app-reports-empty',
+   templateUrl: './reports-empty.component.html',
+   host: { class: 'block pt-10' },
+diff --git a/src/app/features/reports/pages/report-create/report-create.page.html b/src/app/features/reports/pages/report-create/report-create.page.html
+index 19a7b97..5fd38c0 100644
+--- a/src/app/features/reports/pages/report-create/report-create.page.html
++++ b/src/app/features/reports/pages/report-create/report-create.page.html
+@@ -49,7 +49,16 @@
+       <!-- TODO @if: after a photo is chosen, show a 150px preview with a remove (X) button and a chip "radiator.jpg · 1.2 MB" -->
+     </div>
+ 
+-    <ion-button class="mt-2!" type="button" size="large" expand="block">Send report</ion-button>
++    <ion-button
++      class="mt-2!"
++      type="button"
++      size="large"
++      expand="block"
++      routerLink="../report-submitted"
++      [replaceUrl]="true"
++    >
++      Send report
++    </ion-button>
+   </div>
+ </ion-content>
+ 
+diff --git a/src/app/features/reports/pages/report-create/report-create.page.ts b/src/app/features/reports/pages/report-create/report-create.page.ts
+index 8dc6b2a..a40ae54 100644
+--- a/src/app/features/reports/pages/report-create/report-create.page.ts
++++ b/src/app/features/reports/pages/report-create/report-create.page.ts
+@@ -1,4 +1,5 @@
+ import { Component, signal } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ import { IonContent, IonButton, IonModal } from '@ionic/angular';
+ 
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+@@ -8,7 +9,7 @@ import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/
+   selector: 'app-report-create',
+   templateUrl: './report-create.page.html',
+   styleUrl: './report-create.page.scss',
+-  imports: [IonModal, IonButton, IonContent, TextFieldComponent, PageHeaderComponent],
++  imports: [RouterLink, IonModal, IonButton, IonContent, TextFieldComponent, PageHeaderComponent],
+ })
+ export class ReportCreatePage {
+   protected readonly sheetOpen = signal(false);
+diff --git a/src/app/features/reports/pages/report-detail/report-detail.page.ts b/src/app/features/reports/pages/report-detail/report-detail.page.ts
+index 545f978..bf2b1b5 100644
+--- a/src/app/features/reports/pages/report-detail/report-detail.page.ts
++++ b/src/app/features/reports/pages/report-detail/report-detail.page.ts
+@@ -1,7 +1,8 @@
+ import { Component } from '@angular/core';
+ import { IonContent } from '@ionic/angular';
+-import { ReportTimelineComponent } from '../../components/report-timeline/report-timeline.component';
++
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
++import { ReportTimelineComponent } from '../../components/report-timeline/report-timeline.component';
+ 
+ @Component({
+   selector: 'app-report-detail',
+diff --git a/src/app/features/reports/pages/report-submitted/report-submitted.page.ts b/src/app/features/reports/pages/report-submitted/report-submitted.page.ts
+index 101cce9..d3b7491 100644
+--- a/src/app/features/reports/pages/report-submitted/report-submitted.page.ts
++++ b/src/app/features/reports/pages/report-submitted/report-submitted.page.ts
+@@ -1,16 +1,13 @@
+-import { Component, OnInit } from '@angular/core';
+ import { CommonModule } from '@angular/common';
++import { Component } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
++import { RouterLink } from '@angular/router';
+ import { IonContent, IonHeader, IonTitle, IonToolbar, IonButton } from '@ionic/angular';
+ 
+ @Component({
+   selector: 'app-report-submitted',
+   templateUrl: './report-submitted.page.html',
+   styleUrls: ['./report-submitted.page.scss'],
+-  imports: [IonButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule],
++  imports: [RouterLink, IonButton, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule],
+ })
+-export class ReportSubmittedPage implements OnInit {
+-  constructor() {}
+-
+-  ngOnInit() {}
+-}
++export class ReportSubmittedPage {}
+diff --git a/src/app/features/reports/pages/reports/reports.page.ts b/src/app/features/reports/pages/reports/reports.page.ts
+index 17583d8..73115dc 100644
+--- a/src/app/features/reports/pages/reports/reports.page.ts
++++ b/src/app/features/reports/pages/reports/reports.page.ts
+@@ -1,4 +1,5 @@
+ import { Component } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ import { IonContent, IonButton } from '@ionic/angular';
+ 
+ import { InfoNoteComponent } from '../../../../shared/ui/info-note/info-note.component';
+@@ -8,6 +9,6 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-head
+   selector: 'app-reports',
+   templateUrl: './reports.page.html',
+   styleUrl: './reports.page.scss',
+-  imports: [IonButton, IonContent, PageHeaderComponent, InfoNoteComponent],
++  imports: [RouterLink, IonButton, IonContent, PageHeaderComponent, InfoNoteComponent],
+ })
+ export class ReportsPage {}
+diff --git a/src/app/features/reports/reports.routes.ts b/src/app/features/reports/reports.routes.ts
+index a310cea..e816f7c 100644
+--- a/src/app/features/reports/reports.routes.ts
++++ b/src/app/features/reports/reports.routes.ts
+@@ -1,6 +1,6 @@
+ import type { Routes } from '@angular/router';
+ 
+-export const PAYMENTS_ROUTES: Routes = [
++export const REPORTS_ROUTES: Routes = [
+   {
+     path: '',
+     loadComponent: () => import('./pages/reports/reports.page').then((m) => m.ReportsPage),
+@@ -9,13 +9,13 @@ export const PAYMENTS_ROUTES: Routes = [
+     path: 'create-report',
+     loadComponent: () => import('./pages/report-create/report-create.page').then((m) => m.ReportCreatePage),
+   },
+-  {
+-    path: ':id',
+-    loadComponent: () => import('./pages/report-detail/report-detail.page').then((m) => m.ReportDetailPage),
+-  },
+-
++  // this one must stay BEFORE ':id', or the router reads "report-submitted" as an id
+   {
+     path: 'report-submitted',
+     loadComponent: () => import('./pages/report-submitted/report-submitted.page').then((m) => m.ReportSubmittedPage),
+   },
++  {
++    path: ':id',
++    loadComponent: () => import('./pages/report-detail/report-detail.page').then((m) => m.ReportDetailPage),
++  },
+ ];
+diff --git a/src/app/features/stay/pages/reservation-history/reservation-history.page.html b/src/app/features/stay/pages/reservation-history/reservation-history.page.html
+index 8051354..cffe404 100644
+--- a/src/app/features/stay/pages/reservation-history/reservation-history.page.html
++++ b/src/app/features/stay/pages/reservation-history/reservation-history.page.html
+@@ -34,7 +34,7 @@
+ 
+       <!-- 2. Checked out -->
+       <a
+-        href="#"
++        routerLink="/tabs/stay/history/312"
+         class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline last:border-b-0"
+       >
+         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F1F4F8] text-[#475467]">
+diff --git a/src/app/features/stay/pages/reservation-history/reservation-history.page.ts b/src/app/features/stay/pages/reservation-history/reservation-history.page.ts
+index 07c0fff..c6ce8a5 100644
+--- a/src/app/features/stay/pages/reservation-history/reservation-history.page.ts
++++ b/src/app/features/stay/pages/reservation-history/reservation-history.page.ts
+@@ -1,6 +1,7 @@
+ import { CommonModule } from '@angular/common';
+ import { Component } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
++import { RouterLink } from '@angular/router';
+ import { IonContent } from '@ionic/angular';
+ 
+ import { InfoNoteComponent } from '../../../../shared/ui/info-note/info-note.component';
+@@ -10,7 +11,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-head
+   selector: 'app-reservation-history',
+   templateUrl: './reservation-history.page.html',
+   styleUrls: ['./reservation-history.page.scss'],
+-  imports: [IonContent, CommonModule, FormsModule, PageHeaderComponent, InfoNoteComponent],
++  imports: [RouterLink, IonContent, CommonModule, FormsModule, PageHeaderComponent, InfoNoteComponent],
+ })
+ export class ReservationHistoryPage {
+   constructor() {}
+diff --git a/src/app/features/stay/pages/stay/stay.page.html b/src/app/features/stay/pages/stay/stay.page.html
+index 0c746ed..0b8558c 100644
+--- a/src/app/features/stay/pages/stay/stay.page.html
++++ b/src/app/features/stay/pages/stay/stay.page.html
+@@ -1,4 +1,6 @@
+-<app-page-header title="My stay" />
++<app-page-header title="My stay">
++  <a action routerLink="/tabs/stay/history" class="text-sm font-bold text-[#4F46E5]! no-underline">History</a>
++</app-page-header>
+ 
+ <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+   <div class="flex flex-col gap-[18px] pb-24">
+@@ -49,7 +51,7 @@
+     <!-- reservation details button -->
+ 
+ <a
+-  href="#"
++  routerLink="/tabs/stay/detail"
+   class="flex h-14 items-center rounded-2xl bg-[#0F172A]! px-[18px] text-[15px] font-bold text-white! no-underline"
+ >
+   <span class="flex-1">Reservation details &amp; payments</span>
+diff --git a/src/app/features/stay/pages/stay/stay.page.ts b/src/app/features/stay/pages/stay/stay.page.ts
+index 24f6287..e62d72f 100644
+--- a/src/app/features/stay/pages/stay/stay.page.ts
++++ b/src/app/features/stay/pages/stay/stay.page.ts
+@@ -1,15 +1,16 @@
+ import { Component } from '@angular/core';
++import { RouterLink } from '@angular/router';
+ import { IonContent } from '@ionic/angular';
+ 
++import { DetailListComponent } from '../../../../shared/ui/detail-list/detail-list.component';
+ import { InfoTileComponent } from '../../../../shared/ui/info-tile/info-tile.component';
+ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+ import { StayHeroComponent } from '../../components/stay-hero/stay-hero.component';
+-import { DetailListComponent } from '../../../../shared/ui/detail-list/detail-list.component';
+ 
+ @Component({
+   selector: 'app-stay',
+   templateUrl: './stay.page.html',
+   styleUrl: './stay.page.scss',
+-  imports: [IonContent, InfoTileComponent, StayHeroComponent, PageHeaderComponent, DetailListComponent],
++  imports: [RouterLink, IonContent, InfoTileComponent, StayHeroComponent, PageHeaderComponent, DetailListComponent],
+ })
+ export class StayPage {}
+diff --git a/src/app/shared/ui/page-header/page-header.component.html b/src/app/shared/ui/page-header/page-header.component.html
+index 7674ff5..54a9a2b 100644
+--- a/src/app/shared/ui/page-header/page-header.component.html
++++ b/src/app/shared/ui/page-header/page-header.component.html
+@@ -1,3 +1,6 @@
++<!-- one slot, used by both layouts (a second <ng-content> with the same selector would stay empty) -->
++<ng-template #actionSlot><ng-content select="[action]" /></ng-template>
++
+ <ion-header class="ion-no-border">
+   <ion-toolbar
+     class="[--background:transparent] [--border-width:0] [--min-height:44px] [--padding-bottom:0] [--padding-end:var(--space-5)] [--padding-start:var(--space-5)] [--padding-top:var(--space-2)]"
+@@ -14,8 +17,8 @@
+       </ion-buttons>
+       <h1 class="m-0 text-[17px] font-bold text-app-ink">{{ title() }}</h1>
+       <ion-buttons slot="end">
+-  <ng-content select="[action]" />
+-</ion-buttons>
++        <ng-container [ngTemplateOutlet]="actionSlot" />
++      </ion-buttons>
+     } @else {
+       <div class="flex w-full items-center justify-between">
+         <h1 class="m-0 text-[28px] font-extrabold tracking-[-0.02em] text-app-ink">
+@@ -24,6 +27,7 @@
+         @if (subtitle(); as sub) {
+           <span class="text-[13px] font-semibold text-app-muted">{{ sub }}</span>
+         }
++        <ng-container [ngTemplateOutlet]="actionSlot" />
+       </div>
+     }
+   </ion-toolbar>
+diff --git a/src/app/shared/ui/page-header/page-header.component.ts b/src/app/shared/ui/page-header/page-header.component.ts
+index 02a6fd8..b9fd497 100644
+--- a/src/app/shared/ui/page-header/page-header.component.ts
++++ b/src/app/shared/ui/page-header/page-header.component.ts
+@@ -1,3 +1,4 @@
++import { NgTemplateOutlet } from '@angular/common';
+ import { Component, input } from '@angular/core';
+ import { IonHeader, IonToolbar, IonButtons, IonBackButton } from '@ionic/angular';
+ 
+@@ -5,7 +6,7 @@ import { IonHeader, IonToolbar, IonButtons, IonBackButton } from '@ionic/angular
+   selector: 'app-page-header',
+   templateUrl: './page-header.component.html',
+   styleUrls: ['./page-header.component.scss'],
+-  imports: [IonBackButton, IonButtons, IonToolbar, IonHeader],
++  imports: [IonBackButton, IonButtons, IonToolbar, IonHeader, NgTemplateOutlet],
+ })
+ export class PageHeaderComponent {
+   constructor() {}
+-- 
+2.43.0
+
