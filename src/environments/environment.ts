@@ -6,7 +6,7 @@ export const environment = {
   production: false,
   // Local .NET API (DormPaymentSystem.API, profile "http"). Every request goes to this address.
   // On the Android emulator, localhost is the emulator itself: use http://10.0.2.2:5001/api there.
-  apiUrl: 'http://localhost:5001/api',
+  apiUrl: 'http://localhost:5001',
 };
 
 /*

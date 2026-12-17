@@ -1,32 +1,39 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, type Observable } from 'rxjs';
+
+import type { ApiResponse } from '../models';
+
+import { baseUrl } from './api-config';
 
 @Service()
 export class ApiService {
-  http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-  //   post
-
-  post<TBody, TResponse>(url: string, body: TBody): Observable<TResponse> {
-    return this.http.post<TResponse>(url, body);
+  private url(path: string): string {
+    return `${baseUrl}${path}`;
   }
 
-  //   get
+  //   helper serveer sends {seccuss .. }
 
-  get<TResponse>(url: string): Observable<TResponse> {
-    return this.http.get<TResponse>(url);
+  private unwrap<T>(response: ApiResponse<T>): T {
+    return response.payload as T;
   }
 
-  //   update
 
-  put<TBody, TResponse>(url: string, body: TBody): Observable<TResponse> {
-    return this.http.put<TResponse>(url, body);
+  post<TBody, TResponse>(path: string, body: TBody): Observable<TResponse> {
+    return this.http.post<ApiResponse<TResponse>>(this.url(path), body).pipe(map((r) => this.unwrap(r)));
   }
 
-  //   post
+  get<TResponse>(path: string): Observable<TResponse> {
+    return this.http.get<ApiResponse<TResponse>>(this.url(path)).pipe(map((r) => this.unwrap(r)));
+  }
 
-  delete<TResponse>(url: string): Observable<TResponse> {
-    return this.http.delete<TResponse>(url);
+  put<TBody, TResponse>(path: string, body: TBody): Observable<TResponse> {
+    return this.http.put<ApiResponse<TResponse>>(this.url(path), body).pipe(map((r) => this.unwrap(r)));
+  }
+
+  delete<TResponse>(path: string): Observable<TResponse> {
+    return this.http.delete<ApiResponse<TResponse>>(this.url(path)).pipe(map((r) => this.unwrap(r)));
   }
 }
