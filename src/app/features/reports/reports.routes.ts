@@ -13,4 +13,9 @@ export const PAYMENTS_ROUTES: Routes = [
     path: ':id',
     loadComponent: () => import('./pages/report-detail/report-detail.page').then((m) => m.ReportDetailPage),
   },
+
+  {
+    path: 'report-submitted',
+    loadComponent: () => import('./pages/report-submitted/report-submitted.page').then((m) => m.ReportSubmittedPage),
+  },
 ];

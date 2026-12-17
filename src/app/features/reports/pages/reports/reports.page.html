@@ -1,3 +1,62 @@
-<ion-content>
-  <!-- TODO: my problem reports list -->
+<app-page-header title="Problem reports" backHref="/tabs/more" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-[18px] pb-24">
+    <ion-button type="button" size="large" expand="block" routerLink="create-report">
+      <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      New report
+    </ion-button>
+
+    <h2 class="text-xs font-bold uppercase tracking-[0.1em] text-app-muted">My reports · 3</h2>
+
+    <!-- Status filter. These are chips, not the segmented control. TODO: selected chip comes from a signal -->
+    <div class="flex gap-2" role="tablist" aria-label="Filter by status">
+      <button type="button" role="tab" aria-selected="true" class="h-[38px]! whitespace-nowrap rounded-full! bg-[#0F172A] px-3.5! text-[13px] font-bold text-white">All</button>
+      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-[#E4E8EF] bg-white px-3.5! text-[13px] font-bold text-[#334155]">Open</button>
+      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-[#E4E8EF] bg-white px-3.5! text-[13px] font-bold text-[#334155]">In progress</button>
+      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-[#E4E8EF] bg-white px-3.5! text-[13px] font-bold text-[#334155]">Resolved</button>
+    </div>
+
+    <!-- TODO @for: list of reports. Tile and chip color depend on the status -->
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <a routerLink="1" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF7E6] text-[#B45309]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Heater not working</span>
+          <span class="mt-0.5 block text-[13px] text-app-muted">Sent 2 Dec · 1 photo</span>
+        </span>
+        <span class="whitespace-nowrap rounded-full bg-[#FFF7E6] px-2.5 py-1 text-xs font-bold text-[#B45309]">In progress</span>
+      </a>
+
+      <a routerLink="2" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Window does not close</span>
+          <span class="mt-0.5 block text-[13px] text-app-muted">Sent 8 Dec</span>
+        </span>
+        <span class="whitespace-nowrap rounded-full bg-[#EEF2FF] px-2.5 py-1 text-xs font-bold text-[#4338CA]">Open</span>
+      </a>
+
+      <a routerLink="3" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#047857]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Shower drain blocked</span>
+          <span class="mt-0.5 block text-[13px] text-app-muted">Sent 14 Nov</span>
+        </span>
+        <span class="whitespace-nowrap rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-bold text-[#047857]">Resolved</span>
+      </a>
+
+      <!-- TODO @if: when a filter has no reports: "No reports with this status." (14px, muted, py-[18px]) -->
+    </div>
+
+    <app-info-note>Reports go to your building staff. You will see the status change here.</app-info-note>
+  </div>
 </ion-content>

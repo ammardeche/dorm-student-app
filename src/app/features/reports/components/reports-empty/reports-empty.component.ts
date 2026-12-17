@@ -1,0 +1,12 @@
+import { Component } from '@angular/core';
+import { IonButton } from '@ionic/angular';
+
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
+
+@Component({
+  imports: [IonButton, EmptyStateComponent],
+  selector: 'app-reports-empty',
+  templateUrl: './reports-empty.component.html',
+  host: { class: 'block pt-10' },
+})
+export class ReportsEmptyComponent {}

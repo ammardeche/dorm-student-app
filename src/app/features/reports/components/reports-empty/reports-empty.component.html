@@ -1,0 +1,23 @@
+<app-empty-state
+  title="No reports yet"
+  message="Something broken in your room? Send a report with a photo, and follow it until it is fixed."
+>
+  <div
+    illustration
+    class="relative flex h-32 w-[168px] items-center justify-center rounded-3xl bg-[#EEF2FF]"
+  >
+    <div
+      class="flex size-[76px] items-center justify-center rounded-[22px] border-[2.5px] border-[#0F172A] bg-white text-[#0F172A]"
+    >
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+    </div>
+    <span class="absolute right-[18px] top-3.5 size-[30px] rounded-full bg-[#F59E0B]"></span>
+  </div>
+
+  <div class="mt-6 w-full">
+    <ion-button type="button" size="large" expand="block" routerLink="create-report">
+      <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      New report
+    </ion-button>
+  </div>
+</app-empty-state>

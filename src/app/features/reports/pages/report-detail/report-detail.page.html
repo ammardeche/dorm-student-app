@@ -1,3 +1,28 @@
-<ion-content>
-  <!-- TODO: one report with status and photo -->
+<app-page-header title="Report" backHref="/tabs/more/profile/reports" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-4 pb-24">
+    <!-- Title block. TODO: pill color and text depend on the status -->
+    <div>
+      <span class="inline-block rounded-full bg-[#FFF7E6] px-[11px] py-[5px] text-xs font-extrabold text-[#B45309]">
+        In progress
+      </span>
+      <h1 class="m-0! mt-2.5! text-2xl font-extrabold tracking-[-0.01em] text-app-ink">Heater not working</h1>
+      <div class="mt-1 text-[13px] text-app-muted">Room 204 · sent 2 Dec 2026, 08:14</div>
+    </div>
+
+    <!-- TODO @if: only when the report has a photo. Later: <img> with the real photo -->
+    <div class="h-[150px] rounded-[18px] border border-[#E4E8EF] bg-[#D9D2C5]"></div>
+
+    <!-- Description -->
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-4 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <p class="m-0 text-[15px] leading-normal text-[#334155]">
+        The radiator under the window has been cold since Sunday. The valve turns but nothing changes.
+      </p>
+    </div>
+
+    <app-report-timeline />
+  </div>
 </ion-content>

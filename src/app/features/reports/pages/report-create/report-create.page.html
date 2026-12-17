@@ -1,3 +1,91 @@
-<ion-content>
-  <!-- TODO: create a report + choose a photo -->
+<app-page-header title="New report" backHref="/tabs/more/profile/reports" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-4 pb-24">
+    <!-- TODO @if: error box when the form is sent empty -->
+    <!--
+    <app-alert><b>Please add a title and a description.</b></app-alert>
+    -->
+
+    <!-- Title -->
+    <div class="flex flex-col gap-1.5">
+      <app-text-field
+        inputId="report-title"
+        label="Title"
+        placeholder="e.g. Heater not working"
+      />
+      <!-- TODO: counter. Max 150 -->
+      <div class="flex justify-end text-[13px] text-app-muted">0 / 150</div>
+    </div>
+
+    <!-- Description -->
+    <div class="flex flex-col gap-2">
+      <label for="report-description" class="text-sm font-semibold text-app-ink">What happened?</label>
+      <textarea
+        id="report-description"
+        rows="4"
+        placeholder="Where is the problem and since when?"
+        class="h-[116px] w-full resize-none rounded-[14px]! border-[1.5px] border-[#D0D7E2] bg-white! px-4 py-3.5 text-base! leading-normal! font-medium! text-app-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-slate-400 focus:border-app-primary focus:shadow-[0_0_0_4px_#EEF2FF]"
+      ></textarea>
+      <!-- TODO: counter. Max 2000 -->
+      <div class="flex justify-end text-[13px] text-app-muted">0 / 2000</div>
+    </div>
+
+    <!-- Photo -->
+    <div class="flex flex-col gap-2">
+      <span class="text-sm font-semibold text-app-ink">
+        Photo <span class="font-medium text-app-muted">(optional)</span>
+      </span>
+
+      <button
+        type="button"
+        class="flex h-24 w-full flex-col items-center justify-center gap-1.5 rounded-2xl border-[1.5px] border-dashed border-[#B8C2D1] bg-[#F8FAFF] text-sm font-bold text-[#4F46E5]"
+        (click)="openSheet()"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+        Add a photo
+      </button>
+
+      <!-- TODO @if: after a photo is chosen, show a 150px preview with a remove (X) button and a chip "radiator.jpg · 1.2 MB" -->
+    </div>
+
+    <ion-button class="mt-2!" type="button" size="large" expand="block">Send report</ion-button>
+  </div>
 </ion-content>
+
+<!-- Add a photo sheet -->
+<ion-modal
+  class="photo-sheet"
+  mode="md"
+  [isOpen]="sheetOpen()"
+  [initialBreakpoint]="1"
+  [breakpoints]="[0, 1]"
+  [handle]="true"
+  (didDismiss)="closeSheet()"
+>
+  <ng-template>
+    <div class="flex flex-col gap-2.5 px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+16px)]">
+      <h2 class="m-0 text-lg font-extrabold text-app-ink">Add a photo</h2>
+
+      <button
+        type="button"
+        class="flex h-[60px] items-center gap-3.5 rounded-2xl border border-[#E4E8EF] bg-white px-4 text-[15px] font-bold text-app-ink"
+      >
+        <svg class="text-[#4F46E5]" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+        Take a photo
+      </button>
+
+      <button
+        type="button"
+        class="flex h-[60px] items-center gap-3.5 rounded-2xl border border-[#E4E8EF] bg-white px-4 text-[15px] font-bold text-app-ink"
+      >
+        <svg class="text-[#4F46E5]" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 8" /></svg>
+        Choose from library
+      </button>
+
+      <button type="button" class="h-[52px] text-[15px] font-bold text-app-muted" (click)="closeSheet()">
+        Cancel
+      </button>
+    </div>
+  </ng-template>
+</ion-modal>
