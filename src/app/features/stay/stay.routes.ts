@@ -6,8 +6,18 @@ export const STAY_ROUTES: Routes = [
     path: '',
     loadComponent: () => import('./pages/stay/stay.page').then((m) => m.StayPage),
   },
+
   {
-    path: 'invite',
-    loadComponent: () => import('./pages/invite-guest/invite-guest.page').then((m) => m.InviteGuestPage),
+    path: 'history',
+    loadComponent: () =>
+      import('./pages/reservation-history/reservation-history.page').then((m) => m.ReservationHistoryPage),
+  },
+  {
+    path: 'history/:id',
+    loadComponent: () => import('./pages/past-stay/past-stay.page').then((m) => m.PastStayPage),
+  },
+  {
+    path: ':id',
+    loadComponent: () => import('./pages/stay-detail/stay-detail.page').then((m) => m.StayDetailPage),
   },
 ];

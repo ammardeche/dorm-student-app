@@ -1,3 +1,62 @@
-<ion-content>
-  <!-- TODO: my stay: room, dates, guests -->
+<app-page-header title="My stay" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-[18px] pb-24">
+    <app-stay-hero />
+
+    <section class="grid grid-cols-2 gap-2.5">
+      <app-info-tile>
+        <svg icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="15" rx="2" />
+          <path d="M4 10h16M9 3v4M15 3v4" />
+        </svg>
+        <span label>Check-in</span>
+        <span value>1 Oct 2026</span>
+      </app-info-tile>
+
+      <app-info-tile>
+        <svg icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 21V4h10v17M4 21h16" />
+          <circle cx="13" cy="12.5" r=".8" />
+        </svg>
+        <span label>Check-out</span>
+        <span value>Not set</span>
+      </app-info-tile>
+
+      <app-info-tile>
+        <svg icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="3" />
+          <path d="M3 10h18" />
+        </svg>
+        <span label>Monthly rate</span>
+        <span value>590,00 zł</span>
+      </app-info-tile>
+
+      <app-info-tile>
+        <svg icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />
+          <path d="M9 8h6M9 12h6" />
+        </svg>
+        <span label>Total so far</span>
+        <span value>1 770,00 zł</span>
+      </app-info-tile>
+    </section>
+
+    <!-- floor card + dark link: same HTML as my last message -->
+
+    <app-detail-list />
+
+    <!-- reservation details button -->
+
+<a
+  href="#"
+  class="flex h-14 items-center rounded-2xl bg-[#0F172A]! px-[18px] text-[15px] font-bold text-white! no-underline"
+>
+  <span class="flex-1">Reservation details &amp; payments</span>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m9 6 6 6-6 6" />
+  </svg>
+</a>
+
+  </div>
 </ion-content>

@@ -21,10 +21,9 @@ export const routes: Routes = [
       },
       {
         path: 'more',
-        loadChildren: () => import('../../features/profile/profile.routes').then((m) => m.PROFILE_ROUTES),
+        loadChildren: () => import('../../features/more/more.routes').then((m) => m.MORE_ROUTES),
       },
-      { path: '', redirectTo: '/tabs/home', pathMatch: 'full' },
     ],
   },
-  { path: '', redirectTo: '/tabs/home', pathMatch: 'full' },
+  // { path: '', redirectTo: '/tabs/home', pathMatch: 'full' },
 ];

@@ -1,3 +1,85 @@
-<ion-content>
-  <!-- TODO: my profile -->
+<app-page-header title="Profile" backHref="/tabs/more" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-3.5 pb-24">
+    <!-- Hero -->
+    <div class="flex flex-col items-center gap-1.5 pb-1 pt-1.5">
+      <div
+        class="flex size-[88px] items-center justify-center rounded-full bg-[#0F172A] text-[30px] font-extrabold text-[#F5F7FB]"
+      >
+        AB
+      </div>
+      <div class="text-2xl font-extrabold">Ahmed Benali</div>
+      <div class="text-sm text-app-muted">Student · S098083</div>
+      <span class="rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-bold text-[#047857]">
+        Active
+      </span>
+    </div>
+
+    <!-- Account -->
+    <h2 class="text-xs font-bold uppercase tracking-[0.1em] text-app-muted">Account</h2>
+    <!--  @for -->
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+        <span class="text-sm text-app-muted">Student number</span>
+        <span class="text-right text-sm font-bold">S098083</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+        <span class="text-sm text-app-muted">Enrolled</span>
+        <span class="text-right text-sm font-bold">1 Oct 2026</span>
+      </div>
+      <div class="flex justify-between gap-4 py-3">
+        <span class="text-sm text-app-muted">Departure date</span>
+        <span class="text-right text-sm font-bold">Not set</span>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <h2 class="text-xs font-bold uppercase tracking-[0.1em] text-app-muted">Contact</h2>
+    <!--  @for -->
+  <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+        <span class="text-sm text-app-muted">Email</span>
+        <span class="text-right text-sm font-bold">a.benali@example.com</span>
+      </div>
+      <div class="flex justify-between gap-4 py-3">
+        <span class="text-sm text-app-muted">Phone</span>
+        <span class="text-right text-sm font-bold">+48 512 345 678</span>
+      </div>
+    </div>
+
+    <!-- Accommodation -->
+     <!--  @for -->
+    <h2 class="text-xs font-bold uppercase tracking-[0.1em] text-app-muted">Accommodation</h2>
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+        <span class="text-sm text-app-muted">Building</span>
+        <span class="text-right text-sm font-bold">DS 1 Filon</span>
+      </div>
+      <div class="flex justify-between gap-4 py-3">
+        <span class="text-sm text-app-muted">Room</span>
+        <span class="text-right text-sm font-bold">204 · Floor 2</span>
+      </div>
+    </div>
+
+    <!-- Link to full info -->
+    <a
+      href="#"
+      class="flex h-[52px] items-center justify-between rounded-2xl border border-[#E4E8EF] bg-white px-[18px] text-[15px] font-bold text-[#4F46E5]! no-underline"
+    >
+      All personal information
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+    </a>
+
+    <app-info-note>
+      Something wrong? Your details are managed by the dormitory office. Ask reception to
+      correct them.
+    </app-info-note>
+  </div>
 </ion-content>

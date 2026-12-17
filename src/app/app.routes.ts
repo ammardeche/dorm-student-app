@@ -27,4 +27,8 @@ export const routes: Routes = [
     path: 'language',
     loadComponent: () => import('./features/onboarding/pages/language/language.page').then((m) => m.LanguagePage),
   },
+  {
+    path: 'more',
+    loadComponent: () => import('./features/more/pages/more/more.page').then((m) => m.MorePage),
+  },
 ];

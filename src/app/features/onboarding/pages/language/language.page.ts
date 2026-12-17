@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
 
 import { FlagComponent } from '../../../../shared/ui/flag/flag.component';
@@ -28,13 +29,14 @@ const TEXTS = {
   selector: 'app-language',
   templateUrl: './language.page.html',
   styleUrls: ['./language.page.scss'],
-  imports: [IonButton, IonContent, FlagComponent, CommonModule, FormsModule],
+  imports: [IonButton, IonContent, FlagComponent, CommonModule, FormsModule, RouterLink],
 })
 export class LanguagePage {
   constructor() {}
 
   // TODO (you): read the real phone language, not a fixed value.
   protected readonly deviceLang: Lang = 'pl';
+  private readonly router = inject(Router);
 
   protected readonly options = [
     { id: 'pl', name: 'Polski', note: 'Polish' },
@@ -49,6 +51,8 @@ export class LanguagePage {
   }
 
   protected confirm(): void {
-    // TODO (you): save the language, then go to '/onboarding/slides'.
+    // ... your other work here (save language, etc.)
+    void this.router.navigateByUrl('/language');
   }
 }
+

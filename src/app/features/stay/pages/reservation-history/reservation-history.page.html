@@ -1,0 +1,76 @@
+<app-page-header title="Reservation history" backHref="/tabs/stay" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-[18px] pb-24">
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-bold tracking-widest text-app-muted uppercase">3 stays · DS 1 Filon</span>
+      <span class="text-xs text-app-muted">Newest first</span>
+    </div>
+
+    <section
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <!-- 1. Active -->
+      <a
+        routerLink="/tabs/stay/detail"
+        class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline last:border-b-0"
+      >
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5" />
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Room 204</span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-app-muted">Oct 2026 – now</span>
+        </span>
+        <span class="rounded-full bg-[#EEF2FF] px-2.5 py-1 text-xs font-bold whitespace-nowrap text-[#4338CA]">
+          Active
+        </span>
+        <svg class="shrink-0 text-app-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </a>
+
+      <!-- 2. Checked out -->
+      <a
+        href="#"
+        class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline last:border-b-0"
+      >
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F1F4F8] text-[#475467]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5" />
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Room 312</span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-app-muted">Mar – Jun 2026</span>
+        </span>
+        <span class="rounded-full bg-[#F1F4F8] px-2.5 py-1 text-xs font-bold whitespace-nowrap text-[#475467]">
+          Checked out
+        </span>
+        <svg class="shrink-0 text-app-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </a>
+
+      <!-- 3. Cancelled (not a link in the design) -->
+      <div class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 last:border-b-0">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#FEF3F2] text-[#D92D20]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5" />
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[15px] font-bold">Room 108</span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-app-muted">Feb 2026 · cancelled</span>
+        </span>
+        <span class="rounded-full bg-[#FEF3F2] px-2.5 py-1 text-xs font-bold whitespace-nowrap text-[#D92D20]">
+          Cancelled
+        </span>
+      </div>
+    </section>
+
+    <app-info-note>Only your own stays are listed. Ask reception if a stay is missing.</app-info-note>
+  </div>
+</ion-content>

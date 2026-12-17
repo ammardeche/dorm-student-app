@@ -1,0 +1,103 @@
+<app-page-header title="Reservation details" backHref="/tabs/stay" />
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-[18px] pb-24">
+    <!-- Details -->
+    <section
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <div class="flex items-center justify-between pt-3.5 pb-1.5">
+        <span class="text-[17px] font-extrabold">Room 204 · Floor 2</span>
+        <span class="rounded-full bg-[#EEF2FF] px-2.5 py-1 text-xs font-bold whitespace-nowrap text-[#4338CA]">
+          Active
+        </span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Type</span>
+        <span class="text-right text-sm font-bold">Student stay</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Building</span>
+        <span class="text-right text-sm font-bold">DS 1 Filon</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Check-in</span>
+        <span class="text-right text-sm font-bold">1 Oct 2026</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Check-out</span>
+        <span class="text-right text-sm font-bold">Not set</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Length so far</span>
+        <span class="text-right text-sm font-bold">69 nights</span>
+      </div>
+    </section>
+
+    <!-- Cost -->
+    <section
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <div class="pt-4 pb-1.5 text-xs font-bold tracking-widest text-app-muted uppercase">Cost</div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Monthly rate (fixed at check-in)</span>
+        <span class="text-right text-sm font-bold">590,00 zł</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Total amount</span>
+        <span class="text-right text-sm font-bold">1 770,00 zł</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Paid</span>
+        <span class="text-right text-sm font-bold text-[#047857]">590,00 zł</span>
+      </div>
+      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+        <span class="text-sm text-app-muted">Still to pay</span>
+        <span class="text-right text-sm font-bold text-[#D92D20]">1 180,00 zł</span>
+      </div>
+    </section>
+
+    <!-- Payment breakdown (native details/summary: opens and closes without TypeScript) -->
+    <details
+      open
+      class="group rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <summary
+        class="flex cursor-pointer list-none items-center justify-between py-3.5 text-[15px] font-bold [&::-webkit-details-marker]:hidden"
+      >
+        <span>Payment breakdown · 3</span>
+        <svg class="group-open:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+        <svg class="hidden group-open:block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 15 6-6 6 6" />
+        </svg>
+      </summary>
+
+      <div class="border-t border-[#EEF1F5]">
+        <div class="flex items-center gap-3 border-b border-[#EEF1F5] py-3 last:border-b-0">
+          <span class="size-2.5 rounded-full bg-[#B45309]"></span>
+          <span class="flex-1 text-sm font-semibold">December 2026</span>
+          <span class="text-sm font-bold">590,00 zł</span>
+          <span class="w-[72px] text-right text-xs font-bold text-[#B45309]">Pending</span>
+        </div>
+        <div class="flex items-center gap-3 border-b border-[#EEF1F5] py-3 last:border-b-0">
+          <span class="size-2.5 rounded-full bg-[#D92D20]"></span>
+          <span class="flex-1 text-sm font-semibold">November 2026</span>
+          <span class="text-sm font-bold">590,00 zł</span>
+          <span class="w-[72px] text-right text-xs font-bold text-[#D92D20]">Overdue</span>
+        </div>
+        <div class="flex items-center gap-3 border-b border-[#EEF1F5] py-3 last:border-b-0">
+          <span class="size-2.5 rounded-full bg-[#047857]"></span>
+          <span class="flex-1 text-sm font-semibold">October 2026</span>
+          <span class="text-sm font-bold">590,00 zł</span>
+          <span class="w-[72px] text-right text-xs font-bold text-[#047857]">Paid</span>
+        </div>
+      </div>
+    </details>
+
+    <app-info-note>
+      The monthly rate is saved when you check in, so later price changes do not affect this stay.
+    </app-info-note>
+  </div>
+</ion-content>
