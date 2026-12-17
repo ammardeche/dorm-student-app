@@ -2,9 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
+import { finalize } from 'rxjs';
 
 import { AlertComponent } from '../../../../shared/ui/alert/alert/alert.component';
 import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/text-field.component';
+import { AuthService } from '../../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -16,6 +18,7 @@ export class LoginPage {
   // *
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
 
   protected readonly form = this.fb.group({
     studentNumber: ['', Validators.required],
@@ -28,12 +31,24 @@ export class LoginPage {
   protected submit(): void {
     // TODO (you):
     // 1. If the form is invalid: markAllAsTouched() and stop.
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
     // 2. loading = true, clear the old error, disable the form.
+    this.loading.set(true);
+    const { studentNumber, password } = this.form.getRawValue();
     // 3. Call AuthService.login(...) (your RxJS task). Use finalize() to stop loading.
-    // 4. Success: navigate to '/tabs/home' with replaceUrl.
-    //    Error: set errorMessage (for example 'Invalid student number or password.').
+    this.authService
+      .login(studentNumber, password)
+      .pipe(finalize(() => this.loading.set(false)))
+      .subscribe({
+        next: () => {
+          this.router.navigate(['/tabs/home']);
+        },
+        error: () => this.errorMessage.set('Invalid student number or password.'),
+      });
 
     // MVP: there is no real login yet, so the button goes straight to Home
-    void this.router.navigateByUrl('/tabs/home', { replaceUrl: true });
   }
 }
