@@ -13,10 +13,10 @@ export class AuthService {
   private readonly session = signal<StudentLoginResponse | null>(null);
   private readonly token = signal(this.tokenStorage.get());
   readonly fullName = computed(() => this.session()?.fullName ?? '');
-  readonly isLoggedIn = computed(() => this.token !== null);
+  readonly isLoggedIn = computed(() => this.token() !== null);
 
   login(studentNumber: string, password: string): Observable<StudentLoginResponse> {
-    return this.authApi.StudentLogin({ studentNumber, password }).pipe(
+    return this.authApi.studentLogin({ studentNumber, password }).pipe(
       tap((res) => {
         this.session.set(res);
         this.tokenStorage.save(res.token);
@@ -30,5 +30,4 @@ export class AuthService {
     this.token.set(null);
     this.session.set(null);
   }
-  
 }

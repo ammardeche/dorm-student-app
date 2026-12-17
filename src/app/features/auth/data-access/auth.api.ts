@@ -9,7 +9,7 @@ import type { StudentLoginRequest, StudentLoginResponse } from '../../../core/mo
 export class AuthApi {
   private readonly apiService = inject(ApiService);
 
-  StudentLogin(body: StudentLoginRequest): Observable<StudentLoginResponse> {
+  studentLogin(body: StudentLoginRequest): Observable<StudentLoginResponse> {
     return this.apiService.post<StudentLoginRequest, StudentLoginResponse>(API_ENDPOINTS.auth.studentLogin, body);
   }
 }

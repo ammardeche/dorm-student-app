@@ -44,7 +44,7 @@ export class LoginPage {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: () => {
-          this.router.navigate(['/tabs/home']);
+          this.router.navigateByUrl('/tabs/home', { replaceUrl: true });
         },
         error: () => this.errorMessage.set('Invalid student number or password.'),
       });

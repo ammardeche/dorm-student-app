@@ -2,17 +2,17 @@ import { Service } from '@angular/core';
 
 @Service()
 export class TokenStorage {
-  private readonly KeyToken = 'token';
+  private readonly keyToken = 'token';
 
   get(): string | null {
-    return localStorage.getItem(this.KeyToken);
+    return localStorage.getItem(this.keyToken);
   }
 
   save(token: string): void {
-    return localStorage.setItem(this.KeyToken, token);
+    localStorage.setItem(this.keyToken, token);
   }
 
   clear(): void {
-    localStorage.removeItem(this.KeyToken);
+    localStorage.removeItem(this.keyToken);
   }
 }
