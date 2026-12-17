@@ -10,10 +10,10 @@ interface QuickAction {
 }
 
 const QUICK_ACTIONS: readonly QuickAction[] = [
-  { label: 'Invite guest', icon: 'user-plus', route: '/tabs/stay/invite' },
-  { label: 'Report issue', icon: 'wrench', route: '/tabs/reports/new' },
+  { label: 'Invite guest', icon: 'user-plus', route: '/tabs/more/invites' },
+  { label: 'Report issue', icon: 'wrench', route: '/tabs/more/profile/reports/create-report' },
   { label: 'Receipts', icon: 'receipt', route: '/tabs/payments' },
-  { label: 'Profile', icon: 'user', route: '/tabs/more' },
+  { label: 'Profile', icon: 'user', route: '/tabs/more/profile' },
 ];
 @Component({
   selector: 'app-quick-actions',

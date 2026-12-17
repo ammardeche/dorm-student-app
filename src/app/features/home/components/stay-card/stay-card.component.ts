@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import type { Reservation } from '../../../../core/models';
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
@@ -7,7 +8,7 @@ import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
   selector: 'app-stay-card',
   templateUrl: './stay-card.component.html',
   styleUrls: ['./stay-card.component.scss'],
-  imports: [MoneyPipe],
+  imports: [RouterLink, MoneyPipe],
 })
 export class StayCardComponent {
   readonly reservation = input.required<Reservation>();

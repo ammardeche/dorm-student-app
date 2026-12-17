@@ -1,7 +1,8 @@
 import type { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'language', pathMatch: 'full' },
+  // MVP: the app always starts at the splash screen
+  { path: '', redirectTo: 'splash', pathMatch: 'full' },
 
   {
     path: 'login',
@@ -27,8 +28,6 @@ export const routes: Routes = [
     path: 'language',
     loadComponent: () => import('./features/onboarding/pages/language/language.page').then((m) => m.LanguagePage),
   },
-  {
-    path: 'more',
-    loadComponent: () => import('./features/more/pages/more/more.page').then((m) => m.MorePage),
-  },
+  // MVP safety net: an unknown URL goes to Home instead of a blank screen
+  { path: '**', redirectTo: 'tabs/home' },
 ];

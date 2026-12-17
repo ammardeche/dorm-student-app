@@ -24,6 +24,6 @@ export const PROFILE_ROUTES: Routes = [
   },
   {
     path: 'reports',
-    loadChildren: () => import('../reports/reports.routes').then((m) => m.PAYMENTS_ROUTES),
+    loadChildren: () => import('../reports/reports.routes').then((m) => m.REPORTS_ROUTES),
   },
 ];

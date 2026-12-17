@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
 
 import { AlertComponent } from '../../../../shared/ui/alert/alert/alert.component';
@@ -14,6 +15,7 @@ import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/
 export class LoginPage {
   // *
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly router = inject(Router);
 
   protected readonly form = this.fb.group({
     studentNumber: ['', Validators.required],
@@ -30,5 +32,8 @@ export class LoginPage {
     // 3. Call AuthService.login(...) (your RxJS task). Use finalize() to stop loading.
     // 4. Success: navigate to '/tabs/home' with replaceUrl.
     //    Error: set errorMessage (for example 'Invalid student number or password.').
+
+    // MVP: there is no real login yet, so the button goes straight to Home
+    void this.router.navigateByUrl('/tabs/home', { replaceUrl: true });
   }
 }

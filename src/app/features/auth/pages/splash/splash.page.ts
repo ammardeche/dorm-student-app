@@ -37,7 +37,7 @@ export class SplashPage implements OnInit {
     // so minTime
     forkJoin([minTime$, token$])
       .pipe(
-        map(([, token]) => (token ? '/tabs/home' : '/login')),
+        map(([, token]) => (token ? '/tabs/home' : '/language')),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((url) => this.router.navigateByUrl(url, { replaceUrl: true }));

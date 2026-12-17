@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
 import { IconComponent } from '../../../../shared/ui/icon/icon.component';
@@ -7,7 +8,7 @@ import { IconComponent } from '../../../../shared/ui/icon/icon.component';
   selector: 'app-home-header',
   templateUrl: './home-header.component.html',
   styleUrls: ['./home-header.component.scss'],
-  imports: [AvatarComponent, IconComponent],
+  imports: [RouterLink, AvatarComponent, IconComponent],
 })
 export class HomeHeaderComponent {
   readonly name = input.required<string>();

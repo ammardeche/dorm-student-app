@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { IonContent } from '@ionic/angular';
-import { ReportTimelineComponent } from '../../components/report-timeline/report-timeline.component';
+
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+import { ReportTimelineComponent } from '../../components/report-timeline/report-timeline.component';
 
 @Component({
   selector: 'app-report-detail',

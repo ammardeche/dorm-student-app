@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import type { Payment, PaymentSummary } from '../../../../core/models';
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
@@ -7,7 +8,7 @@ import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
   selector: 'app-balance-card',
   templateUrl: './balance-card.component.html',
   styleUrls: ['./balance-card.component.scss'],
-  imports: [MoneyPipe],
+  imports: [RouterLink, MoneyPipe],
 })
 export class BalanceCardComponent {
   readonly summary = input.required<PaymentSummary>();

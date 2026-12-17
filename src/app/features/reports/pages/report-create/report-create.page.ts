@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IonContent, IonButton, IonModal } from '@ionic/angular';
 
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
@@ -8,7 +9,7 @@ import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/
   selector: 'app-report-create',
   templateUrl: './report-create.page.html',
   styleUrl: './report-create.page.scss',
-  imports: [IonModal, IonButton, IonContent, TextFieldComponent, PageHeaderComponent],
+  imports: [RouterLink, IonModal, IonButton, IonContent, TextFieldComponent, PageHeaderComponent],
 })
 export class ReportCreatePage {
   protected readonly sheetOpen = signal(false);

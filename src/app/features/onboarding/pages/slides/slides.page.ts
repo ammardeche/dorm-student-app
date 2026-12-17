@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
 
 import { StepDotsComponentComponent } from '../../../../shared/ui/step-dots/step-dots-component/step-dots-component.component';
@@ -49,8 +50,11 @@ export class SlidesPage {
 
   private finish(): void {
     // later: save the flag onboardingDone = true
-    // }.router.navigateByUrl('/login', { replaceUrl: true });
-    // this.router.navigateByUrl('/login', { replaceUrl: true });
+    // MVP: after the slides (or Skip) the user goes to the login
+    void this.router.navigateByUrl('/login', { replaceUrl: true });
   }
+
+  private readonly router = inject(Router);
+
   constructor() {}
 }

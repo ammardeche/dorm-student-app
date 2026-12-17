@@ -1,4 +1,5 @@
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import type { AppNotification, NotificationType } from '../../../../core/models';
 import { TimeAgoPipe } from '../../../../shared/pipes/time-ago-pipe';
@@ -27,7 +28,7 @@ const NOTIFICATION_LOOKS: Record<NotificationType, NotificationLook> = {
   selector: 'app-recent-notifications',
   templateUrl: './recent-notifications.component.html',
   styleUrls: ['./recent-notifications.component.scss'],
-  imports: [IconComponent, TimeAgoPipe],
+  imports: [RouterLink, IconComponent, TimeAgoPipe],
 })
 export class RecentNotificationsComponent {
   readonly notifications = input.required<AppNotification[]>();

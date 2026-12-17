@@ -49,7 +49,16 @@
       <!-- TODO @if: after a photo is chosen, show a 150px preview with a remove (X) button and a chip "radiator.jpg · 1.2 MB" -->
     </div>
 
-    <ion-button class="mt-2!" type="button" size="large" expand="block">Send report</ion-button>
+    <ion-button
+      class="mt-2!"
+      type="button"
+      size="large"
+      expand="block"
+      routerLink="../report-submitted"
+      [replaceUrl]="true"
+    >
+      Send report
+    </ion-button>
   </div>
 </ion-content>
 

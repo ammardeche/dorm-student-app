@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
@@ -16,7 +17,7 @@ type Theme = 'light' | 'dark' | 'system';
   selector: 'app-settings',
   templateUrl: './settings.page.html',
   styleUrls: ['./settings.page.scss'],
-  imports: [IonContent, CommonModule, FormsModule, PageHeaderComponent, SegmentedControlComponent],
+  imports: [RouterLink, IonContent, CommonModule, FormsModule, PageHeaderComponent, SegmentedControlComponent],
 })
 export class SettingsPage {
   protected readonly languages: readonly SegmentOption<Language>[] = [

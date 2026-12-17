@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { IonHeader, IonToolbar, IonButtons, IonBackButton } from '@ionic/angular';
 
@@ -5,7 +6,7 @@ import { IonHeader, IonToolbar, IonButtons, IonBackButton } from '@ionic/angular
   selector: 'app-page-header',
   templateUrl: './page-header.component.html',
   styleUrls: ['./page-header.component.scss'],
-  imports: [IonBackButton, IonButtons, IonToolbar, IonHeader],
+  imports: [IonBackButton, IonButtons, IonToolbar, IonHeader, NgTemplateOutlet],
 })
 export class PageHeaderComponent {
   constructor() {}

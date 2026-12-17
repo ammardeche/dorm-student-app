@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
@@ -14,7 +15,7 @@ type Filter = 'all' | 'unread';
   selector: 'app-notifications',
   templateUrl: './notifications.page.html',
   styleUrl: './notifications.page.scss',
-  imports: [IonContent, SegmentedControlComponent, PageHeaderComponent, NotificationsEmptyComponent],
+  imports: [RouterLink, IonContent, SegmentedControlComponent, PageHeaderComponent, NotificationsEmptyComponent],
 })
 export class NotificationsPage {
   // TODO (you): the counts and the filtered list come from the real data
@@ -23,5 +24,6 @@ export class NotificationsPage {
     { value: 'unread', label: 'Unread', count: 2 },
   ];
   protected readonly filter = signal<Filter>('all');
-  protected readonly notification = signal<boolean>(false);
+  // MVP: true = show the dummy list (false shows the empty state)
+  protected readonly notification = signal<boolean>(true);
 }

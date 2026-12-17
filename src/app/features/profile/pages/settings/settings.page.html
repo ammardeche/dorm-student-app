@@ -79,6 +79,8 @@
     <!-- Log out. TODO: the confirm dialog ("Log out of Akademik?" Cancel / Log out) opens from this button -->
     <button
       type="button"
+      routerLink="/login"
+      [replaceUrl]="true"
       class="flex h-[52px] items-center justify-center gap-2.5 rounded-2xl text-[15px] font-bold text-[#D92D20]"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3" /></svg>

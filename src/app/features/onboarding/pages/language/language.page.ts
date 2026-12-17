@@ -52,7 +52,8 @@ export class LanguagePage {
 
   protected confirm(): void {
     // ... your other work here (save language, etc.)
-    void this.router.navigateByUrl('/language');
+    // MVP: next screen of the onboarding
+    void this.router.navigateByUrl('/slides');
   }
 }
 
