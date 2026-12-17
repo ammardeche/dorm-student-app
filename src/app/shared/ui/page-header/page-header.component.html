@@ -1,13 +1,14 @@
 <!-- one slot, used by both layouts (a second <ng-content> with the same selector would stay empty) -->
 <ng-template #actionSlot><ng-content select="[action]" /></ng-template>
 
-<ion-header class="ion-no-border">
+<ion-header class="ion-no-border" mode="ios" [translucent]="true">
   <ion-toolbar
     class="[--background:var(--ion-background-color)] [--border-width:0] [--min-height:44px] [--padding-bottom:0] [--padding-end:var(--space-5)] [--padding-start:var(--space-5)] [--padding-top:var(--space-2)]"
   >
     @if (backHref(); as href) {
       <ion-buttons slot="start" class="-ms-2.5">
         <ion-back-button
+          mode="ios"
           [defaultHref]="href"
           text=""
           icon="assets/icon/arrow-left.svg"

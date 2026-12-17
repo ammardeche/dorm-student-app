@@ -14,7 +14,8 @@ import { routes } from './app/app.routes';
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
-    provideIonicAngular({ animated: true }),
+    // MVP: iOS-style page transition (slide) so headers do not overlap when going back. Remove `{ mode: 'ios' }` to go back to the Android style.
+    provideIonicAngular({ mode: 'ios' }),
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
   ],
 });
