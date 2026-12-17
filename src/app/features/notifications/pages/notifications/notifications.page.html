@@ -1,3 +1,111 @@
-<ion-content>
-  <!-- TODO: notifications list -->
+<app-page-header title="Notifications" backHref="/tabs/home">
+  <button action type="button" class="h-11 px-1 text-sm font-bold text-[#4F46E5]">
+    Mark all as read
+  </button>
+</app-page-header>
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  <div class="flex flex-col gap-4 pb-24">
+    <app-segmented-control
+      label="Filter notifications"
+      [options]="options"
+      [(value)]="filter"
+    />
+
+  @if (notification()) {
+<!-- TODO @for: the rows are a real list of notifications. Unread: bold title + dot. Tile color depends on the type -->
+    <div
+      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+    >
+      <!-- 1. Payment reminder (unread) -->
+      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF7E6] text-[#B45309]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-sm font-extrabold">Payment reminder</span>
+            <span class="text-xs text-app-muted">2 h</span>
+          </span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-[#334155]">
+            Please pay your November rent at reception. It is 24 days late.
+          </span>
+        </span>
+        <span class="size-2 shrink-0 self-center rounded-full bg-[#4F46E5]" aria-label="Unread"></span>
+      </a>
+
+      <!-- 2. Announcement (unread) -->
+      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z" /><path d="M17 9a4 4 0 0 1 0 6" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-sm font-extrabold">Kitchen maintenance</span>
+            <span class="text-xs text-app-muted">Yesterday</span>
+          </span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-[#334155]">
+            The floor 2 kitchen is closed on Thursday from 10:00 to 14:00.
+          </span>
+        </span>
+        <span class="size-2 shrink-0 self-center rounded-full bg-[#4F46E5]" aria-label="Unread"></span>
+      </a>
+
+      <!-- 3. Check-in reminder (read) -->
+      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#047857]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-sm font-semibold">Room inspection</span>
+            <span class="text-xs text-app-muted">3 Dec</span>
+          </span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-app-muted">
+            Inspection of floor 2 rooms on 12 December. Please be in or leave the room tidy.
+          </span>
+        </span>
+      </a>
+
+      <!-- 4. Leave confirmation (read) -->
+      <a href="#" class="flex gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F1F4F8] text-[#475467]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h10M17 9l3 3-3 3" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-sm font-semibold">Staying next semester?</span>
+            <span class="text-xs text-app-muted">28 Nov</span>
+          </span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-app-muted">
+            Confirm at reception if you stay in the dormitory next semester.
+          </span>
+        </span>
+      </a>
+
+      <!-- 5. Announcement (read) -->
+      <a href="#" class="flex gap-3 py-3.5 text-app-ink! no-underline">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z" /><path d="M17 9a4 4 0 0 1 0 6" /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex items-baseline justify-between gap-2">
+            <span class="text-sm font-semibold">Clean your room</span>
+            <span class="text-xs text-app-muted">20 Nov</span>
+          </span>
+          <span class="mt-0.5 block text-[13px] leading-snug text-app-muted">
+            Please clean your room before the weekend inspection.
+          </span>
+        </span>
+      </a>
+    </div>
+  }
+  @else {
+<!-- TODO: after "Mark all as read", a dark toast "All notifications marked as read" appears -->
+ 
+      <app-notifications-empty />
+  }
+
+ 
+  </div>
 </ion-content>

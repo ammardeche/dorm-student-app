@@ -23,6 +23,11 @@ export const routes: Routes = [
         path: 'more',
         loadChildren: () => import('../../features/more/more.routes').then((m) => m.MORE_ROUTES),
       },
+      {
+        path: 'notification',
+        loadChildren: () =>
+          import('../../features/notifications/notifications.routes').then((m) => m.NOTIFICATIONS_ROUTES),
+      },
     ],
   },
   // { path: '', redirectTo: '/tabs/home', pathMatch: 'full' },

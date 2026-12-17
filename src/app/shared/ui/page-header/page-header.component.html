@@ -13,6 +13,9 @@
         ></ion-back-button>
       </ion-buttons>
       <h1 class="m-0 text-[17px] font-bold text-app-ink">{{ title() }}</h1>
+      <ion-buttons slot="end">
+  <ng-content select="[action]" />
+</ion-buttons>
     } @else {
       <div class="flex w-full items-center justify-between">
         <h1 class="m-0 text-[28px] font-extrabold tracking-[-0.02em] text-app-ink">
