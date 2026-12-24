@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { forkJoin, interval, map, of, take, timer } from 'rxjs';
 
+import { AuthService } from '../../auth.service';
+
 @Component({
   selector: 'app-splash',
   templateUrl: './splash.page.html',
@@ -12,6 +14,8 @@ import { forkJoin, interval, map, of, take, timer } from 'rxjs';
   imports: [IonContent],
 })
 export class SplashPage implements OnInit {
+  private readonly authService = inject(AuthService);
+
   private readonly lineMs = 1700;
   protected readonly taglines = [
     'Your room, rent and dorm life in one place',
@@ -31,13 +35,13 @@ export class SplashPage implements OnInit {
       .subscribe((i) => this.index.set(i + 1));
     const minTime$ = timer(1600);
 
-    const token$ = of(localStorage.getItem('token'));
+    const isLoggedIn$ = of(this.authService.isLoggedIn());
 
     // forkJoin it takes them both and wait for them till they seccussed together
     // so minTime
-    forkJoin([minTime$, token$])
+    forkJoin([minTime$, isLoggedIn$])
       .pipe(
-        map(([, token]) => (token ? '/tabs/home' : '/language')),
+        map(([, loggedIn]) => (loggedIn ? '/tabs/home' : '/language')),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((url) => this.router.navigateByUrl(url, { replaceUrl: true }));
