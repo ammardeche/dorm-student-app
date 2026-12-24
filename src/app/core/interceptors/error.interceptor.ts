@@ -3,10 +3,9 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 
-import { AuthService } from '../../features/auth/auth.service';
 import { API_ENDPOINTS } from '../api/api-endpoints';
 import { ApiError } from '../api/api-error';
-
+import { AuthService } from '../auth/auth.service';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);

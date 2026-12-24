@@ -1,10 +1,10 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { type Observable, tap } from 'rxjs';
 
-import { TokenStorage } from '../../core/auth/token-storage';
-import type { StudentLoginResponse } from '../../core/models';
+import { AuthApi } from '../../features/auth/data-access/auth.api';
+import type { StudentLoginResponse } from '../models';
 
-import { AuthApi } from './data-access/auth.api';
+import { TokenStorage } from './token-storage';
 
 @Service()
 export class AuthService {

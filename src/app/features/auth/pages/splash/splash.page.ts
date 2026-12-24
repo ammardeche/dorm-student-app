@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 import { forkJoin, interval, map, of, take, timer } from 'rxjs';
 
-import { AuthService } from '../../auth.service';
+import { AuthService } from '../../../../core/auth/auth.service';
 
 @Component({
   selector: 'app-splash',

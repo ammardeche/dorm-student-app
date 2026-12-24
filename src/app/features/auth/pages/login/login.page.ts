@@ -4,9 +4,9 @@ import { Router } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
 import { finalize } from 'rxjs';
 
+import { AuthService } from '../../../../core/auth/auth.service';
 import { AlertComponent } from '../../../../shared/ui/alert/alert/alert.component';
 import { TextFieldComponent } from '../../../../shared/ui/text-field/text-field/text-field.component';
-import { AuthService } from '../../auth.service';
 
 @Component({
   selector: 'app-login',

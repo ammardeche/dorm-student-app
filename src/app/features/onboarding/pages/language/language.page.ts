@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
 
 import { FlagComponent } from '../../../../shared/ui/flag/flag.component';
@@ -29,7 +29,7 @@ const TEXTS = {
   selector: 'app-language',
   templateUrl: './language.page.html',
   styleUrls: ['./language.page.scss'],
-  imports: [IonButton, IonContent, FlagComponent, CommonModule, FormsModule, RouterLink],
+  imports: [IonButton, IonContent, FlagComponent, CommonModule, FormsModule],
 })
 export class LanguagePage {
   constructor() {}

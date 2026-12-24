@@ -1,8 +1,8 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 
+import { AuthService } from '../../../../core/auth/auth.service';
 import type { AppNotification, Payment, PaymentSummary, Reservation } from '../../../../core/models';
-import { AuthService } from '../../../auth/auth.service';
 import { BalanceCardComponent } from '../../components/balance-card/balance-card.component';
 import { HomeBannerComponent } from '../../components/home-banner/home-banner.component';
 import { HomeHeaderComponent } from '../../components/home-header/home-header.component';

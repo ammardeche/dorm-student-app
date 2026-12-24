@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { type CanActivateFn, Router } from '@angular/router';
 
-import { AuthService } from '../../features/auth/auth.service';
+import { AuthService } from '../auth/auth.service';
 
 // TODO: block pages when the student is not logged in.
 export const authGuard: CanActivateFn = () => {
