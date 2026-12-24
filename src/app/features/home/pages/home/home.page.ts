@@ -2,6 +2,7 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { IonContent } from '@ionic/angular';
 
 import type { AppNotification, Payment, PaymentSummary, Reservation } from '../../../../core/models';
+import { AuthService } from '../../../auth/auth.service';
 import { BalanceCardComponent } from '../../components/balance-card/balance-card.component';
 import { HomeBannerComponent } from '../../components/home-banner/home-banner.component';
 import { HomeHeaderComponent } from '../../components/home-header/home-header.component';
@@ -25,6 +26,10 @@ import { StayCardComponent } from '../../components/stay-card/stay-card.componen
 })
 export class HomePage {
   private readonly destroyRef = inject(DestroyRef);
+
+  private readonly authService = inject(AuthService);
+
+  private readonly fullName = this.authService.fullName;
 
   protected readonly state = signal<HomeState>('ready');
   protected readonly overduePayment: Payment = {

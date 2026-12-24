@@ -1,11 +1,15 @@
 import type { Routes } from '@angular/router';
 
+import { authGuard } from './core/guards/auth.guard';
+import { guestGuard } from './core/guards/guest.guard';
+
 export const routes: Routes = [
   // MVP: the app always starts at the splash screen
   { path: '', redirectTo: 'splash', pathMatch: 'full' },
 
   {
     path: 'login',
+    canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/pages/login/login.page').then((m) => m.LoginPage),
   },
   {
@@ -18,6 +22,7 @@ export const routes: Routes = [
   },
   {
     path: '',
+    canActivate: [authGuard],
     loadChildren: () => import('./layout/tabs/tabs.routes').then((m) => m.routes),
   },
   {

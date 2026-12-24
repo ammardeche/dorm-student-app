@@ -53,7 +53,6 @@ export class LanguagePage {
   protected confirm(): void {
     // ... your other work here (save language, etc.)
     // MVP: next screen of the onboarding
-    void this.router.navigateByUrl('/slides');
+    void this.router.navigateByUrl('/slides', { replaceUrl: true });
   }
 }
-

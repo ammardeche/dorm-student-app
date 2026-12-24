@@ -14,7 +14,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   if (!token || !req.url.startsWith(baseUrl)) return next(req);
 
   const authorizedRequest = req.clone({
-    setHeaders: { Authorization: `Barer ${token}` },
+    setHeaders: { Authorization: `Bearer ${token}` },
   });
 
   return next(authorizedRequest);
