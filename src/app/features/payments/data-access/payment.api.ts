@@ -3,7 +3,7 @@ import type { Observable } from 'rxjs';
 
 import { API_ENDPOINTS } from '../../../core/api/api-endpoints';
 import { ApiService } from '../../../core/api/api.service';
-import type { Payment, PaymentsQuery } from '../../../core/models';
+import type { Payment, PaymentsQuery, PaymentSummary } from '../../../core/models';
 
 @Service()
 export class PaymentApi {
@@ -25,5 +25,9 @@ export class PaymentApi {
     }
 
     return this.apiService.get<Payment[]>(API_ENDPOINTS.payments.list, params);
+  }
+
+  getMySummaryPayments(): Observable<PaymentSummary> {
+    return this.apiService.get<PaymentSummary>(API_ENDPOINTS.payments.summary);
   }
 }

@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { IonContent, IonSpinner, IonButton } from '@ionic/angular';
 
-import type { PaymentStatus, PaymentSummary } from '../../../../core/models';
+import type { PaymentStatus } from '../../../../core/models';
 import { InfoNoteComponent } from '../../../../shared/ui/info-note/info-note.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import {
@@ -13,15 +13,7 @@ import { PaymentsEmptyComponent } from '../../components/payments-empty/payments
 import { PaymentsSummaryComponent } from '../../components/payments-summary/payments-summary.component';
 import { PaymentService } from '../../payment.service';
 
-const SUMMARY: PaymentSummary = {
-  totalPaid: 2420,
-  totalPending: 680,
-  pendingCount: 1,
-  overdueCount: 1,
-  totalOverdue: 500,
-  totalExpected: 3600,
-  remainingBalance: 1180,
-};
+type EmptyTexts = Record<PaymentStatus, string>;
 
 @Component({
   selector: 'app-payments',
@@ -40,12 +32,44 @@ const SUMMARY: PaymentSummary = {
   ],
 })
 export class PaymentsPage {
-  private readonly paymentService = inject(PaymentService);
-  protected readonly summary = SUMMARY;
+  EMPTY_TEXTS: EmptyTexts = {
+    Pending: 'No pending payments',
+    Overdue: 'No overdue payments',
+    Paid: 'No paid payments yet',
+  };
 
+  protected readonly options = computed<SegmentOption<'All' | PaymentStatus>[]>(() => {
+    const list = this.payments();
+    const count = (status: PaymentStatus) => list.filter((p) => p.status === status).length;
+
+    return [
+      { value: 'All', label: 'All', count: list.length },
+      { value: 'Pending', label: 'Pending', count: count('Pending') },
+      { value: 'Overdue', label: 'Overdue', count: count('Overdue') },
+      { value: 'Paid', label: 'Paid', count: count('Paid') },
+    ];
+  });
+
+  protected readonly emptyText = computed(() => {
+    const current = this.filter();
+
+    if (current === 'All') {
+      return 'No payments';
+    }
+    return this.EMPTY_TEXTS[current];
+  });
+
+  private readonly paymentService = inject(PaymentService);
+
+  // state
   protected readonly loading = this.paymentService.loading;
   protected readonly error = this.paymentService.error;
+
+  // payments
   protected readonly payments = this.paymentService.payments;
+
+  // payment summary
+  protected readonly summary = this.paymentService.paymentSummary;
 
   // filter payment
   protected readonly filter = signal<'All' | PaymentStatus>('All');
@@ -76,24 +100,13 @@ export class PaymentsPage {
     return `All payments ${year}`;
   });
 
-  protected readonly options = computed<SegmentOption<'All' | PaymentStatus>[]>(() => {
-    const list = this.payments();
-    const count = (status: PaymentStatus) => list.filter((p) => p.status === status).length;
-
-    return [
-      { value: 'All', label: 'All', count: list.length },
-      { value: 'Pending', label: 'Pending', count: count('Pending') },
-      { value: 'Overdue', label: 'Overdue', count: count('Overdue') },
-      { value: 'Paid', label: 'Paid', count: count('Paid') },
-    ];
-  });
-
   ionViewWillEnter(): void {
-    this.paymentService.load();
+    this.paymentService.loadPayments();
+    this.paymentService.loadPaymentSummary();
   }
 
   // 3. new method, under ngOnInit
   protected retry(): void {
-    this.paymentService.load();
+    this.paymentService.loadPayments();
   }
 }

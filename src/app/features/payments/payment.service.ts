@@ -2,7 +2,7 @@ import { inject, Service, signal } from '@angular/core';
 import { finalize } from 'rxjs';
 
 import type { ApiError } from '../../core/api/api-error';
-import type { Payment, PaymentsQuery } from '../../core/models';
+import type { Payment, PaymentsQuery, PaymentSummary } from '../../core/models';
 
 import { PaymentApi } from './data-access/payment.api';
 
@@ -11,14 +11,19 @@ export class PaymentService {
   private readonly paymentApi = inject(PaymentApi);
 
   private readonly _payments = signal<Payment[]>([]);
+  private readonly _paymentSummary = signal<PaymentSummary | null>(null);
+
   private readonly _loading = signal(false);
   private readonly _error = signal<string | null>(null);
 
   readonly payments = this._payments.asReadonly();
+  readonly paymentSummary = this._paymentSummary.asReadonly();
+
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
 
-  load(query: PaymentsQuery = {}): void {
+  // get All Payments
+  loadPayments(query: PaymentsQuery = {}): void {
     this._loading.set(true);
     this._error.set(null);
 
@@ -28,6 +33,24 @@ export class PaymentService {
       .subscribe({
         next: (data) => {
           this._payments.set(Array.isArray(data) ? data : []);
+        },
+        error: (err: ApiError) => {
+          this._error.set(err.message);
+        },
+      });
+  }
+
+  // get payment summary
+  loadPaymentSummary(): void {
+    this._loading.set(true);
+    this._error.set(null);
+
+    this.paymentApi
+      .getMySummaryPayments()
+      .pipe(finalize(() => this._loading.set(false)))
+      .subscribe({
+        next: (data) => {
+          this._paymentSummary.set(data);
         },
         error: (err: ApiError) => {
           this._error.set(err.message);

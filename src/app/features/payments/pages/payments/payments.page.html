@@ -15,7 +15,7 @@
   
   @else if (payments().length > 0) {
     <div class="flex flex-col gap-[18px] pb-24">
-      <app-payments-summary [summary]="summary" />
+      <app-payments-summary [summary]="summary()" />
       <app-segmented-control
         label="Filter payments by status"
         [options]="options()"
@@ -30,6 +30,9 @@
         @for (payment of filtered(); track payment.id) {
           <app-payment-row [payment]="payment" />
         }
+        @empty {
+  <p>{{emptyText()}}</p>       
+}
       </div>
 
       <app-info-note>
