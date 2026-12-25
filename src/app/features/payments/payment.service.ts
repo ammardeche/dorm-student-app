@@ -1,8 +1,8 @@
-import { inject, Service, signal } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
 import { finalize } from 'rxjs';
 
 import type { ApiError } from '../../core/api/api-error';
-import type { Payment, PaymentsQuery, PaymentSummary } from '../../core/models';
+import type { Pagination, Payment, PaymentsQuery, PaymentSummary } from '../../core/models';
 
 import { PaymentApi } from './data-access/payment.api';
 
@@ -21,6 +21,14 @@ export class PaymentService {
 
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
+
+  private readonly _pagination = signal<Pagination | null>(null);
+  readonly pagination = this._pagination.asReadonly();
+
+  readonly hasMore = computed(() => {
+    const p = this._pagination();
+    return p !== null && this._payments().length < p.totalCount;
+  });
 
   // get All Payments
   loadPayments(query: PaymentsQuery = {}): void {

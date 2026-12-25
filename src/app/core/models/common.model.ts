@@ -38,3 +38,8 @@ export interface PageQuery {
   pageIndex?: number;
   pageSize?: number;
 }
+
+export interface Page<T> {
+  items: T[];
+  pagination: Pagination;
+}

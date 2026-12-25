@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { map, type Observable } from 'rxjs';
 
-import type { ApiResponse } from '../models';
+import type { ApiResponse, Page } from '../models';
 
 import { baseUrl } from './api-config';
 
@@ -21,7 +21,22 @@ export class ApiService {
     return response.payload as T;
   }
 
-  getPage<TItem>(path : string )
+  getPage<TItem>(path: string, params?: QueryParams): Observable<Page<TItem>> {
+    return this.http.get<ApiResponse<TItem[]>>(this.url(path), { params }).pipe(
+      map((r) => {
+        const items = r.payload ?? [];
+        return {
+          items,
+          // if the server sent no pagination: one page that contains all the items
+          pagination: r.pagination ?? {
+            pageIndex: 1,
+            pageSize: items.length,
+            totalCount: items.length,
+          },
+        };
+      }),
+    );
+  }
 
   post<TBody, TResponse>(path: string, body: TBody): Observable<TResponse> {
     return this.http.post<ApiResponse<TResponse>>(this.url(path), body).pipe(map((r) => this.unwrap(r)));
