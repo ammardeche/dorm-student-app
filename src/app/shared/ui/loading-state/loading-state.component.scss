@@ -1,0 +1,59 @@
+/* Hidden for 250 ms, then fades in. A request that finishes faster never shows the logo. */
+@keyframes loading-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:host {
+  animation: loading-appear 200ms ease-out 250ms both;
+}
+
+/* Each shape grows and brightens, then rests. The steps are shifted in time,
+   so the light climbs the building: bottom row, middle row, top. */
+@keyframes loading-block {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  35%,
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.block-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loading-block 1500ms ease-in-out infinite both;
+}
+
+.step-1 {
+  animation-delay: 0ms;
+}
+
+.step-2 {
+  animation-delay: 220ms;
+}
+
+.step-3 {
+  animation-delay: 440ms;
+}
+
+/* People who turned animations off: show the plain logo, no delay, no movement. */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+  }
+
+  .block-shape {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

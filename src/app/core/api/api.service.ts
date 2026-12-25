@@ -21,6 +21,8 @@ export class ApiService {
     return response.payload as T;
   }
 
+  getPage<TItem>(path : string )
+
   post<TBody, TResponse>(path: string, body: TBody): Observable<TResponse> {
     return this.http.post<ApiResponse<TResponse>>(this.url(path), body).pipe(map((r) => this.unwrap(r)));
   }

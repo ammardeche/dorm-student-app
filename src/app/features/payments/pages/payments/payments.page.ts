@@ -1,8 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { IonContent, IonSpinner, IonButton } from '@ionic/angular';
+import { IonContent, IonButton } from '@ionic/angular';
 
 import type { PaymentStatus } from '../../../../core/models';
 import { InfoNoteComponent } from '../../../../shared/ui/info-note/info-note.component';
+import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import {
   SegmentedControlComponent,
@@ -21,7 +22,6 @@ type EmptyTexts = Record<PaymentStatus, string>;
   styleUrl: './payments.page.scss',
   imports: [
     IonButton,
-    IonSpinner,
     IonContent,
     PageHeaderComponent,
     PaymentsSummaryComponent,
@@ -29,6 +29,7 @@ type EmptyTexts = Record<PaymentStatus, string>;
     PaymentRowComponent,
     InfoNoteComponent,
     PaymentsEmptyComponent,
+    LoadingStateComponent,
   ],
 })
 export class PaymentsPage {
