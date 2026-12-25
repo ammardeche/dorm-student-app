@@ -13,7 +13,6 @@
   </div>
 }
   
-  <!-- MVP: the list is on again (it was commented out and only the empty state showed) -->
   @else if (payments().length > 0) {
     <div class="flex flex-col gap-[18px] pb-24">
       <app-payments-summary [summary]="summary" />
@@ -25,7 +24,7 @@
 
       <div class="-mt-1 flex items-center justify-between text-xs text-app-muted">
         <span class="font-bold tracking-widest uppercase">{{ heading() }}</span>
-        <span>{{ countText() }}</span>
+        <span>{{visibleCount() }}</span>
       </div>
       <div class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1">
         @for (payment of filtered(); track payment.id) {

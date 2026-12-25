@@ -1,8 +1,7 @@
-import type { OnInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
 import { IonContent, IonSpinner, IonButton } from '@ionic/angular';
 
-import type { Payment, PaymentStatus, PaymentSummary } from '../../../../core/models';
+import type { PaymentStatus, PaymentSummary } from '../../../../core/models';
 import { InfoNoteComponent } from '../../../../shared/ui/info-note/info-note.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import {
@@ -40,17 +39,42 @@ const SUMMARY: PaymentSummary = {
     PaymentsEmptyComponent,
   ],
 })
-export class PaymentsPage implements OnInit {
+export class PaymentsPage {
   private readonly paymentService = inject(PaymentService);
   protected readonly summary = SUMMARY;
-  protected readonly filtered = computed(() => this.payments());
-  protected readonly filter = signal<'All' | PaymentStatus>('All');
-  protected readonly countText = signal<number>(3);
-  protected readonly heading = signal<string>('All payment 2026');
 
   protected readonly loading = this.paymentService.loading;
   protected readonly error = this.paymentService.error;
   protected readonly payments = this.paymentService.payments;
+
+  // filter payment
+  protected readonly filter = signal<'All' | PaymentStatus>('All');
+  protected readonly filtered = computed(() => {
+    const list = this.payments();
+    const current = this.filter();
+
+    if (current === 'All') {
+      return list;
+    }
+    return list.filter((p) => p.status == current);
+  });
+
+  // count filtred paymnet
+  protected readonly countText = signal<number>(0);
+  protected readonly visibleCount = computed(() => this.filtered().length);
+  // payment year
+  protected readonly heading = computed(() => {
+    const list = this.payments();
+
+    if (!list.length) {
+      return 'No Payments';
+    }
+
+    // update this in the futur this is only for the mvp version
+    const year = list[0].paymentYear;
+
+    return `All payments ${year}`;
+  });
 
   protected readonly options = computed<SegmentOption<'All' | PaymentStatus>[]>(() => {
     const list = this.payments();
@@ -64,7 +88,7 @@ export class PaymentsPage implements OnInit {
     ];
   });
 
-  ngOnInit(): void {
+  ionViewWillEnter(): void {
     this.paymentService.load();
   }
 
