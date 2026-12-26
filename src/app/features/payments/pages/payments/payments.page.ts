@@ -68,6 +68,8 @@ export class PaymentsPage {
   protected readonly hasMore = this.paymentService.hasMore;
   protected readonly loadingMore = this.paymentService.loadingMore;
 
+  protected readonly pagination = this.paymentService.pagination;
+
   // payments
   protected readonly payments = this.paymentService.payments;
 
