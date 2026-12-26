@@ -65,6 +65,8 @@ export class PaymentsPage {
   // state
   protected readonly loading = this.paymentService.loading;
   protected readonly error = this.paymentService.error;
+  protected readonly hasMore = this.paymentService.hasMore;
+  protected readonly loadingMore = this.paymentService.loadingMore;
 
   // payments
   protected readonly payments = this.paymentService.payments;
@@ -109,5 +111,9 @@ export class PaymentsPage {
   // 3. new method, under ngOnInit
   protected retry(): void {
     this.paymentService.loadPayments();
+  }
+
+  protected loadMore(): void {
+    this.paymentService.loadMore();
   }
 }

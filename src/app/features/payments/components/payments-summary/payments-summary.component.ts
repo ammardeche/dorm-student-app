@@ -11,5 +11,5 @@ import { PaymentTotalsComponent } from '../../../../shared/ui/payment-totals/pay
   host: { class: 'block rounded-[22px] bg-[#0F172A] px-5 py-[18px] text-white' },
 })
 export class PaymentsSummaryComponent {
-  readonly summary = input.required<PaymentSummary | null>();
+  readonly summary = input.required<PaymentSummary>();
 }
