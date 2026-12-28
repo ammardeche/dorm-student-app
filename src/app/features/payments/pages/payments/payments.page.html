@@ -25,7 +25,7 @@
         <span>{{ visibleCount() }}</span>
       </div>
 
-      <div class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1">
+      <div class="surface-card px-[18px] py-1">
         @for (payment of filtered(); track payment.id) {
           <app-payment-row [payment]="payment" />
         } @empty {
@@ -41,14 +41,14 @@
 
           <button
             type="button"
-            class="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[#E4E8EF] bg-white text-sm font-semibold text-[#4F46E5] transition active:scale-[0.98] disabled:opacity-60"
+            class="flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-app-border bg-app-surface text-sm font-semibold text-app-primary transition active:scale-[0.98] disabled:opacity-60"
             [disabled]="loadingMore()"
             [attr.aria-busy]="loadingMore()"
             (click)="loadMore()"
           >
             @if (loadingMore()) {
               <span
-                class="size-4 animate-spin rounded-full border-2 border-[#4F46E5] border-t-transparent"
+                class="size-4 animate-spin rounded-full border-2 border-app-primary border-t-transparent"
               ></span>
               Loading...
             } @else {

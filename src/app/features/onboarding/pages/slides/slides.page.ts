@@ -4,13 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
 
-import { StepDotsComponentComponent } from '../../../../shared/ui/step-dots/step-dots-component/step-dots-component.component';
-
 @Component({
   selector: 'app-slides',
   templateUrl: './slides.page.html',
   styleUrls: ['./slides.page.scss'],
-  imports: [IonButton, IonContent, CommonModule, FormsModule, StepDotsComponentComponent],
+  imports: [IonButton, IonContent, CommonModule, FormsModule],
 })
 export class SlidesPage {
   protected readonly slides = [

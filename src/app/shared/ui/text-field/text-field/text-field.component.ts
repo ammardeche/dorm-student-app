@@ -39,8 +39,8 @@ export class TextFieldComponent implements ControlValueAccessor {
     const left = this.icon() ? 'pl-12' : 'pl-4';
     const right = this.type() === 'password' ? 'pr-14' : 'pr-4';
     const state = this.hasError()
-      ? 'border-2 border-[#D92D20] focus:border-[#D92D20] focus:shadow-[0_0_0_4px_#FEF3F2]'
-      : 'border-[1.5px] border-slate-300 focus:border-app-primary focus:shadow-[0_0_0_4px_#EEF2FF]';
+      ? 'border-2 border-overdue focus:border-overdue focus:shadow-[0_0_0_4px_var(--status-overdue-bg)]'
+      : 'border-[1.5px] border-app-input-border focus:border-app-primary focus:shadow-[0_0_0_4px_var(--color-focus-ring)]';
     return `${left} ${right} ${state}`;
   });
 

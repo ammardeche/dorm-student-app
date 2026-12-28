@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-2">
-  <label [for]="inputId()" class="text-sm font-semibold text-app-ink">{{ label() }}</label>
+  <label [for]="inputId()" class="text-[13px] font-semibold text-app-ink">{{ label() }}</label>
 
   <div class="relative">
     @switch (icon()) {
@@ -37,7 +37,7 @@
     }
 
     <input
-      class="!h-14 w-full rounded-[14px]! bg-white! text-base! leading-normal! font-medium! text-app-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-slate-400 disabled:bg-slate-100!"
+      class="!h-14 w-full rounded-[16px]! bg-app-surface! text-base! leading-normal! font-medium! text-app-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-app-subtle disabled:bg-app-divider!"
       [class]="inputClass()"
       [id]="inputId()"
       [type]="inputType()"
@@ -97,6 +97,6 @@
   </div>
 
   @if (error(); as message) {
-    <p [id]="inputId() + '-error'" class="m-0 text-[13px] font-medium text-[#B42318]" role="alert">{{ message }}</p>
+    <p [id]="inputId() + '-error'" class="m-0 text-[13px] font-medium text-overdue" role="alert">{{ message }}</p>
   }
 </div>

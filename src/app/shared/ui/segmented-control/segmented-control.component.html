@@ -1,7 +1,7 @@
 <div
   role="tablist"
   [attr.aria-label]="label()"
-  class="grid auto-cols-fr grid-flow-col gap-1 rounded-[14px] bg-[#EEF1F6] p-1"
+  class="grid auto-cols-fr grid-flow-col gap-1 rounded-[14px] bg-app-segment p-[3px]"
 >
   @for (option of options(); track option.value) {
     @let selected = option.value === value();
@@ -10,10 +10,10 @@
       role="tab"
       [attr.aria-selected]="selected"
       (click)="value.set(option.value)"
-      class="h-10 cursor-pointer rounded-[10px] border-0 text-[13px] font-bold"
+      class="h-[38px] cursor-pointer rounded-[11px] border-0 text-[13px] font-semibold transition-all duration-200"
       [class]="
         selected
-          ? 'bg-white text-app-ink shadow-[0_1px_3px_rgba(15,23,42,0.12)]'
+          ? 'bg-app-surface text-app-ink shadow-[0_1px_2px_rgb(12_14_36/0.08),0_4px_10px_-4px_rgb(12_14_36/0.15)]'
           : 'bg-transparent text-app-muted'
       "
     >

@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 
 const VARIANTS = {
-  error: { box: 'bg-[#FEF3F2]', text: 'text-[#912018]', icon: '#D92D20' },
-  warning: { box: 'bg-amber-50', text: 'text-amber-800', icon: '#B45309' },
+  error: { box: 'bg-overdue-bg', text: 'text-overdue-strong', icon: 'var(--status-overdue-text)' },
+  warning: { box: 'bg-pending-bg', text: 'text-pending-strong', icon: 'var(--status-pending-text)' },
 } as const;
 
 @Component({

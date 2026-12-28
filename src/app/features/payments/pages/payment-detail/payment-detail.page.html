@@ -3,35 +3,45 @@
 <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
   @if (payment(); as p) { @let look = looks[p.status];
   <div class="flex flex-col gap-[18px] pb-24">
-    <section class="rounded-3xl p-[22px]" [class]="look.hero">
-      <span class="inline-block rounded-full px-[11px] py-[5px] text-xs font-extrabold text-white" [class]="look.badge">
+    <section class="p-5" [class]="look.hero">
+      <span class="inline-block rounded-full px-[11px] py-[5px] text-xs font-bold" [class]="look.badge">
         {{ p.status }}
       </span>
-      <div class="mt-3.5 text-sm font-semibold opacity-85">{{ period() }}</div>
-      <div class="mt-0.5 text-[38px] font-extrabold tracking-tight">{{ p.amount | money }}</div>
-      <div class="mt-1.5 text-sm opacity-85">{{ heroLine() }}</div>
+      <div class="mt-3.5 text-sm text-app-on-dark-soft">{{ period() }}</div>
+      <div class="font-display mt-1 text-[56px] leading-none">{{ p.amount | money }}</div>
+      <div class="mt-2.5 text-[13px] text-app-on-dark-soft">{{ heroLine() }}</div>
     </section>
 
-    <section class="rounded-[22px] border border-[#E4E8EF] bg-white px-5 py-1">
+    <section class="surface-card px-5 py-1">
       @for (fact of facts(); track fact.label) {
-      <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3 last:border-b-0">
+      <div class="flex justify-between gap-4 border-b border-app-divider py-3 last:border-b-0">
         <span class="text-sm text-app-muted">{{ fact.label }}</span>
         <span class="text-right text-sm font-bold" [class]="fact.accent ? look.text : ''"> {{ fact.value }} </span>
       </div>
       }
     </section>
 
+    @if (p.status !== 'Paid') {
+    <a
+      [routerLink]="['/tabs/payments', p.id, 'blik']"
+      class="flex h-14 items-center justify-center gap-2 rounded-[18px] bg-app-ink text-base font-bold text-white! no-underline shadow-app-card"
+    >
+      Pay with BLIK
+      <span class="rounded-full bg-app-accent px-2 py-0.5 text-[10px] font-bold tracking-wide text-app-ink uppercase">Demo</span>
+    </a>
+    }
+
     @if (p.status === 'Overdue') {
-    <div class="flex items-center gap-3 rounded-[18px] border border-[#E4E8EF] bg-white px-[18px] py-4">
-      <app-icon name="receipt" [size]="22" class="text-[#047857]" />
-      <div class="flex-1 text-[13px] leading-normal text-[#334155]">
+    <div class="flex items-center gap-3 surface-card px-[18px] py-4">
+      <app-icon name="receipt" [size]="22" class="text-paid" />
+      <div class="flex-1 text-[13px] leading-normal text-app-ink-soft">
         Show the receipt number at reception if you need a paper copy.
       </div>
     </div>
     } @else {
-    <div class="flex gap-3 rounded-[18px] border border-[#E4E8EF] bg-white px-[18px] py-4">
-      <app-icon name="info" [size]="22" class="mt-px text-[#4F46E5]" />
-      <div class="text-[13px] leading-normal text-[#334155]">
+    <div class="flex gap-3 surface-card px-[18px] py-4">
+      <app-icon name="info" [size]="22" class="mt-px text-app-primary" />
+      <div class="text-[13px] leading-normal text-app-ink-soft">
         <b class="text-app-ink">How to pay</b><br />
         Pay at the DS 1 Filon reception by cash, card or bank transfer. The status changes to Paid once reception
         records it.

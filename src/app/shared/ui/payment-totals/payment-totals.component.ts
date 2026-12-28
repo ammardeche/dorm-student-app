@@ -6,7 +6,7 @@ import { MoneyPipe } from '../../pipes/money-pipe';
   imports: [MoneyPipe],
   selector: 'app-payment-totals',
   templateUrl: './payment-totals.component.html',
-  host: { class: 'grid grid-cols-3 gap-2 border-t border-[#334155] pt-3.5' },
+  host: { class: 'grid grid-cols-3 gap-2' },
 })
 export class PaymentTotalsComponent {
   readonly paid = input.required<number>();

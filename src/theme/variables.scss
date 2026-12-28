@@ -8,56 +8,89 @@
   --ion-color-primary-shade: #463eca;
   --ion-color-primary-tint: #6158e8;
 
-  --ion-background-color: #f5f7fb;
-  --ion-background-color-rgb: 245, 247, 251;
-  --ion-text-color: #0f172a;
-  --ion-text-color-rgb: 15, 23, 42;
+  --ion-background-color: #f4f4f8;
+  --ion-background-color-rgb: 244, 244, 248;
+  --ion-text-color: #0c0e24;
+  --ion-text-color-rgb: 12, 14, 36;
   --ion-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* ── Colors (names say the job, not the look) ── */
-  --color-ink: #0f172a;
-  --color-ink-soft: #334155;
-  --color-muted: #5b6476;
+  /* ── Colors (names say the job, not the look) ──
+   Identity: deep navy surfaces, indigo brand, one amber accent ("yours" / needs attention). */
+  --color-ink: #0c0e24;
+  --color-ink-soft: #2c2f47;
+  --color-muted: #686b83;
+  --color-subtle: #9fa1b5; /* chevrons, hints, disabled text */
   --color-surface: #ffffff;
-  --color-surface-dark: #0f172a;
-  --color-border: #e4e8ef;
-  --color-divider: #eef1f5;
-  --color-input-border: #d0d7e2;
-  --color-segment-bg: #eef1f6;
-  --color-skeleton: #e6eaf1;
-  --color-focus-ring: #eef2ff;
-  --color-accent-gold: #f59e0b;
-  --color-on-dark-soft: #cbd5e1;
-  --color-on-dark-muted: #98a2b3;
-  --color-on-dark-divider: #334155;
+  --color-surface-muted: #f1f1f7; /* tiles inside a white card */
+  --color-surface-dark: #0e1030;
+  --color-canvas: #f4f4f8; /* page background */
+  --color-border: #e8e8f0;
+  --color-divider: #efeff4;
+  --color-input-border: #d5d6e2;
+  --color-segment-bg: #e9e9f1;
+  --color-skeleton: #e7e8f0;
+  --color-focus-ring: #e9e8ff;
+  --color-primary-soft: #eef2ff; /* indigo 50 tint panels and chips */
+  --color-primary-line: #c7d2fe; /* thin rings on tinted panels */
+  --color-primary-line-soft: #e0e7ff;
+  --color-accent-gold: #f5a524;
+  --color-accent-soft: #fff6e5; /* amber 50 tint panels */
+  --color-accent-line: #fbdda6;
+  --color-accent-line-soft: #fde7c2;
+  --color-neutral: #475467;
+  --color-on-dark: #ffffff;
+  --color-on-dark-soft: #c9cbe6;
+  --color-on-dark-muted: #9a9dc4;
+  --color-on-dark-divider: rgb(255 255 255 / 0.1);
+  --color-on-dark-tile: rgb(255 255 255 / 0.07); /* small tiles inside a dark card */
+  --color-on-dark-tile-border: rgb(255 255 255 / 0.08);
+  --color-on-dark-track: rgb(255 255 255 / 0.14); /* empty part of a progress bar on dark */
+  --color-navy-1: #1c1f55; /* hero gradient start */
+  --color-navy-2: #0e1030; /* hero gradient end */
+  --color-glow: #6e64ff; /* soft light in the top-right corner of hero cards */
 
   /* ── LAYER 2: Meaning (payments: Paid / Pending / Overdue, reports: InProgress) ── */
   --status-paid-text: #047857;
   --status-paid-strong: #065f46;
   --status-paid-bg: #ecfdf5;
-  --status-paid-on-dark: #6ee7b7;
+  --status-paid-on-dark: #34d399;
 
   --status-pending-text: #b45309;
   --status-pending-strong: #92400e;
   --status-pending-bg: #fff7e6;
-  --status-pending-on-dark: #f59e0b;
+  --status-pending-on-dark: #f5a524;
 
   --status-overdue-text: #d92d20;
   --status-overdue-strong: #912018;
   --status-overdue-bg: #fef3f2;
-  --status-overdue-on-dark: #fda29b;
+  --status-overdue-on-dark: #f87171;
 
-  --status-info-text: #4f46e5;
+  --status-info-text: #4338ca;
   --status-info-bg: #eef2ff;
+
+  --status-neutral-text: #475467;
+  --status-neutral-bg: #f1f1f7;
+
+  /* ── Hero surface (dark gradient card with a faint grid) ── */
+  --gradient-hero:
+    radial-gradient(120% 90% at 100% 0%, rgb(110 100 255 / 0.55) 0%, rgb(110 100 255 / 0) 55%),
+    radial-gradient(80% 60% at 0% 100%, rgb(245 165 36 / 0.16) 0%, rgb(245 165 36 / 0) 60%),
+    linear-gradient(160deg, var(--color-navy-1) 0%, var(--color-navy-2) 70%);
+  --gradient-splash:
+    radial-gradient(90% 60% at 100% 0%, rgb(110 100 255 / 0.5) 0%, rgb(110 100 255 / 0) 60%),
+    radial-gradient(70% 45% at 0% 100%, rgb(245 165 36 / 0.14) 0%, rgb(245 165 36 / 0) 60%),
+    linear-gradient(170deg, #2b2b8f 0%, var(--color-navy-1) 45%, var(--color-navy-2) 100%);
+  --grid-line: rgb(255 255 255 / 0.045);
+  --grid-size: 22px;
 
   /* ── Buttons ── */
   --btn-height: 56px;
-  --btn-radius: 16px;
+  --btn-radius: 18px;
   --btn-font-size: 16px;
   --btn-font-weight: 700;
 
-  --btn-primary-bg: var(--ion-color-primary);
-  --btn-primary-bg-pressed: #4338ca;
+  --btn-primary-bg: var(--color-ink);
+  --btn-primary-bg-pressed: var(--color-navy-1);
   --btn-primary-text: #ffffff;
 
   --btn-secondary-bg: #ffffff;
@@ -67,9 +100,11 @@
   --btn-link-text: var(--ion-color-primary);
 
   /* ── Shadows ── */
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(16, 24, 40, 0.05);
-  --shadow-nav: 0 -6px 20px rgba(16, 24, 40, 0.05);
-  --shadow-primary: 0 1px 2px rgba(79, 70, 229, 0.24), 0 6px 16px rgba(79, 70, 229, 0.2);
+  --shadow-card: 0 1px 2px rgb(12 14 36 / 0.04), 0 6px 18px -8px rgb(12 14 36 / 0.1);
+  --shadow-hero: 0 18px 40px -16px rgb(12 14 36 / 0.35);
+  --shadow-nav: 0 18px 36px -14px rgb(12 14 36 / 0.55);
+  --shadow-primary: 0 1px 2px rgb(79 70 229 / 0.24), 0 6px 16px rgb(79 70 229 / 0.2);
+  --shadow-float: 0 24px 48px -20px rgb(12 14 36 / 0.45);
 
   /* ── LAYER 3: Space, shape, text ── */
   --space-1: 4px;
@@ -80,18 +115,21 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  --radius-sm: 10px; /* tabs */
-  --radius-tile: 12px; /* icon tiles */
-  --radius-md: 14px; /* inputs */
-  --radius-lg: 16px; /* buttons */
-  --radius-card: 18px; /* info cards */
-  --radius-xl: 22px; /* big cards */
+  --radius-sm: 11px; /* tabs */
+  --radius-tile: 14px; /* icon tiles */
+  --radius-md: 16px; /* inputs */
+  --radius-lg: 18px; /* buttons */
+  --radius-card: 22px; /* cards */
+  --radius-xl: 26px; /* hero cards */
   --radius-pill: 999px;
+
+  /* Serif is only for big numbers and headlines. Self-hosted in theme/fonts.scss. */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
   --font-size-xs: 12px;
   --font-size-sm: 13px;
   --font-size-md: 15px;
   --font-size-lg: 16px;
   --font-size-title: 28px;
-  --font-size-display: 32px;
+  --font-size-display: 34px;
 }

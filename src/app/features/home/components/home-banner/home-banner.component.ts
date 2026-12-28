@@ -16,26 +16,26 @@ const BANNER_LOOKS: Record<BannerVariant, BannerLook> = {
   overdue: {
     icon: 'alert',
     role: 'alert',
-    box: 'bg-[#FEF3F2]! text-[#912018]!',
-    iconBox: 'bg-[#D92D20]',
+    box: 'bg-overdue-bg! text-overdue-strong!',
+    iconBox: 'bg-overdue',
   },
   'due-soon': {
     icon: 'clock',
     role: 'status',
-    box: 'bg-[#FFF7E6]! text-[#92400E]!',
-    iconBox: 'bg-[#D97706]',
+    box: 'bg-pending-bg! text-pending-strong!',
+    iconBox: 'bg-pending',
   },
   'all-paid': {
     icon: 'check',
     role: 'status',
-    box: 'bg-[#ECFDF5]! text-[#065F46]!',
-    iconBox: 'bg-[#047857]',
+    box: 'bg-paid-bg! text-paid-strong!',
+    iconBox: 'bg-paid',
   },
   checkout: {
     icon: 'exit',
     role: 'status',
-    box: 'bg-[#EEF2FF]! text-[#3730A3]!',
-    iconBox: 'bg-[#4F46E5] shadow-[0_1px_2px_rgba(79,70,229,.24),0_6px_16px_rgba(79,70,229,.20)]',
+    box: 'bg-app-primary-soft! text-app-primary-strong!',
+    iconBox: 'bg-app-primary shadow-[var(--shadow-primary)]',
   },
 };
 
