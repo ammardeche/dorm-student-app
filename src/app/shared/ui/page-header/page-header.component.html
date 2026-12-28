@@ -16,7 +16,11 @@
           class="rounded-full border border-app-border bg-app-surface shadow-app-card [--color:var(--color-ink)] [--icon-font-size:20px] [--min-height:40px] [--min-width:40px] [--padding-end:0] [--padding-start:0]"
         ></ion-back-button>
       </ion-buttons>
-      <h1 class="m-0 text-[17px] font-bold tracking-[-0.01em] text-app-ink">{{ title() }}</h1>
+      <h1
+        class="pointer-events-none absolute inset-x-14 inset-y-0 m-0 flex items-center justify-center truncate text-center text-[17px] font-bold tracking-[-0.01em] text-app-ink"
+      >
+        {{ title() }}
+      </h1>
       <ion-buttons slot="end">
         <ng-container [ngTemplateOutlet]="actionSlot" />
       </ion-buttons>
