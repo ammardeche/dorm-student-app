@@ -24,14 +24,25 @@
     @if (p.status !== 'Paid') {
     <a
       [routerLink]="['/tabs/payments', p.id, 'blik']"
-      class="flex h-14 items-center justify-center gap-2 rounded-[18px] bg-app-ink text-base font-bold text-white! no-underline shadow-app-card"
+      class="surface-hero flex items-center gap-3.5 px-4 py-3.5 text-white! no-underline"
     >
-      Pay with BLIK
-      <span class="rounded-full bg-app-accent px-2 py-0.5 text-[10px] font-bold tracking-wide text-app-ink uppercase">Demo</span>
+      <span
+        class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-black text-xs font-extrabold tracking-wide text-white"
+        >BLIK</span
+      >
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 text-[15px] font-bold">
+          Pay now
+          <span
+            class="rounded-full bg-app-accent px-2 py-0.5 text-[10px] font-bold tracking-wide text-app-ink uppercase"
+            >Future · Demo</span
+          >
+        </div>
+        <div class="text-[13px] text-app-on-dark-soft">Online with BLIK · pending approval</div>
+      </div>
+      <app-icon name="chevron-right" [size]="20" />
     </a>
-    }
-
-    @if (p.status === 'Overdue') {
+    } @if (p.status === 'Overdue') {
     <div class="flex items-center gap-3 surface-card px-[18px] py-4">
       <app-icon name="receipt" [size]="22" class="text-paid" />
       <div class="flex-1 text-[13px] leading-normal text-app-ink-soft">

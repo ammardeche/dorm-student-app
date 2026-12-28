@@ -34,6 +34,7 @@ export class BlikPaymentPage {
     const c = this.code();
     return c.length > 3 ? `${c.slice(0, 3)} ${c.slice(3)}` : c;
   });
+  protected readonly slots = [0, 1, 2, 3, 4, 5];
   protected readonly canPay = computed(() => this.code().length === 6);
 
   constructor() {

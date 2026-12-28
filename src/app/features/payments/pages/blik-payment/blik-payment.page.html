@@ -1,45 +1,65 @@
-<app-page-header title="Pay with BLIK" [backHref]="'/tabs/payments/' + payment()?.id" />
+<app-page-header title="Pay with BLIK" [backHref]="'/tabs/payments/' + payment()?.id">
+  <span action class="rounded-full bg-app-accent px-3 py-1 text-[11px] font-bold tracking-wide text-app-ink uppercase"
+    >Demo</span
+  >
+</app-page-header>
 
 <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
   @if (payment(); as p) {
   <div class="flex flex-col gap-[18px] pb-24">
-    <!-- Always visible: this is a demo -->
-    <div
-      class="flex gap-2.5 rounded-[18px] bg-pending-bg px-4 py-3 text-[13px] leading-normal text-pending-strong"
-      role="note"
-    >
-      <span class="mt-px font-bold">Prototype.</span>
-      <span>No real payment is made. Nothing is sent to your bank or to the dormitory.</span>
-    </div>
-
     <!-- What you pay -->
-    <section class="surface-hero p-5">
-      <div class="text-[13px] text-app-on-dark-soft">{{ p.status }} payment · due {{ p.dueDate }}</div>
-      <div class="font-display mt-2 text-[48px] leading-none">{{ p.amount | money }}</div>
+    <section class="surface-card flex items-center gap-3.5 px-4 py-3.5">
+      <span
+        class="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-app-ink text-[13px] font-extrabold tracking-wide text-white"
+        >BLIK</span
+      >
+      <div class="min-w-0 flex-1">
+        <div class="text-sm text-app-ink-soft">Dormitory accommodation</div>
+        <div class="truncate text-xs tracking-wide text-app-muted">DEMO-RENT-{{ p.id }}</div>
+      </div>
+      <div class="font-display text-[24px] leading-none text-app-ink whitespace-nowrap">{{ p.amount | money }}</div>
     </section>
 
     @switch (step()) { @case ('enter') {
-    <section class="surface-card p-5">
-      <label for="blik-code" class="mb-3 block text-sm font-semibold text-app-ink">BLIK code</label>
-      <input
-        id="blik-code"
-        class="!h-16 w-full !rounded-[16px] !border-[1.5px] !border-app-input-border !bg-app-surface !px-4 text-center text-[30px]! font-bold tracking-[0.3em] text-app-ink tabular-nums focus:!border-app-primary"
-        type="text"
-        inputmode="numeric"
-        autocomplete="one-time-code"
-        maxlength="6"
-        placeholder="000 000"
-        [value]="code()"
-        [attr.aria-describedby]="'blik-help'"
-        (input)="onInput($event)"
-      />
-      <p id="blik-help" class="m-0 mt-3 text-[13px] leading-normal text-app-muted">
-        Open your banking app, choose BLIK and copy the 6-digit code. It works for 2 minutes.
-      </p>
+    <section class="flex flex-col items-center gap-2 pt-2 text-center">
+      <h2 class="m-0 text-[22px] font-bold text-app-ink">Enter your BLIK code</h2>
+      <p id="blik-help" class="m-0 text-sm text-app-muted">Generate it in your banking app · valid for 2 minutes</p>
+
+      <div class="relative mt-4 w-full">
+        <div class="flex items-center justify-center gap-2" aria-hidden="true">
+          @for (i of slots; track i) {
+          <span
+            class="flex h-16 w-[46px] items-center justify-center rounded-[14px] border-[1.5px] bg-app-surface text-[28px] font-bold text-app-ink tabular-nums shadow-app-card"
+            [class]="i === code().length ? 'border-app-primary' : 'border-transparent'"
+            >{{ code()[i] ?? '' }}</span
+          >
+          @if (i === 2) {
+          <span class="w-2 text-center text-app-muted">–</span>
+          } }
+        </div>
+        <!-- The real input sits on top of the boxes, invisible, so the keyboard and paste work normally -->
+        <input
+          id="blik-code"
+          aria-label="BLIK code, 6 digits"
+          class="absolute inset-0 size-full cursor-text !border-0 !bg-transparent text-transparent caret-transparent !outline-none"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          [value]="code()"
+          [attr.aria-describedby]="'blik-help'"
+          (input)="onInput($event)"
+        />
+      </div>
+      <p class="m-0 mt-3 text-xs text-app-muted">Prototype only — no code is sent and no money moves.</p>
     </section>
 
     <ion-button size="large" expand="block" [disabled]="!canPay()" (click)="pay()">
-      Pay {{ p.amount | money }}
+      Pay with BLIK
+      <span
+        class="ml-2 rounded-full bg-app-accent px-2 py-0.5 text-[10px] font-bold tracking-wide text-app-ink uppercase"
+        >Demo</span
+      >
     </ion-button>
     } @case ('waiting') {
     <section
