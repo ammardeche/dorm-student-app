@@ -1,11 +1,9 @@
 import { Component, output } from '@angular/core';
-import { IonButton } from '@ionic/angular';
 
-import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
-import { IconComponent } from '../../../../shared/ui/icon/icon.component';
+import { NoConnectionComponent } from '../../../../shared/ui/no-connection/no-connection.component';
 
 @Component({
-  imports: [IonButton, IconComponent, EmptyStateComponent],
+  imports: [NoConnectionComponent],
   selector: 'app-home-error',
   templateUrl: './home-error.component.html',
 })

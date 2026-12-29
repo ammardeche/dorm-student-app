@@ -1,0 +1,39 @@
+<app-empty-state [title]="title()" [message]="message()">
+  <!-- Illustration: soft red disc, dashed ring, floating card with the wifi icon, small accents -->
+  <div illustration class="relative h-[150px] w-[200px]" aria-hidden="true">
+    <span class="absolute top-[5px] left-[30px] size-[140px] rounded-full bg-overdue-bg"></span>
+    <span
+      class="no-connection-ring absolute top-[25px] left-[50px] size-[100px] rounded-full border-[1.5px] border-dashed"
+    ></span>
+    <div
+      class="no-connection-card absolute top-[33px] left-[58px] flex size-[84px] items-center justify-center rounded-[26px] bg-white text-app-ink"
+    >
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0" />
+        <circle cx="12" cy="19.2" r="1" fill="currentColor" />
+      </svg>
+    </div>
+    <span class="no-connection-alert absolute top-[22px] left-[136px] size-[22px] rounded-lg bg-overdue"></span>
+    <span class="absolute top-[104px] left-[38px] size-3 rounded-full bg-app-primary opacity-85"></span>
+    <span class="absolute top-[96px] left-[160px] size-[7px] rounded-full bg-overdue opacity-40"></span>
+  </div>
+
+  <ion-button class="mt-7!" size="large" expand="block" style="width: 100%" (click)="retry.emit()">
+    <app-icon slot="start" name="refresh" [size]="20" />
+    Try again
+  </ion-button>
+
+  <div class="mt-4 flex items-center gap-1.5 text-[13px] text-app-muted">
+    <app-icon name="info" [size]="15" />
+    Session expired? You will be asked to sign in again.
+  </div>
+</app-empty-state>
