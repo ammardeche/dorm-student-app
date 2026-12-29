@@ -4,7 +4,6 @@ import { IonButton, IonContent } from '@ionic/angular';
 
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
-import { PAYMENTS } from '../payment-detail/payments.mock';
 
 type BlikStep = 'enter' | 'waiting' | 'success' | 'declined';
 
@@ -25,7 +24,7 @@ export class BlikPaymentPage {
   private readonly id = Number(this.route.snapshot.paramMap.get('id'));
   private timer: ReturnType<typeof setTimeout> | undefined;
 
-  protected readonly payment = computed(() => PAYMENTS.find((p) => p.id === this.id) ?? null);
+  // protected readonly payment = computed(() => PAYMENTS.find((p) => p.id === this.id) ?? null);
   protected readonly step = signal<BlikStep>('enter');
   protected readonly code = signal('');
 

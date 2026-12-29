@@ -1,5 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
-import { finalize } from 'rxjs';
+import { finalize, type Subscription } from 'rxjs';
 
 import type { ApiError } from '../../../../core/api/api-error';
 import type { Payment } from '../../../../core/models';
@@ -7,25 +7,30 @@ import { PaymentApi } from '../../data-access/payment.api';
 
 @Service()
 export class PaymentDetailService {
-  paymentApi = inject(PaymentApi);
+  private readonly paymentApi = inject(PaymentApi);
+
+  private currentRequest?: Subscription;
 
   private readonly _payment = signal<Payment | null>(null);
-
-  readonly payment = this._payment.asReadonly();
-
   private readonly _loading = signal(false);
   private readonly _error = signal<string | null>(null);
 
+  readonly payment = this._payment.asReadonly();
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
 
   loadPayment(id: number): void {
+    // this line to cancel the old request
+    this.currentRequest?.unsubscribe();
+
     this._payment.set(null);
     this._error.set(null);
     this._loading.set(true);
-    this.paymentApi
+
+    this.currentRequest = this.paymentApi
       .getMyPayment(id)
       .pipe(finalize(() => this._loading.set(false)))
+
       .subscribe({
         next: (payment) => {
           this._payment.set(payment);
