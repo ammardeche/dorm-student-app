@@ -123,8 +123,8 @@
   --radius-xl: 26px; /* hero cards */
   --radius-pill: 999px;
 
-  /* Serif is only for big numbers and headlines. Self-hosted in theme/fonts.scss. */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  /* Big numbers and headlines use the same family as the body text (bold, tight spacing). */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   --font-size-xs: 12px;
   --font-size-sm: 13px;
