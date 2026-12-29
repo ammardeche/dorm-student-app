@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
@@ -18,7 +18,7 @@ interface Fact {
 @Component({
   selector: 'app-payment-detail',
   templateUrl: './payment-detail.page.html',
-  imports: [IonContent, PageHeaderComponent, IconComponent, MoneyPipe],
+  imports: [IonContent, PageHeaderComponent, IconComponent, MoneyPipe, RouterLink],
 })
 export class PaymentDetailPage {
   private readonly route = inject(ActivatedRoute);

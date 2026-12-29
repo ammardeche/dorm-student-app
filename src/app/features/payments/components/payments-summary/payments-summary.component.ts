@@ -8,7 +8,7 @@ import { PaymentTotalsComponent } from '../../../../shared/ui/payment-totals/pay
   imports: [MoneyPipe, PaymentTotalsComponent],
   selector: 'app-payments-summary',
   templateUrl: './payments-summary.component.html',
-  host: { class: 'block rounded-[22px] bg-[#0F172A] px-5 py-[18px] text-white' },
+  host: { class: 'surface-hero block p-5' },
 })
 export class PaymentsSummaryComponent {
   readonly summary = input.required<PaymentSummary>();

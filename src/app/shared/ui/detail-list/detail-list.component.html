@@ -1,14 +1,26 @@
-<section
-  class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
->
-  <div class="pt-3.5 pb-1 text-xs font-bold tracking-widest text-app-muted uppercase">
-    Floor 2 · DS 1 Filon
+<section class="surface-card px-[18px] py-1 shadow-app-card">
+  <div class="flex items-center justify-between pt-3.5 pb-1">
+    <span class="eyebrow">Floor 2 · DS 1 Filon</span>
+    <span class="text-xs text-app-muted">Your room highlighted</span>
   </div>
-  <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+  <div
+    class="grid grid-cols-5 gap-2 pt-2 pb-3.5"
+    role="img"
+    aria-label="Rooms 201 to 210, your room 204 is highlighted"
+  >
+    @for (room of rooms; track room) {
+      <span
+        class="flex h-8 items-center justify-center rounded-[10px] text-xs font-semibold tabular-nums"
+        [class]="room === yourRoom ? 'bg-app-accent font-bold text-app-ink' : 'bg-app-segment text-app-muted'"
+        >{{ room }}</span
+      >
+    }
+  </div>
+  <div class="flex justify-between gap-4 border-b border-app-divider py-3">
     <span class="text-sm text-app-muted">Room</span>
     <span class="text-right text-sm font-bold">204</span>
   </div>
-  <div class="flex justify-between gap-4 border-b border-[#EEF1F5] py-3">
+  <div class="flex justify-between gap-4 border-b border-app-divider py-3">
     <span class="text-sm text-app-muted">Floor</span>
     <span class="text-right text-sm font-bold">2 of 8</span>
   </div>

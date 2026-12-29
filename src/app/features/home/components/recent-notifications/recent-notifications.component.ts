@@ -10,10 +10,10 @@ interface NotificationLook {
   tone: string;
 }
 
-const AMBER = 'bg-[#FFF7E6] text-[#B45309]';
-const INDIGO = 'bg-[#EEF2FF] text-[#4F46E5]';
-const GREEN = 'bg-[#ECFDF5] text-[#047857]';
-const RED = 'bg-[#FEF3F2] text-[#D92D20]';
+const AMBER = 'bg-pending-bg text-pending';
+const INDIGO = 'bg-app-primary-soft text-app-primary';
+const GREEN = 'bg-paid-bg text-paid';
+const RED = 'bg-overdue-bg text-overdue';
 
 const NOTIFICATION_LOOKS: Record<NotificationType, NotificationLook> = {
   GeneralAnnouncement: { icon: 'megaphone', tone: INDIGO },

@@ -13,20 +13,24 @@
           text=""
           icon="assets/icon/arrow-left.svg"
           aria-label="Back"
-          class="[--color:var(--color-ink)] [--icon-font-size:24px] [--min-height:44px] [--min-width:44px] [--padding-end:0] [--padding-start:0]"
+          class="rounded-full border border-app-border bg-app-surface shadow-app-card [--color:var(--color-ink)] [--icon-font-size:20px] [--min-height:40px] [--min-width:40px] [--padding-end:0] [--padding-start:0]"
         ></ion-back-button>
       </ion-buttons>
-      <h1 class="m-0 text-[17px] font-bold text-app-ink">{{ title() }}</h1>
+      <h1
+        class="pointer-events-none absolute inset-x-14 inset-y-0 m-0 flex items-center justify-center truncate text-center text-[17px] font-bold tracking-[-0.01em] text-app-ink"
+      >
+        {{ title() }}
+      </h1>
       <ion-buttons slot="end">
         <ng-container [ngTemplateOutlet]="actionSlot" />
       </ion-buttons>
     } @else {
       <div class="flex w-full items-center justify-between">
-        <h1 class="m-0 text-[28px] font-extrabold tracking-[-0.02em] text-app-ink">
+        <h1 class="m-0 text-[32px] leading-[1.05] font-bold tracking-[-0.035em] text-app-ink">
           {{ title() }}
         </h1>
         @if (subtitle(); as sub) {
-          <span class="text-[13px] font-semibold text-app-muted">{{ sub }}</span>
+          <span class="text-[13px] text-app-muted">{{ sub }}</span>
         }
         <ng-container [ngTemplateOutlet]="actionSlot" />
       </div>

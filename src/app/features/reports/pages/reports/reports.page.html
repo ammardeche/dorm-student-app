@@ -7,51 +7,51 @@
       New report
     </ion-button>
 
-    <h2 class="text-xs font-bold uppercase tracking-[0.1em] text-app-muted">My reports · 3</h2>
+    <h2 class="eyebrow">My reports · 3</h2>
 
     <!-- Status filter. These are chips, not the segmented control. TODO: selected chip comes from a signal -->
     <div class="flex gap-2" role="tablist" aria-label="Filter by status">
-      <button type="button" role="tab" aria-selected="true" class="h-[38px]! whitespace-nowrap rounded-full! bg-[#0F172A] px-3.5! text-[13px] font-bold text-white">All</button>
-      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-[#E4E8EF] bg-white px-3.5! text-[13px] font-bold text-[#334155]">Open</button>
-      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-[#E4E8EF] bg-white px-3.5! text-[13px] font-bold text-[#334155]">In progress</button>
-      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-[#E4E8EF] bg-white px-3.5! text-[13px] font-bold text-[#334155]">Resolved</button>
+      <button type="button" role="tab" aria-selected="true" class="h-[38px]! whitespace-nowrap rounded-full! bg-app-ink px-3.5! text-[13px] font-bold text-white">All</button>
+      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft">Open</button>
+      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft">In progress</button>
+      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft">Resolved</button>
     </div>
 
     <!-- TODO @for: list of reports. Tile and chip color depend on the status -->
     <div
-      class="rounded-[22px] border border-[#E4E8EF] bg-white px-[18px] py-1 shadow-[0_1px_2px_rgba(16,24,40,.04),0_2px_8px_rgba(16,24,40,.05)]"
+      class="surface-card px-[18px] py-1"
     >
-      <a routerLink="1" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
-        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF7E6] text-[#B45309]">
+      <a routerLink="1" class="flex items-center gap-3 border-b border-app-divider py-3.5 text-app-ink! no-underline">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-pending-bg text-pending">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-[15px] font-bold">Heater not working</span>
           <span class="mt-0.5 block text-[13px] text-app-muted">Sent 2 Dec · 1 photo</span>
         </span>
-        <span class="whitespace-nowrap rounded-full bg-[#FFF7E6] px-2.5 py-1 text-xs font-bold text-[#B45309]">In progress</span>
+        <span class="whitespace-nowrap rounded-full bg-pending-bg px-2.5 py-1 text-xs font-bold text-pending">In progress</span>
       </a>
 
-      <a routerLink="2" class="flex items-center gap-3 border-b border-[#EEF1F5] py-3.5 text-app-ink! no-underline">
-        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4338CA]">
+      <a routerLink="2" class="flex items-center gap-3 border-b border-app-divider py-3.5 text-app-ink! no-underline">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-app-primary-soft text-app-primary-strong">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-[15px] font-bold">Window does not close</span>
           <span class="mt-0.5 block text-[13px] text-app-muted">Sent 8 Dec</span>
         </span>
-        <span class="whitespace-nowrap rounded-full bg-[#EEF2FF] px-2.5 py-1 text-xs font-bold text-[#4338CA]">Open</span>
+        <span class="whitespace-nowrap rounded-full bg-app-primary-soft px-2.5 py-1 text-xs font-bold text-app-primary-strong">Open</span>
       </a>
 
       <a routerLink="3" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
-        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#047857]">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-paid-bg text-paid">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-[15px] font-bold">Shower drain blocked</span>
           <span class="mt-0.5 block text-[13px] text-app-muted">Sent 14 Nov</span>
         </span>
-        <span class="whitespace-nowrap rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-bold text-[#047857]">Resolved</span>
+        <span class="whitespace-nowrap rounded-full bg-paid-bg px-2.5 py-1 text-xs font-bold text-paid">Resolved</span>
       </a>
 
       <!-- TODO @if: when a filter has no reports: "No reports with this status." (14px, muted, py-[18px]) -->

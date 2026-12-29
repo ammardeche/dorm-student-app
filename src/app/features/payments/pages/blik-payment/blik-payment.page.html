@@ -1,0 +1,129 @@
+<app-page-header title="Pay with BLIK" [backHref]="'/tabs/payments/' + payment()?.id">
+  <span action class="rounded-full bg-app-accent px-3 py-1 text-[11px] font-bold tracking-wide text-app-ink uppercase"
+    >Demo</span
+  >
+</app-page-header>
+
+<ion-content class="ion-padding [--ion-padding:var(--space-5)]">
+  @if (payment(); as p) {
+  <div class="flex flex-col gap-[18px] pb-24">
+    <!-- What you pay -->
+    <section class="surface-card flex items-center gap-3.5 px-4 py-3.5">
+      <span
+        class="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-app-ink text-[13px] font-extrabold tracking-wide text-white"
+        >BLIK</span
+      >
+      <div class="min-w-0 flex-1">
+        <div class="text-sm text-app-ink-soft">Dormitory accommodation</div>
+        <div class="truncate text-xs tracking-wide text-app-muted">DEMO-RENT-{{ p.id }}</div>
+      </div>
+      <div class="font-display text-[24px] leading-none text-app-ink whitespace-nowrap">{{ p.amount | money }}</div>
+    </section>
+
+    @switch (step()) { @case ('enter') {
+    <section class="flex flex-col items-center gap-2 pt-2 text-center">
+      <h2 class="m-0 text-[22px] font-bold text-app-ink">Enter your BLIK code</h2>
+      <p id="blik-help" class="m-0 text-sm text-app-muted">Generate it in your banking app · valid for 2 minutes</p>
+
+      <div class="relative mt-4 w-full">
+        <div class="flex items-center justify-center gap-2" aria-hidden="true">
+          @for (i of slots; track i) {
+          <span
+            class="flex h-16 w-[46px] items-center justify-center rounded-[14px] border-[1.5px] bg-app-surface text-[28px] font-bold text-app-ink tabular-nums shadow-app-card"
+            [class]="i === code().length ? 'border-app-primary' : 'border-transparent'"
+            >{{ code()[i] ?? '' }}</span
+          >
+          @if (i === 2) {
+          <span class="w-2 text-center text-app-muted">–</span>
+          } }
+        </div>
+        <!-- The real input sits on top of the boxes, invisible, so the keyboard and paste work normally -->
+        <input
+          id="blik-code"
+          aria-label="BLIK code, 6 digits"
+          class="absolute inset-0 size-full cursor-text !border-0 !bg-transparent text-transparent caret-transparent !outline-none"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          [value]="code()"
+          [attr.aria-describedby]="'blik-help'"
+          (input)="onInput($event)"
+        />
+      </div>
+      <p class="m-0 mt-3 text-xs text-app-muted">Prototype only — no code is sent and no money moves.</p>
+    </section>
+
+    <ion-button size="large" expand="block" [disabled]="!canPay()" (click)="pay()">
+      Pay with BLIK
+      <span
+        class="ml-2 rounded-full bg-app-accent px-2 py-0.5 text-[10px] font-bold tracking-wide text-app-ink uppercase"
+        >Demo</span
+      >
+    </ion-button>
+    } @case ('waiting') {
+    <section
+      class="surface-card flex flex-col items-center gap-4 px-5 py-8 text-center"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="relative flex size-16 items-center justify-center">
+        <span class="absolute inset-0 rounded-full border-4 border-app-divider"></span>
+        <span class="blik-ring absolute inset-0 rounded-full border-4 border-app-primary border-t-transparent"></span>
+      </span>
+      <div class="font-display text-[30px] leading-tight text-app-ink">Confirm in your banking app</div>
+      <p class="m-0 text-sm leading-normal text-app-muted">
+        Code {{ codeLabel() }}. Check the amount and accept the payment.
+      </p>
+    </section>
+    <ion-button size="large" expand="block" fill="outline" (click)="cancelWaiting()">Cancel</ion-button>
+    } @case ('success') {
+    <section class="surface-card flex flex-col items-center gap-3 px-5 py-8 text-center" role="status">
+      <span class="flex size-16 items-center justify-center rounded-full bg-paid text-white">
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m5 12.5 4.5 4.5L19 7.5" />
+        </svg>
+      </span>
+      <div class="font-display text-[34px] leading-tight text-app-ink">Payment accepted</div>
+      <p class="m-0 text-sm leading-normal text-app-muted">This was a demo, so the payment status did not change.</p>
+    </section>
+    <ion-button size="large" expand="block" (click)="done()">Back to payments</ion-button>
+    } @case ('declined') {
+    <section class="surface-card flex flex-col items-center gap-3 px-5 py-8 text-center" role="alert">
+      <span class="flex size-16 items-center justify-center rounded-full bg-overdue-bg text-overdue">
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </span>
+      <div class="font-display text-[34px] leading-tight text-app-ink">Payment declined</div>
+      <p class="m-0 text-sm leading-normal text-app-muted">
+        The code was rejected or expired. Generate a new code in your banking app and try again.
+      </p>
+    </section>
+    <ion-button size="large" expand="block" (click)="retry()">Try again</ion-button>
+    } }
+  </div>
+  } @else {
+  <p class="pt-24 text-center text-sm text-app-muted">Payment not found.</p>
+  }
+</ion-content>

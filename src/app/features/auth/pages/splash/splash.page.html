@@ -1,30 +1,23 @@
-<ion-content class="[--background:var(--ion-color-primary)]">
+<ion-content class="[--background:var(--color-navy-2)]">
   <main
-    class="relative flex h-full flex-col items-center justify-between overflow-hidden px-8 pt-[120px] pb-14 text-white"
+    class="surface-hero relative flex h-full flex-col items-center justify-between rounded-none px-8 pt-[120px] pb-14 shadow-none"
   >
-    <!-- Decorative rings, centered on the screen -->
-    <svg
-      class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-      width="520"
-      height="520"
-      viewBox="0 0 520 520"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="260" cy="260" r="120" stroke="#fff" stroke-opacity=".10" stroke-width="1.5" />
-      <circle cx="260" cy="260" r="185" stroke="#fff" stroke-opacity=".07" stroke-width="1.5" />
-      <circle cx="260" cy="260" r="255" stroke="#fff" stroke-opacity=".05" stroke-width="1.5" />
-    </svg>
+    <!-- Soft grid, strongest behind the logo -->
+    <div class="splash-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
     <div></div>
 
-    <div class="relative flex flex-col items-center !gap-[26px]">
-      <img class="splash-logo size-28" src="assets/brand/logo-mark.svg" alt="" />
-      <h1 class="splash-rise m-0 text-[40px] font-extrabold tracking-[-0.02em]">Akademik</h1>
+    <div class="flex flex-col items-center !gap-[26px]">
+      <div
+        class="splash-logo flex size-28 items-center justify-center rounded-[32px] border border-white/12 bg-app-on-dark-tile shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]"
+      >
+        <img class="size-16" src="assets/brand/logo-mark.svg" alt="" />
+      </div>
+      <h1 class="splash-rise m-0 text-[40px] font-bold tracking-[-0.04em]">Akademik</h1>
       <div class="-mt-2.5 flex min-h-12 max-w-[280px] justify-center">
         @for (line of [tagline()]; track line) {
         <p
-          class="splash-line my-0 text-center text-base leading-normal text-balance text-indigo-100"
+          class="splash-line font-display my-0 text-center text-[23px] leading-tight text-balance text-app-on-dark-soft font-medium!"
           [class.is-last]="isLastLine()"
         >
           {{ line }}
@@ -33,12 +26,13 @@
       </div>
     </div>
 
-    <div class="relative flex flex-col items-center !gap-[18px]">
-      <span
-        class="size-7 animate-spin rounded-full border-[3px] border-white/25 border-t-white motion-reduce:animate-none"
-        aria-hidden="true"
-      ></span>
-      <p class="m-0 text-xs font-semibold tracking-[.14em] text-indigo-200 uppercase">Student dormitories · Kielce</p>
+    <div class="flex flex-col items-center !gap-4">
+      <div class="h-[3px] w-[120px] overflow-hidden rounded-full bg-app-on-dark-divider" aria-hidden="true">
+        <div class="splash-bar h-[3px] w-12 rounded-full bg-app-accent"></div>
+      </div>
+      <p class="m-0 text-xs font-medium tracking-[.16em] text-app-on-dark-muted uppercase">
+        Student dormitories · Kielce
+      </p>
     </div>
   </main>
 </ion-content>

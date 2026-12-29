@@ -12,9 +12,9 @@ interface StatusLook {
 }
 
 const LOOKS: Record<PaymentStatus, StatusLook> = {
-  Paid: { icon: 'check', tile: 'bg-[#ECFDF5] text-[#047857]', text: 'text-[#047857]' },
-  Pending: { icon: 'clock', tile: 'bg-[#FFF7E6] text-[#B45309]', text: 'text-[#B45309]' },
-  Overdue: { icon: 'alert', tile: 'bg-[#FEF3F2] text-[#D92D20]', text: 'text-[#D92D20]' },
+  Paid: { icon: 'check', tile: 'bg-paid-bg text-paid', text: 'text-paid' },
+  Pending: { icon: 'clock', tile: 'bg-pending-bg text-pending', text: 'text-pending' },
+  Overdue: { icon: 'alert', tile: 'bg-overdue-bg text-overdue', text: 'text-overdue' },
 };
 
 @Component({

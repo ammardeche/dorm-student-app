@@ -19,7 +19,6 @@
 /* Basic CSS for apps built with Ionic */
  @import "@ionic/angular/css/normalize.css";
  @import "@ionic/angular/css/structure.css";
- @import "@ionic/angular/css/typography.css";
  @import "@ionic/angular/css/display.css";
  
  /* Optional CSS utils that can be commented out */
@@ -49,29 +48,56 @@
 @import '@fontsource/plus-jakarta-sans/800.css';
 
 
-ion-button {
-  --border-radius: var(--btn-radius);
-  --box-shadow: none;
-  font-size: var(--btn-font-size);
-  font-weight: var(--btn-font-weight);
-  text-transform: none;
-  letter-spacing: 0;
-}
-ion-button[size='large'] {
-  height: var(--btn-height);
+/* Buttons live in theme/buttons.scss. Cards, hero surfaces and tokens live in tailwind.css + theme/variables.scss. */
+
+ion-content {
+  --background: var(--ion-background-color);
 }
 
-ion-tab-bar {
+ion-toolbar {
+  --background: var(--ion-background-color);
+  --color: var(--color-ink);
+  --border-width: 0;
+}
+
+ion-alert,
+ion-action-sheet,
+ion-modal {
   --background: var(--color-surface);
-  --border: 1px solid var(--color-border);
-  --color: var(--color-muted);
-  --color-selected: var(--ion-color-primary);
+  --border-radius: var(--radius-xl);
 }
 
-ion-tab-button {
-  font-size: 11px;
-  font-weight: 600;
-  &.tab-selected {
+ion-alert {
+  --max-width: 320px;
+  .alert-wrapper {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-float);
+  }
+  .alert-title {
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  .alert-button {
     font-weight: 700;
   }
+  .alert-button.alert-button-role-destructive {
+    color: var(--status-overdue-text);
+  }
+}
+
+ion-toast {
+  --background: var(--color-surface-dark);
+  --color: var(--color-on-dark);
+  --border-radius: var(--radius-lg);
+  --box-shadow: var(--shadow-float);
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+body {
+  font-feature-settings: 'tnum' 1; /* equal-width digits: money lines up */
 }

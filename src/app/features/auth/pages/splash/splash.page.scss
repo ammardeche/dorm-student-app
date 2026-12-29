@@ -1,4 +1,27 @@
-/* TODO: styles for splash screen. Use the tokens from variables.scss, never raw colors. */
+/* Splash styles. Colors come from the tokens in theme/variables.scss. */
+.splash-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(70% 55% at 50% 42%, #000, transparent);
+  mask-image: radial-gradient(70% 55% at 50% 42%, #000, transparent);
+}
+
+/* Amber loading bar that slides left to right */
+@keyframes splash-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+.splash-bar {
+  animation: splash-bar 1.4s linear infinite;
+}
+
 @keyframes splash-pop {
   from {
     opacity: 0;
@@ -32,7 +55,8 @@
 /* People who turned animations off in their phone settings */
 @media (prefers-reduced-motion: reduce) {
   .splash-logo,
-  .splash-rise {
+  .splash-rise,
+  .splash-bar {
     animation: none;
   }
 }
