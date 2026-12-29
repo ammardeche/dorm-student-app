@@ -12,7 +12,7 @@ export const API_ENDPOINTS = {
   },
   payments: {
     list: `${APP}/MyPayment/my-payments`,
-    detail: `${APP}/MyPayment/:id`,
+    detail: (id: number) => `${APP}/MyPayment/${String(id)}`,
     pending: `${APP}/MyPayment/pending`,
     summary: `${APP}/MyPayment/summary`,
   },
