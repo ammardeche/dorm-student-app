@@ -1,0 +1,29 @@
+/* The ring and the card float slowly. They stand still when the user asks for less motion. */
+@keyframes no-connection-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.no-connection-ring {
+  border-color: color-mix(in srgb, var(--status-overdue-text) 25%, transparent);
+}
+
+.no-connection-card {
+  box-shadow: 0 18px 34px -14px rgb(12 14 36 / 35%);
+  animation: no-connection-float 4s ease-in-out infinite;
+}
+
+.no-connection-alert {
+  box-shadow: 0 8px 16px -6px var(--status-overdue-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no-connection-card {
+    animation: none;
+  }
+}

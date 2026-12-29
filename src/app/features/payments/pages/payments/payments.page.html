@@ -1,14 +1,18 @@
-<app-page-header title="Payments" subtitle="Room 204 · DS 1" />
-
 <ion-content class="ion-padding">
-  @if (loading()) {
+  <!-- 1. first load only: full page loading -->
+  @if (firstLoad()) {
     <app-loading-state class="pt-24" message="Loading payments..." />
-  } @else if (error()) {
-    <div class="flex flex-col items-center gap-3 pt-24 text-center">
-      <span class="text-sm">{{ error() }}</span>
-      <ion-button (click)="retry()">Retry</ion-button>
-    </div>
-  } @else if (payments().length > 0) {
+
+    <!-- offline -->
+     } @else if (offline()) {
+  <app-no-connection title="Couldn’t load your payments" (retry)="retry()" />
+
+  <!-- 2. the user has NO payments at all (tab "All" is empty): full empty page -->
+  } @else if (!loading() && !error() && filter() === 'All' && payments().length === 0) {
+    <app-payments-empty />
+
+  <!-- 3. normal page: tabs are ALWAYS here -->
+  } @else {
     <div class="flex flex-col gap-[18px] pb-24">
       @if (summary(); as s) {
         <app-payments-summary [summary]="s" />
@@ -17,7 +21,8 @@
       <app-segmented-control
         label="Filter payments by status"
         [options]="options()"
-        [(value)]="filter"
+        [value]="filter()"
+        (valueChange)="onFilterChange($event)"
       ></app-segmented-control>
 
       <div class="-mt-1 flex items-center justify-between text-xs text-app-muted">
@@ -25,15 +30,25 @@
         <span>{{ visibleCount() }}</span>
       </div>
 
+      <!-- only this box changes when you tap a tab -->
       <div class="surface-card px-[18px] py-1">
-        @for (payment of filtered(); track payment.id) {
-          <app-payment-row [payment]="payment" />
-        } @empty {
-          <p>{{ emptyText() }}</p>
+        @if (loading()) {
+          <app-loading-state class="py-10" message="Loading..." />
+        } @else if (error()) {
+          <div class="flex flex-col items-center gap-3 py-8 text-center">
+            <span class="text-sm">{{ error() }}</span>
+            <ion-button (click)="retry()">Retry</ion-button>
+          </div>
+        } @else {
+          @for (payment of payments(); track payment.id) {
+            <app-payment-row [payment]="payment" />
+          } @empty {
+            <p class="py-6 text-center text-sm text-app-muted">{{ emptyText() }}</p>
+          }
         }
       </div>
 
-      @if (hasMore()) {
+      @if (hasMore() && !loading()) {
         <div class="flex flex-col items-center gap-2">
           <span class="text-xs text-app-muted">
             Showing {{ payments().length }} of {{ pagination()?.totalCount }}
@@ -63,6 +78,5 @@
         here once reception records it.
       </app-info-note>
     </div>
-  } @else {
-    <app-payments-empty />
   }
+</ion-content>

@@ -3,7 +3,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { IonButton, IonContent } from '@ionic/angular';
 
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
+import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
+import { PaymentDetailService } from '../payment-detail/payment-detail.service';
 
 type BlikStep = 'enter' | 'waiting' | 'success' | 'declined';
 
@@ -16,15 +18,20 @@ type BlikStep = 'enter' | 'waiting' | 'success' | 'declined';
   selector: 'app-blik-payment',
   templateUrl: './blik-payment.page.html',
   styleUrls: ['./blik-payment.page.scss'],
-  imports: [IonContent, IonButton, PageHeaderComponent, MoneyPipe],
+  imports: [IonContent, IonButton, PageHeaderComponent, LoadingStateComponent, MoneyPipe],
 })
 export class BlikPaymentPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly paymentDetailService = inject(PaymentDetailService);
   private readonly id = Number(this.route.snapshot.paramMap.get('id'));
   private timer: ReturnType<typeof setTimeout> | undefined;
 
-  // protected readonly payment = computed(() => PAYMENTS.find((p) => p.id === this.id) ?? null);
+  // the payment is real data from the API; only the BLIK payment below is simulated
+  protected readonly payment = this.paymentDetailService.payment;
+  protected readonly loading = this.paymentDetailService.loading;
+  protected readonly error = this.paymentDetailService.error;
+
   protected readonly step = signal<BlikStep>('enter');
   protected readonly code = signal('');
 
@@ -37,6 +44,7 @@ export class BlikPaymentPage {
   protected readonly canPay = computed(() => this.code().length === 6);
 
   constructor() {
+    this.paymentDetailService.loadPayment(this.id);
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
   }
 

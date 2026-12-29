@@ -6,6 +6,7 @@ import type { PaymentMethod } from '../../../../core/models';
 import { MoneyPipe } from '../../../../shared/pipes/money-pipe';
 import { IconComponent } from '../../../../shared/ui/icon/icon.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { NoConnectionComponent } from '../../../../shared/ui/no-connection/no-connection.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import { PAYMENT_LOOKS } from '../payments/payment-look';
 
@@ -60,7 +61,16 @@ function days(n: number): string {
 @Component({
   selector: 'app-payment-detail',
   templateUrl: './payment-detail.page.html',
-  imports: [IonContent, IonButton, PageHeaderComponent, IconComponent, LoadingStateComponent, MoneyPipe, RouterLink],
+  imports: [
+    IonContent,
+    IonButton,
+    PageHeaderComponent,
+    IconComponent,
+    LoadingStateComponent,
+    NoConnectionComponent,
+    MoneyPipe,
+    RouterLink,
+  ],
 })
 export class PaymentDetailPage {
   private readonly paymentDetailService = inject(PaymentDetailService);
@@ -70,6 +80,7 @@ export class PaymentDetailPage {
   protected readonly looks = PAYMENT_LOOKS;
   protected readonly payment = this.paymentDetailService.payment;
   protected readonly error = this.paymentDetailService.error;
+  protected readonly offline = this.paymentDetailService.offline;
   protected readonly loading = this.paymentDetailService.loading;
 
   constructor() {

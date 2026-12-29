@@ -3,6 +3,8 @@
 <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
   @if (loading()) {
   <app-loading-state class="pt-24" message="Loading payment..." />
+  } @else if (offline()) {
+  <app-no-connection title="Couldn’t load this payment" (retry)="retry()" />
   } @else if (error()) {
   <div class="flex flex-col items-center gap-3 pt-24 text-center">
     <span class="text-sm">{{ error() }}</span>

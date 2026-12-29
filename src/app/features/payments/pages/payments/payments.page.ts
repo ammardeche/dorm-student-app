@@ -1,9 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { IonContent, IonButton } from '@ionic/angular';
 
-import type { PaymentStatus } from '../../../../core/models';
+// CHANGE 1: we also import PaymentsQuery (the type of the query we send to the server)
+import type { PaymentsQuery, PaymentStatus } from '../../../../core/models';
 import { InfoNoteComponent } from '../../../../shared/ui/info-note/info-note.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { NoConnectionComponent } from '../../../../shared/ui/no-connection/no-connection.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import {
   SegmentedControlComponent,
@@ -30,6 +32,7 @@ type EmptyTexts = Record<PaymentStatus, string>;
     InfoNoteComponent,
     PaymentsEmptyComponent,
     LoadingStateComponent,
+    NoConnectionComponent,
   ],
 })
 export class PaymentsPage {
@@ -39,6 +42,8 @@ export class PaymentsPage {
     Paid: 'No paid payments yet',
   };
 
+  // NOTE: these counters still count only the loaded items.
+  // They are wrong for big lists. We fix them in step C (counters from the summary).
   protected readonly options = computed<SegmentOption<'All' | PaymentStatus>[]>(() => {
     const list = this.payments();
     const count = (status: PaymentStatus) => list.filter((p) => p.status === status).length;
@@ -67,7 +72,8 @@ export class PaymentsPage {
   protected readonly error = this.paymentService.error;
   protected readonly hasMore = this.paymentService.hasMore;
   protected readonly loadingMore = this.paymentService.loadingMore;
-
+  protected readonly firstLoad = computed(() => this.loading() && this.summary() === null);
+  protected readonly offline = this.paymentService.offline;
   protected readonly pagination = this.paymentService.pagination;
 
   // payments
@@ -76,21 +82,18 @@ export class PaymentsPage {
   // payment summary
   protected readonly summary = this.paymentService.paymentSummary;
 
-  // filter payment
+  // the selected tab
   protected readonly filter = signal<'All' | PaymentStatus>('All');
-  protected readonly filtered = computed(() => {
-    const list = this.payments();
-    const current = this.filter();
 
-    if (current === 'All') {
-      return list;
-    }
-    return list.filter((p) => p.status == current);
-  });
+  // CHANGE 2: DELETED the `filtered` computed.
+  // The server now sends only the payments of the selected tab,
+  // so the phone must not filter again.
 
-  // count filtred paymnet
+  // count of payments shown
   protected readonly countText = signal<number>(0);
-  protected readonly visibleCount = computed(() => this.filtered().length);
+  // CHANGE 3: it counts payments() now, because filtered() does not exist anymore
+  protected readonly visibleCount = computed(() => this.payments().length);
+
   // payment year
   protected readonly heading = computed(() => {
     const list = this.payments();
@@ -99,23 +102,38 @@ export class PaymentsPage {
       return 'No Payments';
     }
 
-    // update this in the futur this is only for the mvp version
+    // update this in the future, this is only for the mvp version
     const year = list[0].paymentYear;
 
     return `All payments ${year}`;
   });
 
+  // CHANGE 4: ONE place that turns the tab into a server query.
+  // 'All' -> {} (no status key). Other tabs -> { status: 'Overdue' } etc.
+  private queryFor(value: 'All' | PaymentStatus): PaymentsQuery {
+    return value === 'All' ? {} : { status: value };
+  }
+
   ionViewWillEnter(): void {
-    this.paymentService.loadPayments();
+    this.reload();
+  }
+
+  private reload(): void {
+    this.paymentService.loadPayments(this.queryFor(this.filter()));
     this.paymentService.loadPaymentSummary();
   }
 
-  // 3. new method, under ngOnInit
   protected retry(): void {
-    this.paymentService.loadPayments();
+    this.reload();
   }
 
   protected loadMore(): void {
+    // no change: the service remembers the last query (lastQuery)
     this.paymentService.loadMore();
+  }
+
+  protected onFilterChange(value: 'All' | PaymentStatus): void {
+    this.filter.set(value);
+    this.paymentService.loadPayments(this.queryFor(value));
   }
 }

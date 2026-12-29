@@ -14,6 +14,12 @@ export class ApiError extends Error {
     super(message);
   }
 
+  // true when the request never reached the server (offline, server is down).
+  // Pages use it to show <app-no-connection> instead of a plain error text.
+  get isOffline(): boolean {
+    return this.status === 0;
+  }
+
   // Turns ANY failure into an ApiError.
   static from(error: unknown): ApiError {
     if (error instanceof HttpErrorResponse) {
