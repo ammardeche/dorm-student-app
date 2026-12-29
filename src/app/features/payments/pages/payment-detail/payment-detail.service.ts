@@ -19,10 +19,12 @@ export class PaymentDetailService {
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
 
-  loadPayment(): void {
-    //
+  loadPayment(id: number): void {
+    this._payment.set(null);
+    this._error.set(null);
+    this._loading.set(true);
     this.paymentApi
-      .getMyPayment()
+      .getMyPayment(id)
       .pipe(finalize(() => this._loading.set(false)))
       .subscribe({
         next: (payment) => {

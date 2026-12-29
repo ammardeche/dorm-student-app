@@ -34,7 +34,7 @@ export class PaymentApi {
 
   // get paymnet by id
 
-  getMyPayment(): Observable<Payment> {
-    return this.apiService.get<Payment>(API_ENDPOINTS.payments.detail);
+  getMyPayment(id: number): Observable<Payment> {
+    return this.apiService.get<Payment>(API_ENDPOINTS.payments.detail(id));
   }
 }
