@@ -1,4 +1,5 @@
 import { computed, inject, Service, signal } from '@angular/core';
+import type { Subscription } from 'rxjs';
 import { finalize } from 'rxjs';
 
 import type { ApiError } from '../../core/api/api-error';
@@ -16,16 +17,24 @@ export class PaymentService {
   private readonly _loading = signal(false);
   private readonly _loadingMore = signal(false);
   private readonly _error = signal<string | null>(null);
-
+  private readonly _loadedOnce = signal(false);
+  private readonly _offline = signal(false);
   readonly payments = this._payments.asReadonly();
   readonly paymentSummary = this._paymentSummary.asReadonly();
 
   readonly loading = this._loading.asReadonly();
   readonly loadingMore = this._loadingMore.asReadonly();
   readonly error = this._error.asReadonly();
+  readonly loadedOnce = this._loadedOnce.asReadonly();
+  readonly offline = this._offline.asReadonly();
 
   private readonly _pagination = signal<Pagination | null>(null);
   readonly pagination = this._pagination.asReadonly();
+
+  // one handl for each kind of request so we can cancel the old one
+  private listRequest?: Subscription;
+  private moreRequest?: Subscription;
+  private summaryRequest?: Subscription;
 
   readonly hasMore = computed(() => {
     // get the pagination
@@ -39,20 +48,27 @@ export class PaymentService {
 
   // get the first page of payments (replaces the list)
   loadPayments(query: PaymentsQuery = {}): void {
+    this.listRequest?.unsubscribe();
+    this.moreRequest?.unsubscribe();
+
     this.lastQuery = query;
     this._loading.set(true);
     this._error.set(null);
+    this._offline.set(false);
 
-    this.paymentApi
+    this.listRequest = this.paymentApi
       .getMyPayments({ ...query, pageIndex: 1 })
       .pipe(finalize(() => this._loading.set(false)))
       .subscribe({
         next: (page) => {
           this._payments.set(page.items);
           this._pagination.set(page.pagination);
+          this._loadedOnce.set(true);
         },
         error: (err: ApiError) => {
           this._error.set(err.message);
+          this._offline.set(err.isOffline);
+          this._loadedOnce.set(true);
         },
       });
   }
@@ -84,10 +100,13 @@ export class PaymentService {
 
   // get payment summary
   loadPaymentSummary(): void {
+    // old request
+    this.summaryRequest?.unsubscribe();
+
     this._loading.set(true);
     this._error.set(null);
 
-    this.paymentApi
+    this.summaryRequest = this.paymentApi
       .getMySummaryPayments()
       .pipe(finalize(() => this._loading.set(false)))
       .subscribe({
