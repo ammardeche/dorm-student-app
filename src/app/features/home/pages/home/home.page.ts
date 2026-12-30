@@ -55,6 +55,7 @@ export class HomePage {
     totalPending: 590,
     pendingCount: 1,
     overdueCount: 1,
+    paidCount: 45,
     totalOverdue: 590,
     totalExpected: 1770,
     remainingBalance: 1180,
