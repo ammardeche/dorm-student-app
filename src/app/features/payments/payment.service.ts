@@ -76,8 +76,6 @@ export class PaymentService {
   // get the next page and add it at the end of the list
   loadMore(): void {
     const p = this._pagination();
-    this.moreRequest?.unsubscribe();
-
     // ignore taps when nothing is left or a request is already running
     if (!p || !this.hasMore() || this._loading() || this._loadingMore()) {
       return;
@@ -108,6 +106,8 @@ export class PaymentService {
       next: (data) => {
         this._paymentSummary.set(data);
       },
+
+      error: () => {},
     });
   }
 }

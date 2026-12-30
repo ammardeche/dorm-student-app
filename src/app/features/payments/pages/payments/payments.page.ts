@@ -79,7 +79,7 @@ export class PaymentsPage {
   protected readonly error = this.paymentService.error;
   protected readonly hasMore = this.paymentService.hasMore;
   protected readonly loadingMore = this.paymentService.loadingMore;
-  protected readonly firstLoad = computed(() => this.loading() && this.summary() === null);
+  protected readonly firstLoad = computed(() => this.loading() && !this.paymentService.loadedOnce());
   protected readonly offline = this.paymentService.offline;
   protected readonly pagination = this.paymentService.pagination;
 
