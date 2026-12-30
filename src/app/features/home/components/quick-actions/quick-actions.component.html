@@ -7,10 +7,8 @@
         [routerLink]="action.route"
         class="flex flex-col items-center gap-2 text-xs font-semibold text-app-ink! no-underline"
       >
-        <span
-          class="flex size-[60px] items-center justify-center surface-card text-app-primary"
-        >
-          <app-icon [name]="action.icon" [size]="24" />
+        <span class="flex size-[60px] items-center justify-center surface-card">
+          <app-icon-3d [name]="action.icon" [size]="44" />
         </span>
         {{ action.label }}
       </a>

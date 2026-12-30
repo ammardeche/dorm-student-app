@@ -4,10 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonButton } from '@ionic/angular';
 
+import { Icon3dComponent } from '../../../../shared/ui/icon-3d/icon-3d.component';
+
 @Component({
   selector: 'app-report-submitted',
   templateUrl: './report-submitted.page.html',
   styleUrls: ['./report-submitted.page.scss'],
-  imports: [RouterLink, IonButton, IonContent, CommonModule, FormsModule],
+  imports: [Icon3dComponent, RouterLink, IonButton, IonContent, CommonModule, FormsModule],
 })
 export class ReportSubmittedPage {}

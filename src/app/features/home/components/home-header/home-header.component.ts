@@ -2,13 +2,13 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
-import { IconComponent } from '../../../../shared/ui/icon/icon.component';
+import { Icon3dComponent } from '../../../../shared/ui/icon-3d/icon-3d.component';
 
 @Component({
   selector: 'app-home-header',
   templateUrl: './home-header.component.html',
   styleUrls: ['./home-header.component.scss'],
-  imports: [RouterLink, AvatarComponent, IconComponent],
+  imports: [Icon3dComponent, RouterLink, AvatarComponent],
 })
 export class HomeHeaderComponent {
   readonly name = input.required<string>();

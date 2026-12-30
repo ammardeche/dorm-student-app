@@ -8,6 +8,7 @@ export type Icon3dName =
   | 'cash'
   | 'check'
   | 'clock'
+  | 'clock-pending'
   | 'doc'
   | 'door'
   | 'floor'
