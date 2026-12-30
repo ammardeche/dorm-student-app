@@ -3,6 +3,7 @@ import { IonButton } from '@ionic/angular';
 
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
 import { IconComponent } from '../icon/icon.component';
+import { Icon3dComponent } from '../icon-3d/icon-3d.component';
 
 /**
  * "No connection" screen. Use it INSIDE a page, in place of the page content
@@ -17,7 +18,7 @@ import { IconComponent } from '../icon/icon.component';
  */
 @Component({
   selector: 'app-no-connection',
-  imports: [IonButton, IconComponent, EmptyStateComponent],
+  imports: [Icon3dComponent, IonButton, IconComponent, EmptyStateComponent],
   templateUrl: './no-connection.component.html',
   styleUrl: './no-connection.component.scss',
   host: { class: 'block pt-10', role: 'alert' },

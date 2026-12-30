@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
+import { Icon3dComponent } from '../../../../shared/ui/icon-3d/icon-3d.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import {
   type SegmentOption,
@@ -15,7 +16,14 @@ type Filter = 'all' | 'unread';
   selector: 'app-notifications',
   templateUrl: './notifications.page.html',
   styleUrl: './notifications.page.scss',
-  imports: [RouterLink, IonContent, SegmentedControlComponent, PageHeaderComponent, NotificationsEmptyComponent],
+  imports: [
+    Icon3dComponent,
+    RouterLink,
+    IonContent,
+    SegmentedControlComponent,
+    PageHeaderComponent,
+    NotificationsEmptyComponent,
+  ],
 })
 export class NotificationsPage {
   // TODO (you): the counts and the filtered list come from the real data

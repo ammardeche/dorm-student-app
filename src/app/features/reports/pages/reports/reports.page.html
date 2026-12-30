@@ -3,7 +3,20 @@
 <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
   <div class="flex flex-col gap-[18px] pb-24">
     <ion-button type="button" size="large" expand="block" routerLink="create-report">
-      <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      <svg
+        slot="start"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
       New report
     </ion-button>
 
@@ -11,41 +24,74 @@
 
     <!-- Status filter. These are chips, not the segmented control. TODO: selected chip comes from a signal -->
     <div class="flex gap-2" role="tablist" aria-label="Filter by status">
-      <button type="button" role="tab" aria-selected="true" class="h-[38px]! whitespace-nowrap rounded-full! bg-app-ink px-3.5! text-[13px] font-bold text-white">All</button>
-      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft">Open</button>
-      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft">In progress</button>
-      <button type="button" role="tab" aria-selected="false" class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft">Resolved</button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        class="h-[38px]! whitespace-nowrap rounded-full! bg-app-ink px-3.5! text-[13px] font-bold text-white"
+      >
+        All
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft"
+      >
+        Open
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft"
+      >
+        In progress
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        class="h-[38px]! whitespace-nowrap rounded-full! border! border-app-border bg-app-surface px-3.5! text-[13px] font-bold text-app-ink-soft"
+      >
+        Resolved
+      </button>
     </div>
 
     <!-- TODO @for: list of reports. Tile and chip color depend on the status -->
-    <div
-      class="surface-card px-[18px] py-1"
-    >
+    <div class="surface-card px-[18px] py-1">
       <a routerLink="1" class="flex items-center gap-3 border-b border-app-divider py-3.5 text-app-ink! no-underline">
         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-pending-bg text-pending">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+          <app-icon-3d name="tool" [size]="33" />
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-[15px] font-bold">Heater not working</span>
           <span class="mt-0.5 block text-[13px] text-app-muted">Sent 2 Dec · 1 photo</span>
         </span>
-        <span class="whitespace-nowrap rounded-full bg-pending-bg px-2.5 py-1 text-xs font-bold text-pending">In progress</span>
+        <span class="whitespace-nowrap rounded-full bg-pending-bg px-2.5 py-1 text-xs font-bold text-pending"
+          >In progress</span
+        >
       </a>
 
       <a routerLink="2" class="flex items-center gap-3 border-b border-app-divider py-3.5 text-app-ink! no-underline">
-        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-app-primary-soft text-app-primary-strong">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+        <span
+          class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-app-primary-soft text-app-primary-strong"
+        >
+          <app-icon-3d name="tool" [size]="33" />
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-[15px] font-bold">Window does not close</span>
           <span class="mt-0.5 block text-[13px] text-app-muted">Sent 8 Dec</span>
         </span>
-        <span class="whitespace-nowrap rounded-full bg-app-primary-soft px-2.5 py-1 text-xs font-bold text-app-primary-strong">Open</span>
+        <span
+          class="whitespace-nowrap rounded-full bg-app-primary-soft px-2.5 py-1 text-xs font-bold text-app-primary-strong"
+          >Open</span
+        >
       </a>
 
       <a routerLink="3" class="flex items-center gap-3 py-3.5 text-app-ink! no-underline">
         <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-paid-bg text-paid">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L11 18.8a2 2 0 1 1-2.8-2.8z" /></svg>
+          <app-icon-3d name="tool" [size]="33" />
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-[15px] font-bold">Shower drain blocked</span>

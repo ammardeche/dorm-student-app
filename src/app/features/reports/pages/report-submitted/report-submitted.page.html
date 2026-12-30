@@ -1,11 +1,7 @@
 <ion-content>
   <main class="flex min-h-full flex-col px-6 pb-24 pt-[calc(env(safe-area-inset-top)+40px)]">
     <div class="flex flex-col items-center text-center">
-      <div class="flex size-28 items-center justify-center rounded-full bg-paid-bg">
-        <div class="flex size-[72px] items-center justify-center rounded-full bg-paid text-white">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
-        </div>
-      </div>
+      <app-icon-3d name="check" [size]="96" />
 
       <h1 class="m-0! mt-7! font-display text-[40px] leading-[1.05] text-app-ink">Report sent</h1>
       <p class="m-0 mt-2.5 text-[15px] leading-[1.55] text-app-ink-soft">
@@ -13,9 +9,7 @@
       </p>
 
       <!-- TODO: the values come from the report that was just created -->
-      <div
-        class="mt-[22px] w-full surface-card px-[18px] py-1 text-left"
-      >
+      <div class="mt-[22px] w-full surface-card px-[18px] py-1 text-left">
         <div class="flex justify-between gap-4 border-b border-app-divider py-3">
           <span class="text-sm text-app-muted">Title</span>
           <span class="text-right text-sm font-bold">Heater not working</span>
@@ -26,7 +20,10 @@
         </div>
         <div class="flex items-center justify-between gap-4 py-3">
           <span class="text-sm text-app-muted">Status</span>
-          <span class="whitespace-nowrap rounded-full bg-app-primary-soft px-2.5 py-1 text-xs font-bold text-app-primary-strong">Open</span>
+          <span
+            class="whitespace-nowrap rounded-full bg-app-primary-soft px-2.5 py-1 text-xs font-bold text-app-primary-strong"
+            >Open</span
+          >
         </div>
       </div>
     </div>
