@@ -57,6 +57,7 @@ export class PaymentService {
     this.lastQuery = query;
     this._loading.set(true);
     this._error.set(null);
+    this._loadMoreError.set(null);
     this._offline.set(false);
 
     this.listRequest = this.paymentApi
@@ -70,7 +71,6 @@ export class PaymentService {
         },
         error: (err: ApiError) => {
           this._error.set(err.message);
-          this._loadMoreError.set(null);
           this._offline.set(err.isOffline);
           this._loadedOnce.set(true);
         },
