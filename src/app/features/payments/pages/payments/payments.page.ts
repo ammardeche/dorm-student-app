@@ -45,14 +45,21 @@ export class PaymentsPage {
   // NOTE: these counters still count only the loaded items.
   // They are wrong for big lists. We fix them in step C (counters from the summary).
   protected readonly options = computed<SegmentOption<'All' | PaymentStatus>[]>(() => {
-    const list = this.payments();
-    const count = (status: PaymentStatus) => list.filter((p) => p.status === status).length;
+    const summary = this.summary();
 
+    if (summary === null) {
+      return [
+        { value: 'All', label: 'All' },
+        { value: 'Pending', label: 'Pending' },
+        { value: 'Overdue', label: 'Overdue' },
+        { value: 'Paid', label: 'Paid' },
+      ];
+    }
     return [
-      { value: 'All', label: 'All', count: list.length },
-      { value: 'Pending', label: 'Pending', count: count('Pending') },
-      { value: 'Overdue', label: 'Overdue', count: count('Overdue') },
-      { value: 'Paid', label: 'Paid', count: count('Paid') },
+      { value: 'All', label: 'All', count: summary.pendingCount + summary.overdueCount + summary.paidCount },
+      { value: 'Pending', label: 'Pending', count: summary.pendingCount },
+      { value: 'Overdue', label: 'Overdue', count: summary.overdueCount },
+      { value: 'Paid', label: 'Paid', count: summary.paidCount },
     ];
   });
 

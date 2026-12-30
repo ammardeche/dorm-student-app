@@ -38,6 +38,7 @@ export interface PaymentSummary {
   totalPending: number;
   pendingCount: number;
   overdueCount: number;
+  paidCount: number;
   totalOverdue: number;
   totalExpected: number;
   remainingBalance: number;
