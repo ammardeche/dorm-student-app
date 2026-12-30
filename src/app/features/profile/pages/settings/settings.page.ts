@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
+import { Icon3dComponent } from '../../../../shared/ui/icon-3d/icon-3d.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import {
   type SegmentOption,
@@ -17,7 +18,15 @@ type Theme = 'light' | 'dark' | 'system';
   selector: 'app-settings',
   templateUrl: './settings.page.html',
   styleUrls: ['./settings.page.scss'],
-  imports: [RouterLink, IonContent, CommonModule, FormsModule, PageHeaderComponent, SegmentedControlComponent],
+  imports: [
+    Icon3dComponent,
+    RouterLink,
+    IonContent,
+    CommonModule,
+    FormsModule,
+    PageHeaderComponent,
+    SegmentedControlComponent,
+  ],
 })
 export class SettingsPage {
   protected readonly languages: readonly SegmentOption<Language>[] = [
