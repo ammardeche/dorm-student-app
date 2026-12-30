@@ -70,6 +70,15 @@
               Load more
             }
           </button>
+        @if (loadMoreError()) {
+  <div class="flex items-center gap-2 text-xs text-overdue" role="alert">
+    <span>Couldn’t load more payments.</span>
+    <button type="button" class="font-bold text-app-primary underline" (click)="loadMore()">
+      Try again
+    </button>
+  </div>
+}
+        
         </div>
       }
 

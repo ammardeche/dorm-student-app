@@ -19,6 +19,8 @@ export class PaymentService {
   private readonly _error = signal<string | null>(null);
   private readonly _loadedOnce = signal(false);
   private readonly _offline = signal(false);
+  private readonly _loadMoreError = signal<string | null>(null);
+
   readonly payments = this._payments.asReadonly();
   readonly paymentSummary = this._paymentSummary.asReadonly();
 
@@ -27,6 +29,7 @@ export class PaymentService {
   readonly error = this._error.asReadonly();
   readonly loadedOnce = this._loadedOnce.asReadonly();
   readonly offline = this._offline.asReadonly();
+  readonly loadMoreError = this._loadMoreError.asReadonly();
 
   private readonly _pagination = signal<Pagination | null>(null);
   readonly pagination = this._pagination.asReadonly();
@@ -67,6 +70,7 @@ export class PaymentService {
         },
         error: (err: ApiError) => {
           this._error.set(err.message);
+          this._loadMoreError.set(null);
           this._offline.set(err.isOffline);
           this._loadedOnce.set(true);
         },
@@ -80,7 +84,7 @@ export class PaymentService {
     if (!p || !this.hasMore() || this._loading() || this._loadingMore()) {
       return;
     }
-
+    this._loadMoreError.set(null);
     this._loadingMore.set(true);
 
     this.moreRequest = this.paymentApi
@@ -92,7 +96,7 @@ export class PaymentService {
           this._pagination.set(page.pagination);
         },
         error: (err: ApiError) => {
-          this._error.set(err.message);
+          this._loadMoreError.set(err.message);
         },
       });
   }
