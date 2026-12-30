@@ -76,6 +76,7 @@ export class PaymentService {
   // get the next page and add it at the end of the list
   loadMore(): void {
     const p = this._pagination();
+    this.moreRequest?.unsubscribe();
 
     // ignore taps when nothing is left or a request is already running
     if (!p || !this.hasMore() || this._loading() || this._loadingMore()) {
@@ -84,7 +85,7 @@ export class PaymentService {
 
     this._loadingMore.set(true);
 
-    this.paymentApi
+    this.moreRequest = this.paymentApi
       .getMyPayments({ ...this.lastQuery, pageIndex: p.pageIndex + 1 })
       .pipe(finalize(() => this._loadingMore.set(false)))
       .subscribe({
@@ -103,19 +104,10 @@ export class PaymentService {
     // old request
     this.summaryRequest?.unsubscribe();
 
-    this._loading.set(true);
-    this._error.set(null);
-
-    this.summaryRequest = this.paymentApi
-      .getMySummaryPayments()
-      .pipe(finalize(() => this._loading.set(false)))
-      .subscribe({
-        next: (data) => {
-          this._paymentSummary.set(data);
-        },
-        error: (err: ApiError) => {
-          this._error.set(err.message);
-        },
-      });
+    this.summaryRequest = this.paymentApi.getMySummaryPayments().subscribe({
+      next: (data) => {
+        this._paymentSummary.set(data);
+      },
+    });
   }
 }
