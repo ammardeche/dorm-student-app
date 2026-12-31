@@ -4,6 +4,17 @@
 
 <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
   <div class="flex flex-col gap-[18px] pb-24">
+    <!-- TEMPORARY CHECK: remove before the real page -->
+    @if (loading()) {
+      <p>Loading...</p>
+    } @else if (error()) {
+      <p>Error: {{ error() }}</p>
+    } @else if (reservation(); as r) {
+      <pre class="text-xs">{{ r | json }}</pre>
+    } @else {
+      <p>No active stay</p>
+    }
+
     <app-stay-hero />
 
     <section class="grid grid-cols-2 gap-2.5">
@@ -66,4 +77,3 @@
       </svg>
     </a>
   </div>
-</ion-content>

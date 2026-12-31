@@ -1,3 +1,4 @@
+import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
@@ -21,6 +22,7 @@ import { ReservationService } from '../../reservation.service';
     StayHeroComponent,
     PageHeaderComponent,
     DetailListComponent,
+    JsonPipe,
   ],
 })
 export class StayPage {
