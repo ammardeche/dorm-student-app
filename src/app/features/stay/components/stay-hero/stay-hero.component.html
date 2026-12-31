@@ -1,7 +1,9 @@
 <section class="surface-hero p-5">
-    <div class="relative flex items-center justify-between">
+  <div class="relative flex items-center justify-between">
     <span class="text-xs font-bold tracking-widest text-app-on-dark-muted uppercase">Student stay</span>
-    <span class="inline-flex items-center gap-1.5 rounded-full bg-paid-bg px-2.5 py-1 text-xs font-bold whitespace-nowrap text-paid before:size-1.5 before:rounded-full before:bg-paid before:content-['']">
+    <span
+      class="inline-flex items-center gap-1.5 rounded-full bg-paid-bg px-2.5 py-1 text-xs font-bold whitespace-nowrap text-paid before:size-1.5 before:rounded-full before:bg-paid before:content-['']"
+    >
       Active
     </span>
   </div>
@@ -12,11 +14,12 @@
     >
       <span aria-hidden="true" class="absolute -top-2.5 -right-2.5 size-6 rotate-45 bg-app-accent"></span>
       <span class="text-[11px] font-bold tracking-wider text-app-muted">ROOM</span>
-      <span class="font-display mt-1 text-[40px]">204</span>
+      <span class="font-display mt-1 text-[40px]">{{ reservation().room?.roomNumber ?? '–' }}</span>
     </div>
     <div>
+      <!-- the building name is not in the API yet, so it stays fixed -->
       <div class="font-display text-[28px] leading-tight">DS 1 Filon</div>
-      <div class="mt-1 text-sm text-app-on-dark-soft">Floor 2</div>
+      <div class="mt-1 text-sm text-app-on-dark-soft">Floor {{ reservation().room?.floorNumber ?? '–' }}</div>
     </div>
   </div>
 </section>
