@@ -4,83 +4,83 @@
 
 <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
   @if (firstLoad()) {
-    <app-loading-state class="pt-24" message="Loading your stay..." />
+  <app-loading-state class="pt-24" message="Loading your stay..." />
   } @else if (offline()) {
-    <app-no-connection title="Couldn’t load your stay" (retry)="retry()" />
+  <app-no-connection title="Couldn’t load your stay" (retry)="retry()" />
   } @else if (error()) {
-    <div class="pt-24">
-      <app-empty-state title="Couldn’t load your stay" [message]="error() ?? ''">
-        <ion-button class="mt-6" (click)="retry()">Try again</ion-button>
-      </app-empty-state>
-    </div>
+  <div class="pt-24">
+    <app-empty-state title="Couldn’t load your stay" [message]="error() ?? ''">
+      <ion-button class="mt-6" (click)="retry()">Try again</ion-button>
+    </app-empty-state>
+  </div>
   } @else if (reservation(); as r) {
-    <div class="flex flex-col gap-[18px] pb-24">
-      <app-stay-hero [reservation]="r" />
+  <div class="flex flex-col gap-[18px] pb-24">
+    <app-stay-hero [reservation]="r" />
 
-      <section class="grid grid-cols-2 gap-2.5">
-        <app-info-tile>
-          <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
-            ><app-icon-3d name="cal" [size]="25"
-          /></span>
-          <span label>Check-in</span>
-          <span value>{{ formatDate(r.checkIn) }}</span>
-        </app-info-tile>
+    <section class="grid grid-cols-2 gap-2.5">
+      <app-info-tile>
+        <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
+          ><app-icon-3d name="cal" [size]="25"
+        /></span>
+        <span label>Check-in</span>
+        <span value>{{ formatDate(r.checkIn) }}</span>
+      </app-info-tile>
 
-        <app-info-tile>
-          <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
-            ><app-icon-3d name="door" [size]="25"
-          /></span>
-          <span label>Check-out</span>
-          <span value>{{ r.checkOut ? formatDate(r.checkOut) : 'Not set' }}</span>
-        </app-info-tile>
+      <app-info-tile>
+        <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
+          ><app-icon-3d name="door" [size]="25"
+        /></span>
+        <span label>Check-out</span>
+        <span value>{{ r.checkOut ? formatDate(r.checkOut) : 'Not set' }}</span>
+      </app-info-tile>
 
-        <app-info-tile>
-          <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
-            ><app-icon-3d name="cash" [size]="25"
-          /></span>
-          <span label>Monthly rate</span>
-          <span value>{{ formatMoney(r.rateSnapshot) }}</span>
-        </app-info-tile>
+      <app-info-tile>
+        <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
+          ><app-icon-3d name="cash" [size]="25"
+        /></span>
+        <span label>Monthly rate</span>
+        <span value>{{ formatMoney(r.rateSnapshot) }}</span>
+      </app-info-tile>
 
-        <app-info-tile>
-          <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
-            ><app-icon-3d name="receipt" [size]="25"
-          /></span>
-          <span label>Total so far</span>
-          <span value>{{ formatMoney(r.totalAmount) }}</span>
-        </app-info-tile>
-      </section>
+      <app-info-tile>
+        <span icon class="flex size-[34px] items-center justify-center rounded-[10px] bg-app-primary-soft"
+          ><app-icon-3d name="receipt" [size]="25"
+        /></span>
+        <span label>Total so far</span>
+        <span value>{{ formatMoney(r.totalAmount) }}</span>
+      </app-info-tile>
+    </section>
 
-        @if (r.room; as room) {
-          <app-detail-list [room]="room" />
-          }
+    @if (r.room; as room) {
+    <app-detail-list [room]="room" />
+    }
 
-      <a
-        routerLink="/tabs/stay/detail"
-        class="flex h-14 items-center rounded-2xl bg-app-ink! px-[18px] text-[15px] font-bold text-white! no-underline"
+    <a
+      routerLink="/tabs/stay/detail"
+      class="flex h-14 items-center rounded-2xl bg-app-ink! px-[18px] text-[15px] font-bold text-white! no-underline"
+    >
+      <span class="flex-1">Reservation details &amp; payments</span>
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
       >
-        <span class="flex-1">Reservation details &amp; payments</span>
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m9 6 6 6-6 6" />
-        </svg>
-      </a>
-    </div>
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </a>
+  </div>
   } @else {
-    <div class="pt-24">
-      <app-empty-state
-        title="No active stay"
-        message="You do not have an active reservation right now. Ask the dormitory office if this is a mistake."
-      />
-    </div>
+  <div class="pt-24">
+    <app-empty-state
+      title="No active stay"
+      message="You do not have an active reservation right now. Ask the dormitory office if this is a mistake."
+    />
+  </div>
   }
 </ion-content>
