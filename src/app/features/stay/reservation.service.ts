@@ -1,5 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
-import { finalize } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 
 import type { ApiError } from '../../core/api/api-error';
 import type { Reservation } from '../../core/models';
@@ -14,25 +14,40 @@ export class ReservationService {
 
   private readonly _loading = signal<boolean>(false);
   private readonly _error = signal<string | null>(null);
+  private readonly _offline = signal<boolean>(false);
+  private readonly _loadOnce = signal<boolean>(false);
 
   readonly reservation = this._reservation.asReadonly();
 
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
+  readonly offline = this._offline.asReadonly();
+  readonly loadOnce = this._loadOnce.asReadonly();
+
+  private activeRequest?: Subscription;
 
   loadActiveReservation(): void {
+    this.activeRequest?.unsubscribe();
+
     this._loading.set(true);
     this._error.set(null);
+    this._offline.set(false);
 
-    this.reservationApi
+    this.activeRequest = this.reservationApi
       .getActive()
       .pipe(finalize(() => this._loading.set(false)))
       .subscribe({
         next: (data) => {
           this._reservation.set(data);
+          this._loadOnce.set(true);
         },
         error: (err: ApiError) => {
-          this._error.set(err.message);
+          if (err.isOffline) {
+            this._offline.set(true);
+          } else {
+            this._error.set(err.message);
+          }
+          this._loadOnce.set(true);
         },
       });
   }
