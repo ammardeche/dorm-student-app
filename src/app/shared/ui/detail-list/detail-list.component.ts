@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
-import { ReservationRoom } from '../../../core/models';
+
+import type { ReservationRoom } from '../../../core/models';
 
 const ROOMS_PER_FLOOR = 10;
 const TOTAL_FLOORS = 8; // the API does not send this yet
