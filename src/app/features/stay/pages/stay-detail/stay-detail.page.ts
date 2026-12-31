@@ -12,6 +12,4 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-head
   styleUrls: ['./stay-detail.page.scss'],
   imports: [IonContent, CommonModule, FormsModule, InfoNoteComponent, PageHeaderComponent],
 })
-export class StayDetailPage {
-  constructor() {}
-}
+export class StayDetailPage {}

@@ -3,12 +3,12 @@
 <ion-content class="ion-padding [--ion-padding:var(--space-5)]">
   <div class="flex flex-col gap-[18px] pb-24">
     <!-- Details -->
-    <section
-      class="surface-card px-[18px] py-1"
-    >
+    <section class="surface-card px-[18px] py-1">
       <div class="flex items-center justify-between pt-3.5 pb-1.5">
         <span class="text-[17px] font-bold">Room 204 · Floor 2</span>
-        <span class="rounded-full bg-app-primary-soft px-2.5 py-1 text-xs font-bold whitespace-nowrap text-app-primary-strong">
+        <span
+          class="rounded-full bg-app-primary-soft px-2.5 py-1 text-xs font-bold whitespace-nowrap text-app-primary-strong"
+        >
           Active
         </span>
       </div>
@@ -35,9 +35,7 @@
     </section>
 
     <!-- Cost -->
-    <section
-      class="surface-card px-[18px] py-1"
-    >
+    <section class="surface-card px-[18px] py-1">
       <div class="pt-4 pb-1.5 eyebrow">Cost</div>
       <div class="flex justify-between gap-4 border-b border-app-divider py-3 last:border-b-0">
         <span class="text-sm text-app-muted">Monthly rate (fixed at check-in)</span>
@@ -58,18 +56,37 @@
     </section>
 
     <!-- Payment breakdown (native details/summary: opens and closes without TypeScript) -->
-    <details
-      open
-      class="group surface-card px-[18px] py-1"
-    >
+    <details open class="group surface-card px-[18px] py-1">
       <summary
         class="flex cursor-pointer list-none items-center justify-between py-3.5 text-[15px] font-bold [&::-webkit-details-marker]:hidden"
       >
         <span>Payment breakdown · 3</span>
-        <svg class="group-open:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="group-open:hidden"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="m6 9 6 6 6-6" />
         </svg>
-        <svg class="hidden group-open:block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="hidden group-open:block"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="m6 15 6-6 6 6" />
         </svg>
       </summary>
