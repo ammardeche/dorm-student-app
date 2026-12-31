@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonContent } from '@ionic/angular';
 
@@ -7,6 +7,7 @@ import { Icon3dComponent } from '../../../../shared/ui/icon-3d/icon-3d.component
 import { InfoTileComponent } from '../../../../shared/ui/info-tile/info-tile.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header/page-header.component';
 import { StayHeroComponent } from '../../components/stay-hero/stay-hero.component';
+import { ReservationService } from '../../reservation.service';
 
 @Component({
   selector: 'app-stay',
@@ -22,4 +23,15 @@ import { StayHeroComponent } from '../../components/stay-hero/stay-hero.componen
     DetailListComponent,
   ],
 })
-export class StayPage {}
+export class StayPage {
+  private readonly reservationService = inject(ReservationService);
+
+  private readonly reservation = this.reservationService.reservation;
+  // state
+  private readonly loading = this.reservationService.loading;
+  private readonly error = this.reservationService.error;
+
+  ionViewWillEnter(): void {
+    this.reservationService.loadActiveReservation();
+  }
+}
