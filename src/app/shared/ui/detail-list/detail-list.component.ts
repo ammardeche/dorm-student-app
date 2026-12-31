@@ -1,4 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
+import { ReservationRoom } from '../../../core/models';
+
+const ROOMS_PER_FLOOR = 10;
+const TOTAL_FLOORS = 8; // the API does not send this yet
 
 @Component({
   imports: [],
@@ -6,7 +10,15 @@ import { Component } from '@angular/core';
   templateUrl: './detail-list.component.html',
 })
 export class DetailListComponent {
-  // Static placeholder values, like the rest of this card, until the stay API supplies the floor data.
-  protected readonly yourRoom = 204;
-  protected readonly rooms = Array.from({ length: 10 }, (_, i) => 201 + i);
+  readonly room = input.required<ReservationRoom>();
+
+  protected readonly totalFloors = TOTAL_FLOORS;
+  protected readonly floor = computed(() => this.room().floorNumber);
+  protected readonly yourRoom = computed(() => this.room().roomNumber);
+
+  // floor 2 -> 201 ... 210
+  protected readonly rooms = computed(() => {
+    const first = this.floor() * 100 + 1;
+    return Array.from({ length: ROOMS_PER_FLOOR }, (_, i) => first + i);
+  });
 }
