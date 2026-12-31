@@ -1,5 +1,6 @@
 import { inject, Service, signal } from '@angular/core';
-import { finalize, Subscription } from 'rxjs';
+import type { Subscription } from 'rxjs';
+import { finalize } from 'rxjs';
 
 import type { ApiError } from '../../core/api/api-error';
 import type { Reservation } from '../../core/models';
@@ -15,14 +16,14 @@ export class ReservationService {
   private readonly _loading = signal<boolean>(false);
   private readonly _error = signal<string | null>(null);
   private readonly _offline = signal<boolean>(false);
-  private readonly _loadOnce = signal<boolean>(false);
+  private readonly _loadedOnce = signal<boolean>(false);
 
   readonly reservation = this._reservation.asReadonly();
 
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
   readonly offline = this._offline.asReadonly();
-  readonly loadOnce = this._loadOnce.asReadonly();
+  readonly loadedOnce = this._loadedOnce.asReadonly();
 
   private activeRequest?: Subscription;
 
@@ -39,7 +40,7 @@ export class ReservationService {
       .subscribe({
         next: (data) => {
           this._reservation.set(data);
-          this._loadOnce.set(true);
+          this._loadedOnce.set(true);
         },
         error: (err: ApiError) => {
           if (err.isOffline) {
@@ -47,7 +48,7 @@ export class ReservationService {
           } else {
             this._error.set(err.message);
           }
-          this._loadOnce.set(true);
+          this._loadedOnce.set(true);
         },
       });
   }
